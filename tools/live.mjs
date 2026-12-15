@@ -87,6 +87,8 @@ const addImg = (path, name, widths) => {
   return name;
 };
 
+const ICON_PM = addImg('/Themes/BPDTHEME01/theme-client-updates/img/icons/2009RH_POS Icons_Price Match_White.svg', 'icon-price-match', [52]);
+const ICON_TA = addImg('/Themes/BPDTHEME01/theme-client-updates/img/icons/2009RH_POS Icons_Ordering Online_White.png', 'icon-trade-account', [72]);
 // ---------- shared bits ----------
 const gst = (p) => '$' + (Math.round(parseFloat(String(p).replace(/[$,]/g, '')) * 110) / 100).toLocaleString('en-AU', { minimumFractionDigits: 2 });
 const PH = 'data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7';
@@ -188,10 +190,10 @@ for (const [code, P] of Object.entries(D.products)) {
     + `<div class="pprices">${P.inc ? `<div class="pinc">${P.was ? `<s>${esc(gst(P.was))}</s>` : ''}<b class="${P.was ? 'red' : ''}">${esc(P.inc)}</b> inc GST <small>${esc(unit)}</small></div>` : ''}<div class="pex">${P.was ? `<s>${esc(P.was)}</s>` : ''}<b class="${P.was ? 'red' : ''}">${esc(P.price)}</b> ex GST <small>${esc(unit)}</small></div></div>`
     + (P.promo[0] ? `<p class="cash ppromo">${esc(P.promo[0])}</p>` : '')
     + `<div class="card pcard" data-key="d${esc(code)}" data-code="${esc(code)}" data-name="${esc(P.name)}" data-price="${esc(P.price)}" data-was="${esc(P.was)}" data-unit="${esc(unit)}" data-minq="${P.minq || 1}" data-avail="${esc(P.avail)}" data-oos="${oos ? 1 : 0}" data-img="img/${s}-250.webp"><div class="buy">${stepq(P.minq)}<button type="button" class="add"${oos ? ' disabled' : ''}>Add to cart</button><a class="btn o" href="${esc(abs(P.href))}">Buy now</a><a class="btn o" href="${esc(abs(P.href))}">Request a Quote</a></div></div>`
-    + `<div class="pmatch"><b>Found a better price? We'll match it!</b><span>If you find a better price on a like-for-like item, we'll match it. T&amp;Cs apply.</span></div>`
+    + `<div class="pmatch"><span class="pmi"><img src="img/${ICON_PM}-52.webp" alt="" width="26" height="26" loading="lazy"></span><div><b>Found a better price? We'll match it!</b><p>If you find a better price on a like-for-like item, we'll match it. T&amp;Cs apply.</p><a href="${esc(abs(P.href))}">Request a Price Match</a></div></div>`
     + `<p class="pzip">or pay nothing today with <b class="zipw">Zip</b> <small>(Zip loads its own widget in the CV version)</small></p>`
+    + `<div class="ptrade"><img class="pti" src="img/${ICON_TA}-72.webp" alt="" width="36" height="36" loading="lazy"><div class="ptc"><b>TRADE ACCOUNT</b><strong>Join for FREE and save more</strong><ul><li>Unlock exclusive trade pricing</li><li>Faster checkouts &amp; saved quotes</li><li>Order history &amp; easy reordering</li></ul></div><div class="pta"><a class="ptbtn" href="${SITE}/register">Create Free Trade Account</a><a href="#" data-login>Already have an account? Sign in</a></div></div>`
     + `<div class="pavail"><b>Check availability</b><form data-availform role="search"><label class="sr" for="availq">Postcode or suburb</label><input id="availq" type="search" placeholder="Search postcode or suburb" autocomplete="off"><button type="submit" aria-label="Search stores"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg></button></form><ul class="availlist" hidden></ul></div>`
-    + `<div class="ptrade"><b>TRADE ACCOUNT</b><span>Join for FREE and save more</span><a class="btn" href="${SITE}/trade-account-solutions">Create Free Trade Account</a></div>`
     + `</div></div>`
     + `<div class="ptabs"><div role="tablist" aria-label="Product information"><button type="button" role="tab" aria-selected="true" data-ptab="0">Product detail</button><button type="button" role="tab" aria-selected="false" data-ptab="1">Technical specifications</button><button type="button" role="tab" aria-selected="false" data-ptab="2">Downloads</button></div>`
     + `<div class="ppanel rich" data-ppanel="0">${P.description || '<p>No description.</p>'}</div>`
