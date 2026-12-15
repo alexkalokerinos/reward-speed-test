@@ -93,6 +93,9 @@ export function extractList(doc, raw) {
       return { t: T(it.querySelector('.title')) || (im && im.getAttribute('alt')) || '', h: a ? a.getAttribute('href') : '#', img: im ? im.getAttribute('src') : '' };
     }),
     crumbs: [...doc.querySelectorAll('[class*=breadcrumb] a')].map(link).filter((x) => x.t),
+    // banner colour + icon are set per category in the page ("Dynamic Page title Style Override")
+    bg: (raw.match(/#cv-zone-feature\s*\{\s*background-color:\s*(#[0-9a-f]{3,8})/i) || [])[1] || '',
+    icon: ((doc.querySelector('.categorypagebannerimage img') || { getAttribute: () => '' }).getAttribute('src')) || '',
     products: withMeta(cardsIn(grid), trackerMeta(raw)),
   };
 }

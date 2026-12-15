@@ -45,15 +45,34 @@ async function get(path) {
   return res.text();
 }
 let D;
+// top-level categories from the live menu become list pages too (kitchenware.html, tabletop.html ...)
+function addCatLists() {
+  const at = LISTS.findIndex((l) => l.key === 'sale');
+  const add = [];
+  for (const c of D.categories) {
+    const k = pathOf(c.h);
+    if (!k || k === '/' || LOCAL[k] || /^\/(sale|industry)/.test(k) || k.split('/').length !== 2) continue;
+    const key = k.slice(1).replace(/[^a-z0-9]+/g, '-');
+    const l = { file: `${key}.html`, path: k, key, cat: true };
+    add.push(l); LOCAL[k] = l.file;
+  }
+  LISTS.splice(at, 0, ...add);
+}
 if (process.argv[2]) {
   D = JSON.parse(await fs.readFile(process.argv[2], 'utf8'));
+  addCatLists();
+  for (let i = LISTS.length - 1; i >= 0; i--) if (LISTS[i].cat && !D.lists[LISTS[i].key]) { delete LOCAL[LISTS[i].path]; LISTS.splice(i, 1); }
 } else {
   const { parseHTML } = await import('linkedom');
   const parse = (h) => parseHTML(h).document;
   const home = await get('/');
   D = extract(parse(home), home);
+  addCatLists();
   D.lists = {};
-  for (const l of LISTS) { const h = await get(l.path); D.lists[l.key] = extractList(parse(h), h); }
+  for (const l of LISTS) {
+    try { const h = await get(l.path); D.lists[l.key] = extractList(parse(h), h); }
+    catch (e) { if (!l.cat) throw e; console.log(`Category page skipped: ${l.path} (${e.message})`); }
+  }
   D.products = {};
   const all = [...D.best, ...D.sale, ...Object.values(D.lists).flatMap((x) => x.products)];
   for (const code of DETAIL) {
@@ -64,12 +83,14 @@ if (process.argv[2]) {
   }
 }
 
+// a category page that failed or came back empty falls back to the sample list (search.html?cat=)
+for (let i = LISTS.length - 1; i >= 0; i--) { const l = LISTS[i]; if (l.cat && !((D.lists[l.key] || {}).products || []).length) { if (D.lists[l.key]) console.log(`Category page skipped: ${l.path} has no products`); delete LOCAL[l.path]; LISTS.splice(i, 1); } }
 for (const c of D.categories) { const k = pathOf(c.h); if (!LOCAL[k]) CATPATH[k] = c.t; for (const sc of c.subs) { const ks = pathOf(sc.h); if (!LOCAL[ks]) CATPATH[ks] = c.t + '/' + sc.t; } }
 // ---------- checks: stop rather than publish a half-empty site ----------
 const checks = {
   'top menu items': [D.top.length, 4], categories: [D.categories.length, 8], brands: [D.brands.length, 50],
   'best sellers': [D.best.length, 8], 'sale products': [D.sale.length, 8], 'detail pages': [Object.keys(D.products).length, 1],
-  ...Object.fromEntries(LISTS.map((l) => [`${l.key} list`, [(D.lists[l.key] || { products: [] }).products.length, 4]])),
+  ...Object.fromEntries(LISTS.filter((l) => !l.cat).map((l) => [`${l.key} list`, [(D.lists[l.key] || { products: [] }).products.length, 4]])),
 };
 const bad = Object.entries(checks).filter(([, [n, min]]) => n < min);
 if (bad.length) { console.error('Live data check FAILED:', bad.map(([k, [n, min]]) => `${k}=${n} (need ${min}+)`).join(', ')); process.exit(1); }
@@ -157,7 +178,7 @@ for (const l of LISTS) {
   const tiles = L.tiles.map((t) => `<a class="ctile" href="${esc(url(t.h))}"><img src="img/${addImg(t.img, 'c-' + slug(t.img), [500])}-500.webp" alt="" width="250" height="250" loading="lazy" decoding="async"><span>${esc(t.t)}</span></a>`).join('');
   const shown = L.products.length;
   const main = crumbs(L.crumbs.length ? L.crumbs : [{ t: L.title.replace(/^Hospitality /, ''), h: l.path }])
-    + `<section class="lbanner" style="background:${l.bg}"><div class="w"><h1>${esc(L.title)}</h1>${l.icon ? `<img src="${SITE}${l.icon}" alt="" width="70" height="70">` : ''}</div></section>`
+    + `<section class="lbanner" style="background:${L.bg || l.bg || '#14304e'}"><div class="w"><h1>${esc(L.title)}</h1>${(L.icon || l.icon) ? `<img src="${SITE}${L.icon || l.icon}" alt="" width="70" height="70">` : ''}</div></section>`
     + `<div class="w lp">`
     + (L.intro.length ? `<div class="intro" id="intro">${L.intro.map((t) => `<p>${esc(t)}</p>`).join('')}</div><button type="button" class="rmore" data-rmore aria-controls="intro" aria-expanded="false">Read more</button>` : '')
     + (tiles ? `<div class="ctiles">${tiles}</div><h2 class="lh2">Explore our range of ${esc(L.title)} Products</h2>` : '')
@@ -225,7 +246,7 @@ await fs.writeFile(`${OUT}/search.html`, page('Search', 'Search - Reward Hospita
 const pMain = `<nav class="crumbs w" aria-label="Breadcrumb"><a href="index.html">Home</a> <span>/</span> <b id="pcrumb">Product</b></nav><div class="w pdp" id="psample" data-psample><p class="snote">Loading product...</p></div>`;
 await fs.writeFile(`${OUT}/product.html`, page('Product', 'Product - Reward Hospitality speed test mockup', pMain));
 // test page: every page with PageSpeed links
-const allPages = [['Homepage', 'index.html'], ...LISTS.map((l) => [`List: ${D.lists[l.key].title}`, l.file]), ...Object.entries(D.products).map(([c, p]) => [`Product: ${p.name}`, PRODPAGE[c]]), ['Search results (sample: "slicer")', 'search.html?q=slicer'], ['Sample category list (Kitchenware)', 'search.html?cat=Kitchenware'], ['Sample product page', `product.html?code=${encodeURIComponent([...idx.keys()].find((k) => !PRODPAGE[k]) || '')}`]];
+const allPages = [['Homepage', 'index.html'], ...LISTS.map((l) => [`List: ${D.lists[l.key].title}`, l.file]), ...Object.entries(D.products).map(([c, p]) => [`Product: ${p.name}`, PRODPAGE[c]]), ['Search results (sample: "slicer")', 'search.html?q=slicer'], ['Sample sub-category list', 'search.html?cat=' + encodeURIComponent((() => { const n = {}; for (const p of idx.values()) { const c = (p.cat || '').split('/').slice(0, 2).join('/'); if (c.includes('/')) n[c] = (n[c] || 0) + 1; } return Object.entries(n).sort((a, b) => b[1] - a[1])[0]?.[0] || 'Kitchenware'; })())], ['Sample product page', `product.html?code=${encodeURIComponent([...idx.keys()].find((k) => !PRODPAGE[k]) || '')}`]];
 const psi = (u, f) => `https://pagespeed.web.dev/report?url=${encodeURIComponent(PAGES_URL + u)}&form_factor=${f}`;
 const tMain = `<div class="w lp"><h1 class="lh2" style="margin-top:24px">Pages in this mockup</h1><p class="snote">${esc(stamp)}. Open a page, or run it through Google PageSpeed Insights.</p><table class="specs ttable"><thead><tr><th>Page</th><th>Open</th><th>PageSpeed</th></tr></thead><tbody>${allPages.map(([n, u]) => `<tr><td>${esc(n)}</td><td><a href="${esc(u)}">${esc(u)}</a></td><td><a href="${esc(psi(u, 'mobile'))}" target="_blank" rel="noopener">Mobile</a> &middot; <a href="${esc(psi(u, 'desktop'))}" target="_blank" rel="noopener">Desktop</a></td></tr>`).join('')}</tbody></table></div>`;
 await fs.writeFile(`${OUT}/test.html`, page('Page list and speed tests', 'Page list - Reward Hospitality speed test mockup', tMain));
