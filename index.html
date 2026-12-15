@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Reward Hospitality homepage - speed test mockup v12</title>
+<title>Reward Hospitality homepage - speed test mockup v13</title>
 <meta name="description" content="Speed test mockup of the Reward Hospitality homepage using live images.">
 <meta name="robots" content="noindex,nofollow">
 <link rel="icon" href="data:,">
@@ -163,7 +163,7 @@ a{color:inherit;text-decoration:none}img{display:block;max-width:100%;height:aut
 .lbt p{color:var(--mut);margin-bottom:16px}
 .lbb{display:flex;gap:10px;flex-wrap:wrap}
 .lbi img{aspect-ratio:796/488;width:100%;object-fit:cover}
-.lbc .dots button{background:#d1d5db}.lbc .dots button[aria-current="true"]::after{background:var(--teal)}
+.lbc .dots button[aria-current="true"]::after{background:var(--teal)}
 @media(max-width:799px){.lb{grid-template-columns:1fr}.lbi{order:-1}.lbt{padding:20px 20px 40px}}
 /* small tiles */
 .smalls{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
@@ -396,11 +396,49 @@ html{scroll-padding-top:190px}
 .qvd .rich{margin-top:8px;font-size:14px}.qvh{font-size:16px;margin:16px 0 8px}.qvd .specs{font-size:13px}
 .qvd details{max-height:none}
 
+/* ---------- v13 ---------- */
+.qv{display:inline-flex;align-items:center;gap:6px;border-radius:22px;background:rgba(80,80,80,.6);padding:9px 22px;font-size:14px}
+.stk.local-indent{color:#d97706}
+.pinc s,.pex s{display:inline;font-size:20px;color:#9ca3af;margin-right:8px;font-weight:700}
+.pinc b.red,.pex b.red{color:var(--red)}
+.pavail{margin-top:16px}.pavail>b{display:block;margin-bottom:8px}
+.pavail form{display:flex;border:1px solid #d1d5db;border-radius:6px;overflow:hidden}
+.pavail input{flex:1;min-width:0;border:0;height:44px;padding:0 12px;font:inherit}
+.pavail button{width:60px;border:0;background:var(--ink);color:#fff;cursor:pointer}
+.availlist{list-style:none;margin-top:8px;border:1px solid var(--line);border-radius:6px}
+.availlist li{display:flex;justify-content:space-between;gap:8px;padding:8px 12px;border-bottom:1px solid var(--line);font-size:14px}.availlist li:last-child{border:0}.availlist span{color:var(--mut);font-size:12px}
+.qvsec{border-top:1px solid var(--line);margin-top:14px;padding-top:12px}.qvsec summary{font-weight:600;cursor:pointer}
+.qvsec .specs{margin-top:8px;font-size:13px}.qvsec .dls{margin-top:8px}
+.qvd details summary{display:flex;justify-content:space-between;list-style:none}.qvd details summary::-webkit-details-marker{display:none}
+.qvd details summary::after{content:"+";color:#6b7280;font-weight:400}.qvd details[open] summary::after{content:"\2212"}
+.hd .w{position:relative}
+.sdrop{position:absolute;left:16px;right:16px;top:100%;z-index:45;background:#fff;box-shadow:0 16px 36px rgba(0,0,0,.2);border-radius:0 0 8px 8px;padding:24px 18px 20px;display:grid;grid-template-columns:270px 1fr;gap:28px;max-height:calc(100vh - 200px);overflow:auto}
+.sdrop[hidden]{display:none}
+.sdh{font-size:17px;font-weight:700;margin-bottom:10px;color:var(--h)}
+.sdl details{border-bottom:1px solid var(--line)}.sdl summary{display:flex;justify-content:space-between;padding:8px 4px;cursor:pointer;font-size:14px;list-style:none}.sdl summary::-webkit-details-marker{display:none}.sdl summary::after{content:"+";color:#6b7280}
+.sdl details a{display:block;padding:6px 14px;font-size:13px;color:var(--teal)}.sdcat{display:block;border-bottom:1px solid var(--line);padding:8px 4px;font-size:14px}
+.sdgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-bottom:14px}
+.sdp{border:1px solid var(--line);border-radius:6px;padding:12px;display:grid;grid-template-columns:90px 1fr;gap:4px 12px}
+.sdp:hover{border-color:var(--teal)}
+.sdc{grid-column:1/-1;text-align:right;font-size:11px;color:var(--mut)}
+.sdp img{grid-row:2/4;width:90px;height:90px;object-fit:contain}
+.sdn{font-weight:700;font-size:14px;line-height:1.35}
+.sdpr s{display:block;color:#9ca3af;font-weight:700}.sdpr b{display:block;color:var(--red);font-size:18px}.sdpr small{color:var(--mut);font-size:11px}
+@media(max-width:899px){.sdrop{grid-template-columns:1fr;left:8px;right:8px}.sdgrid{grid-template-columns:1fr}}
+.sgrey{background:#ebe9e8;color:var(--ink)}.sgrey h1{color:var(--ink)}
+.snote{color:var(--mut);font-size:13px;margin:12px 0}.snote a{color:var(--teal);text-decoration:underline}
+.tlink{color:#fff;text-decoration:underline}
+.ttable{max-width:none;margin-top:10px}.ttable td,.ttable th{vertical-align:top}.ttable a{color:var(--teal);text-decoration:underline;word-break:break-all}
+#sfacets{display:contents}
+[data-search] #pgrid{min-height:100vh;align-content:start}
+[data-psample]{min-height:100vh}
+#stitle{min-height:1.2em}
+
 </style>
 </head>
 <body>
 <a class="sr" href="#main">Skip to content</a>
-<svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="i-tick" viewBox="0 0 24 24"><circle cx="12" cy="12" r="11" fill="currentColor"/><path d="m7 12.5 3.2 3.2L17 9" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></symbol><symbol id="i-heart" viewBox="0 0 24 24"><path d="M12 21s-8-5.2-8-11a4.5 4.5 0 0 1 8-2.8A4.5 4.5 0 0 1 20 10c0 5.8-8 11-8 11z" fill="currentColor"/></symbol></svg>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="i-tick" viewBox="0 0 24 24"><circle cx="12" cy="12" r="11" fill="currentColor"/><path d="m7 12.5 3.2 3.2L17 9" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></symbol><symbol id="i-eye" viewBox="0 0 24 24"><path d="M12 5C6.5 5 2.7 9.4 1.5 12c1.2 2.6 5 7 10.5 7s9.3-4.4 10.5-7C21.3 9.4 17.5 5 12 5zm0 11a4 4 0 1 1 0-8 4 4 0 0 1 0 8zm0-2.2a1.8 1.8 0 1 0 0-3.6 1.8 1.8 0 0 0 0 3.6z" fill="currentColor"/></symbol><symbol id="i-heart" viewBox="0 0 24 24"><path d="M12 21s-8-5.2-8-11a4.5 4.5 0 0 1 8-2.8A4.5 4.5 0 0 1 20 10c0 5.8-8 11-8 11z" fill="currentColor"/></symbol></svg>
 <div class="top">
 <div class="promo" role="region" aria-label="Offers"><div class="tick">
 <ul><li><img src="https://www.rewardhospitality.com.au/Themes/BPDTHEME01/theme-client-updates/img/icons/Free-icon.png" alt="" width="24" height="24"><b>Free Metro Delivery!</b> On Orders Over $200!* T&amp;Cs apply.</li><li><a href="#"><img src="https://www.rewardhospitality.com.au/Themes/BPDTHEME01/theme-client-updates/img/icons/2009RH_POS%20Icons_Click%20and%20Collect_White%20(1).png" alt="" width="24" height="24"><b>Click &amp; Collect Available Nationally!</b> Shop today, collect today. T&amp;Cs apply.</a></li><li><img src="https://www.rewardhospitality.com.au/Themes/BPDTHEME01/theme-client-updates/img/icons/2009RH_POS%20Icons_Ordering%20Online_White.png" alt="" width="24" height="24"><b>Trade Account Pricing</b> Unlock credit &amp; benefits by opening a Trade Account here!</li></ul>
@@ -412,7 +450,8 @@ html{scroll-padding-top:190px}
 <header class="hd"><div class="w">
 <button class="burger" type="button" id="burger" aria-label="Open menu"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18"/></svg></button>
 <a class="logo" href="#"><picture><source media="(max-width:899px)" srcset="https://www.rewardhospitality.com.au/Themes/BPDTHEME01/theme-client-updates/img/logos/logo_short.svg" width="44" height="38"><img src="https://www.rewardhospitality.com.au/Themes/BPDTHEME01/theme-client-updates/img/logos/logo_full.svg" alt="Reward Hospitality" width="150" height="64"></picture></a>
-<form class="srch" role="search" action="#"><label class="sr" for="q">Search</label><input id="q" type="search" placeholder="Search 'Tork Dispensers'"><button type="submit" aria-label="Search"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg></button></form>
+<form class="srch" role="search" action="search.html" id="srchform"><label class="sr" for="q">Search</label><input id="q" name="q" type="search" autocomplete="off" aria-controls="sdrop" placeholder="Search 'Tork Dispensers'"><button type="submit" aria-label="Search"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg></button></form>
+<div class="sdrop" id="sdrop" hidden></div>
 <div class="acts">
 <button class="ic" type="button" id="cartbtn" aria-label="Cart, 0 items"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 9h16l-2 11H6zM8 9l4-5 4 5"/></svg><span class="cnt" id="cartcnt">0</span></button><span class="cart-tot" id="carttot" hidden></span>
 <a class="ic" href="#" aria-label="Favourites"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 21s-8-5.2-8-11a4.5 4.5 0 0 1 8-2.8A4.5 4.5 0 0 1 20 10c0 5.8-8 11-8 11z"/></svg></a>
@@ -556,10 +595,10 @@ html{scroll-padding-top:190px}
 <div class="cb"><h3><a href="#">Pro.equip Steam Canopy Suits Passthrough Dishwasher Stainless Steel 1100x1100x600mm</a></h3><span class="sku">CODE: 4007088</span><span class="stk">IN STOCK</span>
 <div class="pr"><b>$2,172.22</b> <small>each ex. GST</small></div>
 <div class="buy"><label class="sr" for="q4007088">Quantity</label><input id="q4007088" type="number" value="1" min="1" inputmode="numeric"><button type="button" class="add">Add to cart</button></div></div></article>
-<article class="card" data-key="98304" data-code="" data-name="Pro.equip Digital Scale 30kg" data-price="$329.00" data-was="" data-unit="each" data-badge="GOLD STAR" data-gold="1" data-cash="0" data-oos="0" data-img="img/yh-b-front-1-250.webp" data-med="img/yh-b-front-1-73-500.webp"><span class="rib gold">GOLD STAR</span><a href="#" class="pi"><img src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" data-src="img/yh-b-front-1-250.webp" alt="Pro.equip Digital Scale 30kg" width="250" height="250" decoding="async"></a><button type="button" class="qv">Quick View</button>
+<article class="card" data-key="86688" data-code="" data-name="Pro.equip Digital Scale 30kg" data-price="$329.00" data-was="" data-unit="each" data-badge="GOLD STAR" data-gold="1" data-cash="0" data-oos="0" data-img="img/yh-b-front-1-250.webp" data-med="img/yh-b-front-1-73-500.webp"><span class="rib gold">GOLD STAR</span><a href="#" class="pi"><img src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" data-src="img/yh-b-front-1-250.webp" alt="Pro.equip Digital Scale 30kg" width="250" height="250" decoding="async"></a><button type="button" class="qv">Quick View</button>
 <div class="cb"><h3><a href="#">Pro.equip Digital Scale 30kg</a></h3><span class="stk">IN STOCK</span>
 <div class="pr"><b>$329.00</b> <small>each ex. GST</small></div>
-<div class="buy"><label class="sr" for="q98304">Quantity</label><input id="q98304" type="number" value="1" min="1" inputmode="numeric"><button type="button" class="add">Add to cart</button></div></div></article>
+<div class="buy"><label class="sr" for="q86688">Quantity</label><input id="q86688" type="number" value="1" min="1" inputmode="numeric"><button type="button" class="add">Add to cart</button></div></div></article>
 <article class="card" data-key="4004070" data-code="4004070" data-name="Pro.equip 3 Door Undercounter Freezer 465L" data-price="$3,440.00" data-was="$3,619.00" data-unit="each" data-badge="$179 OFF" data-gold="0" data-cash="1" data-oos="0" data-img="img/4004070_2-250.webp" data-med="img/4004070_2-75-500.webp"><span class="rib">$179 OFF</span><a href="#" class="pi"><img src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" data-src="img/4004070_2-250.webp" alt="4004070 Pro.equip 3 Door Undercounter Freezer 465L" width="250" height="250" decoding="async"><span class="cash">RECEIVE $200 CASHBACK</span></a><button type="button" class="qv">Quick View</button>
 <div class="cb"><h3><a href="#">Pro.equip 3 Door Undercounter Freezer 465L</a></h3><span class="sku">CODE: 4004070</span><span class="stk">IN STOCK</span>
 <div class="pr"><s>$3,619.00</s><b class="red">$3,440.00</b> <small>each ex. GST</small></div>
@@ -765,7 +804,7 @@ html{scroll-padding-top:190px}
 <div><h2 class="sr">Info</h2><ul style="margin-top:31px"><li><a href="#">Terms and Conditions</a></li><li><a href="#">Sitemap</a></li><li><a href="#">Sustainability Information</a></li><li><a href="#">Customer Notices</a></li><li><a href="#">Frequently Asked Questions</a></li></ul></div>
 <div class="gptw"><img src="img/ecf_group_au_english_2026_certification_badge-216.webp" alt="Great Place To Work Certified" width="108" height="152" loading="lazy" decoding="async"></div>
 </div>
-<div class="ft-base"><span>&copy;Copyright 2026 Reward Hospitality<br><small class="stamp"><!--LIVE:stamp-->Static fallback content (live pull not run)<!--/LIVE:stamp--></small></span><div class="pays"><img src="img/visa-white-138.webp" alt="Visa" width="46" height="15" loading="lazy" decoding="async"><img src="img/mastercard_hrz_rev_300px_2x-resized-228.webp" alt="Mastercard" width="76" height="15" loading="lazy" decoding="async"><img src="img/american-express-132.webp" alt="American Express" width="44" height="15" loading="lazy" decoding="async"><img src="img/rhlogopng-102.webp" alt="Reward Hospitality account" width="34" height="15" loading="lazy" decoding="async"><img src="img/paypal-white-183.webp" alt="PayPal" width="61" height="15" loading="lazy" decoding="async"><img src="img/zip_500-x-183_reverse@2x-123.webp" alt="Zip" width="41" height="15" loading="lazy" decoding="async"><img src="img/direct-debit-135.webp" alt="Direct Debit" width="45" height="15" loading="lazy" decoding="async"><img src="img/google-pay-logo-transparent-114.webp" alt="Google Pay" width="38" height="15" loading="lazy" decoding="async"><img src="img/apple-pay-logo-transparent-96.webp" alt="Apple Pay" width="32" height="15" loading="lazy" decoding="async"><img src="https://www.rewardhospitality.com.au/Themes/BPDTHEME01/theme-client-updates/img/payment-icons/SilverChef-Logo.svg" alt="SilverChef" width="31" height="15" loading="lazy"></div></div>
+<div class="ft-base"><span>&copy;Copyright 2026 Reward Hospitality<br><a class="tlink" href="test.html">All pages &amp; speed tests</a><br><small class="stamp"><!--LIVE:stamp-->Static fallback content (live pull not run)<!--/LIVE:stamp--></small></span><div class="pays"><img src="img/visa-white-138.webp" alt="Visa" width="46" height="15" loading="lazy" decoding="async"><img src="img/mastercard_hrz_rev_300px_2x-resized-228.webp" alt="Mastercard" width="76" height="15" loading="lazy" decoding="async"><img src="img/american-express-132.webp" alt="American Express" width="44" height="15" loading="lazy" decoding="async"><img src="img/rhlogopng-102.webp" alt="Reward Hospitality account" width="34" height="15" loading="lazy" decoding="async"><img src="img/paypal-white-183.webp" alt="PayPal" width="61" height="15" loading="lazy" decoding="async"><img src="img/zip_500-x-183_reverse@2x-123.webp" alt="Zip" width="41" height="15" loading="lazy" decoding="async"><img src="img/direct-debit-135.webp" alt="Direct Debit" width="45" height="15" loading="lazy" decoding="async"><img src="img/google-pay-logo-transparent-114.webp" alt="Google Pay" width="38" height="15" loading="lazy" decoding="async"><img src="img/apple-pay-logo-transparent-96.webp" alt="Apple Pay" width="32" height="15" loading="lazy" decoding="async"><img src="https://www.rewardhospitality.com.au/Themes/BPDTHEME01/theme-client-updates/img/payment-icons/SilverChef-Logo.svg" alt="SilverChef" width="31" height="15" loading="lazy"></div></div>
 </div></footer>
 
 <dialog id="qvd" class="modal" aria-label="Quick view"><button class="dx" type="button" data-close aria-label="Close">&times;</button><div id="qvbody"></div></dialog>
@@ -860,8 +899,11 @@ document.querySelectorAll("[data-car]").forEach(function(c){
   r.querySelector(".add").addEventListener("click",function(){add(c,+qi.value);qv.close()});
   if(d.full==="1"){fetch("pd/"+d.code+".json").then(function(x){return x.json()}).then(function(j){
    var g=r.querySelector(".qvi");if(j.gallery&&j.gallery.length>1){var th=document.createElement("div");th.className="gthumbs";j.gallery.forEach(function(gi,k){var b=document.createElement("button");b.type="button";b.setAttribute("aria-label","Image "+(k+1));if(!k)b.setAttribute("aria-current","true");b.innerHTML='<img alt="" width="60" height="60">';b.querySelector("img").src=gi.thumb;b.onclick=function(){im.src=gi.src;th.querySelectorAll("button").forEach(function(x){x.removeAttribute("aria-current")});b.setAttribute("aria-current","true")};th.appendChild(b)});g.parentNode.appendChild(th)}
-   var det=r.querySelector("details");det.innerHTML='<summary>Product details</summary><div class="rich"></div>'+(j.specs&&j.specs.length?'<h3 class="qvh">Technical specifications</h3><table class="specs"></table>':'')+'<p><a class="pl" href="'+j.page+'">View full product page</a></p>';
-   det.querySelector(".rich").innerHTML=j.description||"";var tb=det.querySelector(".specs");if(tb)j.specs.forEach(function(s){var tr=document.createElement("tr");tr.innerHTML="<th></th><td></td>";tr.firstChild.textContent=s[0];tr.lastChild.textContent=s[1];tb.appendChild(tr)});
+   var det=r.querySelector("details");det.innerHTML='<summary>Product details</summary><div class="rich"></div>';
+   var last=det;if(j.specs&&j.specs.length){var ds=document.createElement("details");ds.className="qvsec";ds.innerHTML='<summary>Technical specifications</summary><table class="specs"></table>';det.after(ds);last=ds}
+   var dd=document.createElement("details");dd.className="qvsec";dd.innerHTML='<summary>Downloads</summary><ul class="dls"></ul>';(j.downloads||[]).forEach(function(x){var li=document.createElement("li");li.innerHTML='<a target="_blank" rel="noopener"></a> <small></small>';li.firstChild.href=x.h;li.firstChild.textContent=x.t;li.lastChild.textContent=x.size;dd.querySelector("ul").appendChild(li)});if(!(j.downloads||[]).length)dd.querySelector("ul").outerHTML="<p>No downloads for this product.</p>";last.after(dd);
+   var pl=document.createElement("p");pl.innerHTML='<a class="pl" href="'+j.page+'">View full product page</a>';dd.after(pl);var tb0=r.querySelector(".specs");
+   det.querySelector(".rich").innerHTML=j.description||"";var tb=tb0;if(tb)j.specs.forEach(function(s){var tr=document.createElement("tr");tr.innerHTML="<th></th><td></td>";tr.firstChild.textContent=s[0];tr.lastChild.textContent=s[1];tb.appendChild(tr)});
    if(j.inc){var pe=document.createElement("p");pe.className="qvinc";pe.textContent=j.inc+" inc GST";r.querySelector(".pr").after(pe)}
   }).catch(function(){})}
   open(qv)});
@@ -926,8 +968,7 @@ window.rhMenus=(function(){var p=null;function e(s){return String(s).replace(/&/
 (function(){
  function $(s,r){return (r||document).querySelector(s)}function $$(s,r){return [].slice.call((r||document).querySelectorAll(s))}
  var rm=$("[data-rmore]");if(rm){rm.addEventListener("click",function(){var i=$("#intro"),o=i.classList.toggle("open");rm.textContent=o?"Read less":"Read more";rm.setAttribute("aria-expanded",o)})}
- var grid=$("#pgrid");
- if(grid){var cards=$$(".card",grid),order=cards.slice(),num=function(s){return parseFloat(String(s).replace(/[$,]/g,""))||0};
+ window.rhInitList=function(){var grid=$("#pgrid");if(!grid||grid.dataset.init||!grid.querySelector(".card"))return;grid.dataset.init=1;var cards=$$(".card",grid),order=cards.slice(),num=function(s){return parseFloat(String(s).replace(/[$,]/g,""))||0};
   function apply(){var sel={};$$("[data-f]:checked").forEach(function(x){(sel[x.dataset.f]=sel[x.dataset.f]||[]).push(x.value)});var n=0;
    cards.forEach(function(c){var ok=Object.keys(sel).every(function(k){return sel[k].indexOf(c.dataset[k])>=0});c.hidden=!ok;if(ok)n++});
    $(".noresult").hidden=n>0;var lc=$(".lcount");lc.textContent=Object.keys(sel).length?("Showing "+n+" of "+cards.length+" on this page (filtered)"):("Showing 1 \u2013 "+cards.length+" of "+(+lc.dataset.total).toLocaleString("en-AU"));
@@ -939,11 +980,77 @@ window.rhMenus=(function(){var p=null;function e(s){return String(s).replace(/&/
    if(f)list.sort(f);list.forEach(function(c){grid.appendChild(c)});rhDefer(grid)});
   $$("[data-view]").forEach(function(b){b.addEventListener("click",function(){grid.classList.toggle("list",b.dataset.view==="list");$$("[data-view]").forEach(function(x){x.setAttribute("aria-pressed",x===b)})})});
   document.addEventListener("click",function(e){$$("details.fdd[open]").forEach(function(x){if(!x.contains(e.target))x.open=false})});
- }
+ };rhInitList();
  var gimg=$("#gimg");
  if(gimg){var th=$$(".gthumbs button"),gi=0;function show(i){if(!th.length)return;gi=(i+th.length)%th.length;var b=th[gi];gimg.src=b.dataset.src;gimg.srcset=b.dataset.srcset;th.forEach(function(x){x.removeAttribute("aria-current")});b.setAttribute("aria-current","true")}
   th.forEach(function(b,i){b.addEventListener("click",function(){show(i)})});$$("[data-g]").forEach(function(b){b.addEventListener("click",function(){show(gi+(+b.dataset.g))})})}
  $$("[data-ptab]").forEach(function(b){b.addEventListener("click",function(){$$("[data-ptab]").forEach(function(x){x.setAttribute("aria-selected",x===b)});$$("[data-ppanel]").forEach(function(p){p.hidden=p.dataset.ppanel!==b.dataset.ptab})})});
+})();
+
+/* ---------- v13: predictive search, search / sample category list, sample product page, availability ---------- */
+(function(){
+ function $(s,r){return (r||document).querySelector(s)}function $$(s,r){return [].slice.call((r||document).querySelectorAll(s))}
+ function e(s){return String(s==null?"":s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;")}
+ var P=null;function data(){if(!P)P=fetch("search.json").then(function(r){if(!r.ok)throw 0;return r.json()});return P}
+ function words(q){return q.toLowerCase().split(/\s+/).filter(Boolean)}
+ function hit(p,w){var h=(p.name+" "+p.code+" "+p.brand+" "+p.cat).toLowerCase();return w.every(function(x){return h.indexOf(x)>=0})}
+ function href(p){return p.page||("product.html?code="+encodeURIComponent(p.code))}
+ function ribs(p){return (p.badges||[]).map(function(b){return '<span class="rib '+(b.type==="goldstar"?"gold":e(b.type))+'">'+e(b.t)+'</span>'}).join("")}
+ var STEP='<div class="step"><button type="button" data-s="-1" aria-label="Less">&minus;</button><input type="number" value="1" min="1" inputmode="numeric" aria-label="Quantity"><button type="button" data-s="1" aria-label="More">+</button></div>';
+ window.rhCard=function(p,i){var oos=p.availCls==="out-of-stock",im=i<8?'src="'+e(p.img)+'" loading="lazy"':'src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" data-src="'+e(p.img)+'"';
+  return '<article class="card" data-key="x'+e(p.code)+'" data-code="'+e(p.code)+'" data-name="'+e(p.name)+'" data-price="'+e(p.price)+'" data-was="'+e(p.was)+'" data-unit="'+e(p.unit)+'" data-avail="'+e(p.avail)+'" data-oos="'+(oos?1:0)+'" data-promo="'+e((p.promo||[]).join(" | "))+'" data-brand="'+e(p.brand)+'" data-type="'+e(p.type)+'" data-img="'+e(p.img)+'" data-med="'+e(p.med)+'"'+(p.page?' data-full="1"':'')+'>'
+  +'<div class="ribs">'+ribs(p)+'</div><button type="button" class="fav" aria-pressed="false" aria-label="Favourite"><svg width="18" height="18" aria-hidden="true"><use href="#i-heart"/></svg></button>'
+  +'<a href="'+e(href(p))+'" class="pi"><img '+im+' decoding="async" alt="'+e(p.code+" "+p.name)+'" width="250" height="250">'+(p.promo||[]).map(function(t){return '<span class="cash">'+e(t)+'</span>'}).join("")+'</a>'
+  +'<button type="button" class="qv"><svg width="16" height="16" aria-hidden="true"><use href="#i-eye"/></svg>Quick View</button>'
+  +'<div class="cb"><h3><a href="'+e(href(p))+'">'+e(p.name)+'</a></h3><div class="row"><span class="stk '+e(p.availCls)+'"><svg width="16" height="16" aria-hidden="true"><use href="#i-tick"/></svg>'+e(String(p.avail).toUpperCase())+'</span><span class="sku">CODE: '+e(p.code)+'</span></div>'
+  +'<div class="pr">'+(p.was?'<s>'+e(p.was)+'</s><b class="red">'+e(p.price)+'</b>':'<b>'+e(p.price)+'</b>')+'<small>'+e(p.unit)+' ex. GST</small></div>'
+  +'<div class="buy">'+STEP+'<button type="button" class="add"'+(oos?" disabled":"")+'>Add to cart</button></div></div></article>'};
+ /* predictive search dropdown */
+ var q=$("#q"),drop=$("#sdrop"),tm;
+ if(q&&drop){
+  var close=function(){drop.hidden=true};
+  var render=function(v){var w=words(v);if(!w.length){close();return}data().then(function(d){
+   var hits=d.products.filter(function(p){return hit(p,w)});
+   var tops={};hits.forEach(function(p){var c=(p.cat||"").split("/");if(!c[0])return;var t=tops[c[0]]=tops[c[0]]||{n:0,subs:{}};t.n++;if(c[1])t.subs[c[1]]=(t.subs[c[1]]||0)+1});
+   var catHits=d.categories.filter(function(c){return w.every(function(x){return c.t.toLowerCase().indexOf(x)>=0})||c.subs.some(function(s){return w.every(function(x){return s.t.toLowerCase().indexOf(x)>=0})})});
+   var left=Object.keys(tops).map(function(k){var t=tops[k];return '<details><summary>'+e(k)+' ('+t.n+')</summary>'+Object.keys(t.subs).map(function(s){return '<a href="search.html?q='+encodeURIComponent(v)+'&amp;cat='+encodeURIComponent(k+"/"+s)+'">'+e(s)+' ('+t.subs[s]+')</a>'}).join("")+'<a href="search.html?q='+encodeURIComponent(v)+'&amp;cat='+encodeURIComponent(k)+'">All '+e(k)+'</a></details>'}).join("")
+    +catHits.filter(function(c){return !tops[c.t]}).slice(0,6).map(function(c){return '<a class="sdcat" href="'+e(c.h)+'">'+e(c.t)+'</a>'}).join("");
+   drop.innerHTML='<button type="button" class="dx" data-sclose aria-label="Close search">&times;</button><div class="sdl"><p class="sdh">"'+e(v)+'" Categories</p>'+(left||'<p class="snote">No matching categories</p>')+'</div><div class="sdr"><p class="sdh">Recommended products</p>'+(hits.length?'<div class="sdgrid">'+hits.slice(0,9).map(function(p){return '<a class="sdp" href="'+e(href(p))+'"><span class="sdc">CODE: '+e(p.code)+'</span><img src="'+e(p.img)+'" alt="" width="90" height="90" loading="lazy"><span class="sdn">'+e(p.name)+'</span><span class="sdpr">'+(p.was?'<s>'+e(p.was)+'</s>':'')+'<b>'+e(p.price)+'</b><small>ex. GST</small></span></a>'}).join("")+'</div><a class="btn" href="search.html?q='+encodeURIComponent(v)+'">View All ('+hits.length+')</a>':'<p class="snote">No products found in this mockup\'s pulled products.</p>')+'</div>';
+   drop.hidden=false}).catch(function(){})};
+  q.addEventListener("input",function(){clearTimeout(tm);tm=setTimeout(function(){render(q.value.trim())},150)});
+  q.addEventListener("focus",function(){data();if(q.value.trim())render(q.value.trim())});
+  document.addEventListener("click",function(ev){if(ev.target.closest("[data-sclose]")||(!drop.hidden&&!ev.target.closest("#sdrop")&&ev.target!==q))close()});
+  document.addEventListener("keydown",function(ev){if(ev.key==="Escape")close()});
+  var p0=new URLSearchParams(location.search).get("q");if(p0&&$("[data-search]"))q.value=p0;
+ }
+ /* search results / sample category / brand list */
+ var sp=$("[data-search]");
+ if(sp){var u=new URLSearchParams(location.search),sq=(u.get("q")||"").trim(),sc=u.get("cat")||"",sb=u.get("brand")||"";
+  var title=sq?'Search results for "'+sq+'"':sc?sc.split("/").pop():sb?sb:"All products";
+  $("#stitle").textContent=title;$("#scrumb").textContent=sq?'Search "'+sq+'"':(sc||sb||"Products");document.title=title+" - speed test mockup";
+  data().then(function(d){var w=words(sq);var list=d.products.filter(function(p){return (!w.length||hit(p,w))&&(!sc||(p.cat+"/").toLowerCase().indexOf(sc.toLowerCase()+"/")===0)&&(!sb||p.brand.toLowerCase()===sb.toLowerCase())});
+   var note=$("#snote");if((sc||sb)&&!sq)note.textContent="Sample list: "+list.length+" pulled product"+(list.length===1?"":"s")+" in "+(sc||sb)+". The CV version lists the full range.";
+   var g=$("#pgrid");g.innerHTML=list.map(window.rhCard).join("");var lc=$(".lcount");lc.dataset.total=list.length;lc.textContent=list.length?"Showing 1 – "+list.length+" of "+list.length:"";$(".noresult").hidden=list.length>0;
+   var f=function(k,label){var m={};list.forEach(function(p){if(p[k])m[p[k]]=(m[p[k]]||0)+1});var ks=Object.keys(m).sort();return ks.length?'<details class="fdd"><summary>'+label+'</summary><div class="fopts">'+ks.map(function(v){return '<label><input type="checkbox" data-f="'+k+'" value="'+e(v)+'"> '+e(v)+' <small>('+m[v]+')</small></label>'}).join("")+'</div></details>':''};
+   $("#sfacets").innerHTML=f("brand","Brand")+f("type","Product Type");
+   window.rhDefer(g);window.rhInitList();
+   var fv={};try{fv=JSON.parse(localStorage.getItem("rhFav"))||{}}catch(x){}$$(".card",g).forEach(function(c){if(fv[c.dataset.key]){var b=c.querySelector(".fav");b.classList.add("on");b.setAttribute("aria-pressed","true")}});
+  }).catch(function(){$(".lcount").textContent="Search data unavailable."})}
+ /* sample product page (products without a built detail page) */
+ var ps=$("[data-psample]");
+ if(ps){var code=new URLSearchParams(location.search).get("code")||"";data().then(function(d){var p=d.products.filter(function(x){return x.code===code})[0];
+   if(!p){ps.innerHTML='<p class="snote">Product not found in this mockup.</p>';return}if(p.page){location.replace(p.page);return}
+   document.title=p.name+" - speed test mockup";$("#pcrumb").textContent=p.name;var oos=p.availCls==="out-of-stock";
+   ps.innerHTML='<p class="snote">Sample product page: the full gallery, description and specs are built for 7 products in this mockup; this one shows its list data.</p><div class="pdtop"><div class="gal"><div class="gmain"><div class="ribs">'+ribs(p)+'</div><img id="psimg" src="'+e(p.med)+'" alt="'+e(p.name)+'" width="500" height="500"></div></div>'
+    +'<div class="pinfo"><div class="code">PRODUCT CODE: '+e(p.code)+'</div><h1>'+e(p.name)+'</h1>'+(p.brand?'<p class="pbrand">Brand: <b>'+e(p.brand)+'</b></p>':'')+'<p class="stk '+e(p.availCls)+'"><svg width="16" height="16" aria-hidden="true"><use href="#i-tick"/></svg>'+e(String(p.avail).toUpperCase())+'</p>'
+    +'<div class="pprices"><div class="pex">'+(p.was?'<s>'+e(p.was)+'</s>':'')+'<b class="'+(p.was?'red':'')+'">'+e(p.price)+'</b> ex GST <small>'+e(p.unit)+'</small></div></div>'+((p.promo||[])[0]?'<p class="cash ppromo">'+e(p.promo[0])+'</p>':'')
+    +'<div class="card pcard" data-key="d'+e(p.code)+'" data-code="'+e(p.code)+'" data-name="'+e(p.name)+'" data-price="'+e(p.price)+'" data-was="'+e(p.was)+'" data-unit="'+e(p.unit)+'" data-avail="'+e(p.avail)+'" data-oos="'+(oos?1:0)+'" data-img="'+e(p.img)+'"><div class="buy">'+STEP+'<button type="button" class="add"'+(oos?" disabled":"")+'>Add to cart</button></div></div>'
+    +'<p class="pzip">or pay nothing today with <b>Zip</b></p><p class="snote"><a href="'+e(p.live)+'">See this product on the live site</a></p></div></div>';
+   var pi=$("#psimg");pi.onerror=function(){pi.onerror=null;pi.src=p.img}}).catch(function(){ps.innerHTML='<p class="snote">Product data unavailable.</p>'})}
+ /* check availability (store list only; no stock lookup in the mockup) */
+ var af=$("[data-availform]");
+ if(af){af.addEventListener("submit",function(ev){ev.preventDefault();var v=$("#availq").value.trim().toLowerCase(),ul=$(".availlist");var st=$$("#storelist [data-store]").map(function(b){return b.dataset.store});var m=st.filter(function(s){return !v||s.toLowerCase().indexOf(v)>=0});var show=(m.length?m:st).slice(0,8);
+  ul.innerHTML=show.map(function(){return '<li><b></b><span>Stock check is live in the CV version</span></li>'}).join("");[].forEach.call(ul.querySelectorAll("b"),function(b,i){b.textContent=show[i]});ul.hidden=false})}
 })();
 </script>
 </body>

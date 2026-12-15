@@ -45,7 +45,7 @@ export function trackerMeta(raw) {
 }
 const titleCase = (s) => s.toLowerCase().replace(/(^|[\s\-/])([a-z])/g, (a, b, c) => b + c.toUpperCase());
 function withMeta(list, meta) {
-  return list.map((p) => { const x = meta[p.code]; return x ? { ...p, brand: titleCase(x.brand), type: x.cat.split('/').pop() } : p; });
+  return list.map((p) => { const x = meta[p.code]; return x ? { ...p, brand: titleCase(x.brand), type: x.cat.split('/').pop(), cat: x.cat } : p; });
 }
 
 export function extract(doc, raw = '') {
