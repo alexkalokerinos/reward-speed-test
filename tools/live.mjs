@@ -47,10 +47,20 @@ const url = (h) => LOCAL[pathOf(h)] || (CATPATH[pathOf(h)] ? 'search.html?cat=' 
 const slug = (p) => p.split('/').pop().replace(/%20|\(|\)| /g, '-').replace(/\.(jpe?g|png|gif|webp|svg)$/i, '').replace(/-+/g, '-').replace(/^-|-$/g, '').toLowerCase();
 const enc = (p) => p.replace(/ /g, '%20');
 
+// REFRESH: none = reuse live pages cached by earlier runs (only pages not cached yet are pulled),
+// pages / all = pull every page again. The workflow keeps .cache between runs.
+const REFRESH = process.env.REFRESH || 'none';
+const PCACHE = '.cache/pages';
+const pstat = { cached: 0, pulled: 0 };
+const pfile = (path) => `${PCACHE}/${(path.replace(/^\/+/, '') || 'home').replace(/[^a-z0-9._-]+/gi, '_')}.html`;
 async function get(path) {
+  const f = pfile(path);
+  if (REFRESH === 'none') { try { const t = await fs.readFile(f, 'utf8'); pstat.cached++; return t; } catch {} }
   const res = await fetch(abs(path), { headers: { 'User-Agent': 'Mozilla/5.0 (speed-test mockup build)' } });
   if (!res.ok) throw new Error(`${path} returned ${res.status}`);
-  return res.text();
+  const t = await res.text();
+  await fs.mkdir(PCACHE, { recursive: true }); await fs.writeFile(f, t); pstat.pulled++;
+  return t;
 }
 let D;
 // top-level categories from the live menu become list pages too (kitchenware.html, tabletop.html ...)
@@ -62,6 +72,14 @@ function addCatLists() {
     if (!k || k === '/' || LOCAL[k] || /^\/(sale|industry)/.test(k) || k.split('/').length !== 2) continue;
     const key = k.slice(1).replace(/[^a-z0-9]+/g, '-');
     const l = { file: `${key}.html`, path: k, key, cat: true };
+    add.push(l); LOCAL[k] = l.file;
+  }
+  // second level (e.g. /equipment/commercial-kitchen-equipment): same page layout, tiles link one level deeper
+  for (const c of D.categories) for (const sc of c.subs || []) {
+    const k = pathOf(sc.h);
+    if (!k || LOCAL[k] || /^\/(sale|industry)/.test(k) || k.split('/').length !== 3) continue;
+    const key = k.slice(1).replace(/[^a-z0-9]+/g, '-');
+    const l = { file: `${key}.html`, path: k, key, cat: true, sub: true, catName: `${c.t}/${sc.t}` };
     add.push(l); LOCAL[k] = l.file;
   }
   LISTS.splice(at, 0, ...add);
@@ -77,10 +95,13 @@ if (process.argv[2]) {
   D = extract(parse(home), home);
   addCatLists();
   D.lists = {};
-  for (const l of LISTS) {
-    try { const h = await get(l.path); D.lists[l.key] = extractList(parse(h), h); }
-    catch (e) { if (!l.cat) throw e; console.log(`Category page skipped: ${l.path} (${e.message})`); }
-  }
+  const queue = [...LISTS];
+  await Promise.all(Array.from({ length: 4 }, async () => {
+    for (let l; (l = queue.shift());) {
+      try { const h = await get(l.path); D.lists[l.key] = extractList(parse(h), h); }
+      catch (e) { if (!l.cat) throw e; console.log(`Category page skipped: ${l.path} (${e.message})`); }
+    }
+  }));
   D.products = {};
   const all = [...D.best, ...D.sale, ...Object.values(D.lists).flatMap((x) => x.products)];
   for (const code of DETAIL) {
@@ -162,7 +183,8 @@ const dd = (it) => it.items.length
   ? `<div class="dd"><a class="ni${isRed(it.t) ? ' r' : ''}" href="${esc(url(it.h))}" aria-haspopup="true">${esc(it.t)}</a><ul class="ddl">${it.items.map((x) => `<li><a href="${esc(url(x.h))}">${esc(x.t)}</a></li>`).join('')}</ul></div>`
   : `<a class="ni${isRed(it.t) ? ' r' : ''}" href="${esc(url(it.h))}">${esc(it.t)}</a>`;
 const nav = `<div class="dd mh"><button class="ni" type="button" id="megabtn" aria-expanded="false" aria-controls="mega">Products</button></div>${D.top.map(dd).join('')}`;
-const stamp = `Menus and products pulled from the live site ${new Date().toLocaleString('en-AU', { timeZone: 'Australia/Brisbane', dateStyle: 'medium', timeStyle: 'short' })} (Brisbane)`;
+const pulledAt = await fs.stat(pfile('/')).then((x) => x.mtime).catch(() => new Date());
+const stamp = `Menus and products pulled from the live site ${pulledAt.toLocaleString('en-AU', { timeZone: 'Australia/Brisbane', dateStyle: 'medium', timeStyle: 'short' })} (Brisbane)`;
 
 let base = await fs.readFile('index.html', 'utf8');
 const put = (html, k, v) => {
@@ -187,10 +209,11 @@ for (const l of LISTS) {
   const L = D.lists[l.key];
   const facet = (k) => { const m = {}; for (const p of L.products) if (p[k]) m[p[k]] = (m[p[k]] || 0) + 1; return Object.entries(m).sort((a, b) => a[0].localeCompare(b[0])); };
   const fbox = (k, label) => { const f = facet(k); return f.length ? `<details class="fdd"><summary>${label}</summary><div class="fopts">${f.map(([v, n]) => `<label><input type="checkbox" data-f="${k}" value="${esc(v)}"> ${esc(v)} <small>(${n})</small></label>`).join('')}</div></details>` : ''; };
-  const tiles = L.tiles.map((t) => `<a class="ctile" href="${esc(url(t.h))}"><img src="img/${addImg(t.img, 'c-' + slug(t.img), [500])}-500.webp" alt="" width="250" height="250" loading="lazy" decoding="async"><span>${esc(t.t)}</span></a>`).join('');
+  const tileHref = (t) => { const u = url(t.h); return l.sub && /^https?:/.test(u) ? 'search.html?cat=' + encodeURIComponent(`${l.catName}/${t.t}`) : u; };
+  const tiles = L.tiles.map((t) => `<a class="ctile" href="${esc(tileHref(t))}"><img src="img/${addImg(t.img, 'c-' + slug(t.img), [500])}-500.webp" alt="" width="250" height="250" loading="lazy" decoding="async"><span>${esc(t.t)}</span></a>`).join('');
   const shown = L.products.length;
-  const main = crumbs(L.crumbs.length ? L.crumbs : [{ t: L.title.replace(/^Hospitality /, ''), h: l.path }])
-    + `<section class="lbanner" style="background:${L.bg || l.bg || '#14304e'}"><div class="w"><h1>${esc(L.title)}</h1>${(L.icon || l.icon) ? `<img src="${SITE}${L.icon || l.icon}" alt="" width="70" height="70">` : ''}</div></section>`
+  const bc = crumbs(L.crumbs.length ? L.crumbs : [{ t: L.title.replace(/^Hospitality /, ''), h: l.path }]).replace('class="crumbs w"', 'class="crumbs bcr"');
+  const main = `<section class="lbanner" style="background:${L.bg || l.bg || '#14304e'}"><div class="w">${bc}<div class="lbrow"><h1>${esc(L.title)}</h1>${(L.icon || l.icon) ? `<img src="${SITE}${L.icon || l.icon}" alt="" width="70" height="70">` : ''}</div></div></section>`
     + `<div class="w lp">`
     + (L.intro.length ? `<div class="intro" id="intro">${L.intro.map((t) => `<p>${esc(t)}</p>`).join('')}</div><button type="button" class="rmore" data-rmore aria-controls="intro" aria-expanded="false">Read more</button>` : '')
     + (tiles ? `<div class="ctiles">${tiles}</div><h2 class="lh2">Explore our range of ${esc(L.title)} Products</h2>` : '')
@@ -260,16 +283,17 @@ await fs.writeFile(`${OUT}/search.html`, page('Search', 'Search - Reward Hospita
 const pMain = `<nav class="crumbs w" aria-label="Breadcrumb"><a href="index.html">Home</a> <span>/</span> <b id="pcrumb">Product</b></nav><div class="w pdp" id="psample" data-psample><p class="snote">Loading product...</p></div>`;
 await fs.writeFile(`${OUT}/product.html`, page('Product', 'Product - Reward Hospitality speed test mockup', pMain));
 // test page: every page with PageSpeed links
-const allPages = [['Homepage', 'index.html'], ...LISTS.map((l) => [`List: ${D.lists[l.key].title}`, l.file]), ...Object.entries(D.products).map(([c, p]) => [`Product: ${p.name}`, PRODPAGE[c]]), ['Search results (sample: "slicer")', 'search.html?q=slicer'], ['Sample sub-category list', 'search.html?cat=' + encodeURIComponent((() => { const n = {}; for (const p of idx.values()) { const c = (p.cat || '').split('/').slice(0, 2).join('/'); if (c.includes('/')) n[c] = (n[c] || 0) + 1; } return Object.entries(n).sort((a, b) => b[1] - a[1])[0]?.[0] || 'Kitchenware'; })())], ['Sample product page', `product.html?code=${encodeURIComponent([...idx.keys()].find((k) => !PRODPAGE[k]) || '')}`]];
+const allPages = [['Homepage', 'index.html'], ...LISTS.map((l) => [`${l.sub ? 'Sub-category' : 'List'}: ${D.lists[l.key].title}`, l.file]), ...Object.entries(D.products).map(([c, p]) => [`Product: ${p.name}`, PRODPAGE[c]]), ['Search results (sample: "slicer")', 'search.html?q=slicer'], ['Sample sub-category list', 'search.html?cat=' + encodeURIComponent((() => { const n = {}; for (const p of idx.values()) { const c = (p.cat || '').split('/').slice(0, 2).join('/'); if (c.includes('/')) n[c] = (n[c] || 0) + 1; } return Object.entries(n).sort((a, b) => b[1] - a[1])[0]?.[0] || 'Kitchenware'; })())], ['Sample product page', `product.html?code=${encodeURIComponent([...idx.keys()].find((k) => !PRODPAGE[k]) || '')}`]];
 const psi = (u, f) => `https://pagespeed.web.dev/report?url=${encodeURIComponent(PAGES_URL + u)}&form_factor=${f}`;
 const tMain = `<div class="w lp"><h1 class="lh2" style="margin-top:24px">Pages in this mockup</h1><p class="snote">${esc(stamp)}. Open a page, or run it through Google PageSpeed Insights.</p><table class="specs ttable"><thead><tr><th>Page</th><th>Open</th><th>PageSpeed</th></tr></thead><tbody>${allPages.map(([n, u]) => `<tr><td>${esc(n)}</td><td><a href="${esc(u)}">${esc(u)}</a></td><td><a href="${esc(psi(u, 'mobile'))}" target="_blank" rel="noopener">Mobile</a> &middot; <a href="${esc(psi(u, 'desktop'))}" target="_blank" rel="noopener">Desktop</a></td></tr>`).join('')}</tbody></table></div>`;
 await fs.writeFile(`${OUT}/test.html`, page('Page list and speed tests', 'Page list - Reward Hospitality speed test mockup', tMain));
 
 // ---------- mockup page switcher (every page): Prev / Next + full list ----------
-const navPages = [...allPages, ['Page list & speed tests', 'test.html']];
+const subFiles = new Set(LISTS.filter((l) => l.sub).map((l) => l.file));
+const navPages = [...allPages.filter(([, u]) => !subFiles.has(u)), ['Page list & speed tests', 'test.html']];
 const pbar = `<details class="mbar" id="mbar"><summary>Mockup pages</summary><div class="mbin"><div class="mbnav"><a href="#" data-mb="-1">&lt; Prev</a><span id="mbpos"></span><a href="#" data-mb="1">Next &gt;</a></div><ol>${navPages.map(([n, u]) => `<li><a href="${esc(u)}">${esc(n.replace(/^(List|Product): /, ''))}</a><small>${/^(List|Product):/.test(n) ? n.split(':')[0] : /^(Search|Sample)/.test(n) ? 'Sample' : ''}</small></li>`).join('')}</ol></div></details>`
-  + `<script>(function(){var b=document.getElementById("mbar");if(!b)return;var a=[].slice.call(b.querySelectorAll("ol a")),cur=-1,here=(location.pathname.split("/").pop()||"index.html")+location.search;a.forEach(function(x,i){if(x.getAttribute("href")===here||(cur<0&&x.getAttribute("href").split("?")[0]===here.split("?")[0]&&!location.search)){cur=i}});if(cur<0)a.forEach(function(x,i){if(cur<0&&x.getAttribute("href").split("?")[0]===here.split("?")[0])cur=i});if(cur>=0)a[cur].setAttribute("aria-current","page");document.getElementById("mbpos").textContent=(cur+1)+" / "+a.length;b.addEventListener("click",function(e){var m=e.target.closest("[data-mb]");if(!m)return;e.preventDefault();location.href=a[(Math.max(cur,0)+(+m.dataset.mb)+a.length)%a.length].getAttribute("href")})})();</script>`;
-for (const f of [...new Set(navPages.map(([, u]) => u.split('?')[0]))]) {
+  + `<script>(function(){var b=document.getElementById("mbar");if(!b)return;var a=[].slice.call(b.querySelectorAll("ol a")),cur=-1,here=(location.pathname.split("/").pop()||"index.html")+location.search;a.forEach(function(x,i){if(x.getAttribute("href")===here||(cur<0&&x.getAttribute("href").split("?")[0]===here.split("?")[0]&&!location.search)){cur=i}});if(cur<0)a.forEach(function(x,i){if(cur<0&&x.getAttribute("href").split("?")[0]===here.split("?")[0])cur=i});if(cur>=0)a[cur].setAttribute("aria-current","page");document.getElementById("mbpos").textContent=cur<0?"Sub-category":(cur+1)+" / "+a.length;b.addEventListener("click",function(e){var m=e.target.closest("[data-mb]");if(!m)return;e.preventDefault();location.href=a[(Math.max(cur,0)+(+m.dataset.mb)+a.length)%a.length].getAttribute("href")})})();</script>`;
+for (const f of [...new Set([...navPages, ...allPages].map(([, u]) => u.split('?')[0]))]) {
   const fp = `${OUT}/${f}`;
   const h = await fs.readFile(fp, 'utf8');
   await fs.writeFile(fp, h.replace('</body>', pbar + '</body>'));
@@ -283,4 +307,5 @@ const have = new Set(list.map((x) => x.name));
 for (const im of images) if (!have.has(im.name)) { have.add(im.name); list.push(im); }
 await fs.writeFile('tools/images.json', JSON.stringify(list, null, 1));
 await fs.writeFile('live-data.json', JSON.stringify(D));
+console.log(`Live pages: ${pstat.pulled} pulled, ${pstat.cached} reused from cache (REFRESH=${REFRESH})`);
 console.log(`Wrote ${OUT}/: index.html, ${LISTS.map((l) => l.file).join(', ')}, ${Object.keys(PRODPAGE).length} product pages, search.html, product.html, test.html; search index ${idx.size} products; ${list.length} image entries.`);
