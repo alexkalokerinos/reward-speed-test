@@ -10,7 +10,7 @@ function cardFrom(tt, root) {
   while (c && c !== root && !c.querySelector('.widget-product-ribbon')) c = c.parentElement;
   if (!c || !c.querySelector('.widget-product-ribbon')) return null;
   const r = c.querySelector('.widget-product-ribbon');
-  const d = (k) => r.getAttribute('data-' + k) || '';
+  const d = (k) => attr(r, 'data-' + k) || '';
   const img = c.querySelector('img.product-img');
   // availability + unit sit in sibling zones: widen to this product's own wrapper
   let w = c;
@@ -115,7 +115,7 @@ function clean(el) {
 export function extractProduct(doc, raw) {
   const C = doc.querySelector('#product_display_container') || doc.body;
   const r = C.querySelector('.widget-product-ribbon');
-  const d = (k) => (r ? r.getAttribute('data-' + k) || '' : '');
+  const d = (k) => attr(r, 'data-' + k) || '';
   const panels = {};
   for (const p of C.querySelectorAll('.rh-pdp-product-tabs__panel')) panels[T(p.querySelector('h2')).toLowerCase()] = p;
   const det = panels['product detail'], spec = panels['technical specifications'], dl = panels['downloads'];
@@ -142,3 +142,5 @@ export function extractProduct(doc, raw) {
     related: withMeta(related.slice(0, 12), meta),
   };
 }
+// CV writes some data- attributes in camelCase (data-hasDiscount); browsers lowercase them, linkedom keeps the case - match either
+const attr = (el, k) => { if (!el) return ''; const v = el.getAttribute(k); if (v != null) return v; const a = [...el.attributes].find((x) => x.name.toLowerCase() === k); return a ? a.value : ''; };

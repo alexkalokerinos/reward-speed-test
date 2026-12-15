@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Reward Hospitality homepage - speed test mockup v13</title>
+<title>Reward Hospitality homepage - speed test mockup v14</title>
 <meta name="description" content="Speed test mockup of the Reward Hospitality homepage using live images.">
 <meta name="robots" content="noindex,nofollow">
 <link rel="icon" href="data:,">
@@ -595,10 +595,10 @@ html{scroll-padding-top:190px}
 <div class="cb"><h3><a href="#">Pro.equip Steam Canopy Suits Passthrough Dishwasher Stainless Steel 1100x1100x600mm</a></h3><span class="sku">CODE: 4007088</span><span class="stk">IN STOCK</span>
 <div class="pr"><b>$2,172.22</b> <small>each ex. GST</small></div>
 <div class="buy"><label class="sr" for="q4007088">Quantity</label><input id="q4007088" type="number" value="1" min="1" inputmode="numeric"><button type="button" class="add">Add to cart</button></div></div></article>
-<article class="card" data-key="86688" data-code="" data-name="Pro.equip Digital Scale 30kg" data-price="$329.00" data-was="" data-unit="each" data-badge="GOLD STAR" data-gold="1" data-cash="0" data-oos="0" data-img="img/yh-b-front-1-250.webp" data-med="img/yh-b-front-1-73-500.webp"><span class="rib gold">GOLD STAR</span><a href="#" class="pi"><img src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" data-src="img/yh-b-front-1-250.webp" alt="Pro.equip Digital Scale 30kg" width="250" height="250" decoding="async"></a><button type="button" class="qv">Quick View</button>
+<article class="card" data-key="25252" data-code="" data-name="Pro.equip Digital Scale 30kg" data-price="$329.00" data-was="" data-unit="each" data-badge="GOLD STAR" data-gold="1" data-cash="0" data-oos="0" data-img="img/yh-b-front-1-250.webp" data-med="img/yh-b-front-1-73-500.webp"><span class="rib gold">GOLD STAR</span><a href="#" class="pi"><img src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" data-src="img/yh-b-front-1-250.webp" alt="Pro.equip Digital Scale 30kg" width="250" height="250" decoding="async"></a><button type="button" class="qv">Quick View</button>
 <div class="cb"><h3><a href="#">Pro.equip Digital Scale 30kg</a></h3><span class="stk">IN STOCK</span>
 <div class="pr"><b>$329.00</b> <small>each ex. GST</small></div>
-<div class="buy"><label class="sr" for="q86688">Quantity</label><input id="q86688" type="number" value="1" min="1" inputmode="numeric"><button type="button" class="add">Add to cart</button></div></div></article>
+<div class="buy"><label class="sr" for="q25252">Quantity</label><input id="q25252" type="number" value="1" min="1" inputmode="numeric"><button type="button" class="add">Add to cart</button></div></div></article>
 <article class="card" data-key="4004070" data-code="4004070" data-name="Pro.equip 3 Door Undercounter Freezer 465L" data-price="$3,440.00" data-was="$3,619.00" data-unit="each" data-badge="$179 OFF" data-gold="0" data-cash="1" data-oos="0" data-img="img/4004070_2-250.webp" data-med="img/4004070_2-75-500.webp"><span class="rib">$179 OFF</span><a href="#" class="pi"><img src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" data-src="img/4004070_2-250.webp" alt="4004070 Pro.equip 3 Door Undercounter Freezer 465L" width="250" height="250" decoding="async"><span class="cash">RECEIVE $200 CASHBACK</span></a><button type="button" class="qv">Quick View</button>
 <div class="cb"><h3><a href="#">Pro.equip 3 Door Undercounter Freezer 465L</a></h3><span class="sku">CODE: 4004070</span><span class="stk">IN STOCK</span>
 <div class="pr"><s>$3,619.00</s><b class="red">$3,440.00</b> <small>each ex. GST</small></div>
@@ -1049,7 +1049,8 @@ window.rhMenus=(function(){var p=null;function e(s){return String(s).replace(/&/
    var pi=$("#psimg");pi.onerror=function(){pi.onerror=null;pi.src=p.img}}).catch(function(){ps.innerHTML='<p class="snote">Product data unavailable.</p>'})}
  /* check availability (store list only; no stock lookup in the mockup) */
  var af=$("[data-availform]");
- if(af){af.addEventListener("submit",function(ev){ev.preventDefault();var v=$("#availq").value.trim().toLowerCase(),ul=$(".availlist");var st=$$("#storelist [data-store]").map(function(b){return b.dataset.store});var m=st.filter(function(s){return !v||s.toLowerCase().indexOf(v)>=0});var show=(m.length?m:st).slice(0,8);
+ if(af){af.addEventListener("submit",function(ev){ev.preventDefault();var v=$("#availq").value.trim().toLowerCase(),ul=$(".availlist");var st=$$("#storelist [data-store]").map(function(b){return b.dataset.store});var m=st.filter(function(s){return !v||s.toLowerCase().indexOf(v)>=0});var show=m.slice(0,8);
+  if(!show.length){ul.innerHTML='<li><span></span></li>';ul.querySelector("span").textContent='No store matches "'+$("#availq").value.trim()+'". Try a suburb or store name.';ul.hidden=false;return}
   ul.innerHTML=show.map(function(){return '<li><b></b><span>Stock check is live in the CV version</span></li>'}).join("");[].forEach.call(ul.querySelectorAll("b"),function(b,i){b.textContent=show[i]});ul.hidden=false})}
 })();
 </script>
