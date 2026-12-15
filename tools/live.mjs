@@ -93,7 +93,10 @@ const PH = 'data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAA
 const tick = '<svg width="16" height="16" aria-hidden="true"><use href="#i-tick"/></svg>';
 const heart = '<svg width="18" height="18" aria-hidden="true"><use href="#i-heart"/></svg>';
 const ribs = (b) => b.map((x) => `<span class="rib ${x.type === 'goldstar' ? 'gold' : esc(x.type)}">${esc(x.t)}</span>`).join('');
-const step = '<div class="step"><button type="button" data-s="-1" aria-label="Less">&minus;</button><input type="number" value="1" min="1" inputmode="numeric" aria-label="Quantity"><button type="button" data-s="1" aria-label="More">+</button></div>';
+const stepq = (q) => `<div class="step"><button type="button" data-s="-1" aria-label="Less">&minus;</button><input type="number" value="${q || 1}" min="${q || 1}" inputmode="numeric" aria-label="Quantity"><button type="button" data-s="1" aria-label="More">+</button></div>`;
+const step = stepq(1);
+// status icon: truck for Special Order (local indent), tick otherwise
+const stIcon = (cls) => `<svg width="16" height="16" aria-hidden="true"><use href="#${cls === 'local-indent' ? 'i-truck' : 'i-tick'}"/></svg>`;
 let keyN = 0;
 const card = (p, i, list, eager = 5) => {
   const s = addImg(p.img, 'p-' + slug(p.img), [250]);
@@ -102,13 +105,13 @@ const card = (p, i, list, eager = 5) => {
   const oos = p.availCls === 'out-of-stock';
   const href = PRODPAGE[p.code] || (p.code ? `product.html?code=${encodeURIComponent(p.code)}` : url(p.href));
   const im = i < eager ? `src="img/${s}-250.webp" loading="lazy" decoding="async"` : `src="${PH}" data-src="img/${s}-250.webp" decoding="async"`;
-  return `<article class="card" data-key="${esc(key)}" data-code="${esc(p.code)}" data-name="${esc(p.name)}" data-price="${esc(p.price)}" data-was="${esc(p.was)}" data-unit="${esc(p.unit)}" data-avail="${esc(p.avail)}" data-oos="${oos ? 1 : 0}" data-promo="${esc(p.promo.join(' | '))}" data-brand="${esc(p.brand || '')}" data-type="${esc(p.type || '')}" data-img="img/${s}-250.webp" data-med="img/${m}-500.webp"${PRODPAGE[p.code] ? ' data-full="1"' : ''}>`
+  return `<article class="card" data-key="${esc(key)}" data-code="${esc(p.code)}" data-name="${esc(p.name)}" data-price="${esc(p.price)}" data-was="${esc(p.was)}" data-unit="${esc(p.unit)}" data-minq="${p.minq || 1}" data-avail="${esc(p.avail)}" data-oos="${oos ? 1 : 0}" data-promo="${esc(p.promo.join(' | '))}" data-brand="${esc(p.brand || '')}" data-type="${esc(p.type || '')}" data-img="img/${s}-250.webp" data-med="img/${m}-500.webp"${PRODPAGE[p.code] ? ' data-full="1"' : ''}>`
     + `<div class="ribs">${ribs(p.badges)}</div><button type="button" class="fav" aria-pressed="false" aria-label="Favourite">${heart}</button>`
     + `<a href="${esc(href)}" class="pi"><img ${im} alt="${esc((p.code + ' ' + p.name).trim())}" width="250" height="250">${p.promo.map((t) => `<span class="cash">${esc(t)}</span>`).join('')}</a>`
     + `<button type="button" class="qv"><svg width="16" height="16" aria-hidden="true"><use href="#i-eye"/></svg>Quick View</button>`
-    + `<div class="cb"><h3><a href="${esc(href)}">${esc(p.name)}</a></h3><div class="row"><span class="stk ${p.availCls}">${tick}${esc(p.avail.toUpperCase())}</span>${p.code ? `<span class="sku">CODE: ${esc(p.code)}</span>` : ''}</div>`
+    + `<div class="cb"><h3><a href="${esc(href)}">${esc(p.name)}</a></h3><div class="row"><span class="stk ${p.availCls}">${stIcon(p.availCls)}${esc(p.avail.toUpperCase())}</span>${p.code ? `<span class="sku">CODE: ${esc(p.code)}</span>` : ''}</div>`
     + `<div class="pr">${p.was ? `<s>${esc(p.was)}</s><b class="red">${esc(p.price)}</b>` : `<b>${esc(p.price)}</b>`}<small>${esc(p.unit)} ex. GST</small></div>`
-    + `<div class="buy">${step}<button type="button" class="add"${oos ? ' disabled' : ''}>Add to cart</button></div></div></article>`;
+    + `<div class="buy">${stepq(p.minq)}<button type="button" class="add"${oos ? ' disabled' : ''}>Add to cart</button></div></div></article>`;
 };
 const split = (list, k) => { const h = list.map((p, i) => card(p, i, k)); return h.slice(0, 6).join('\n') + (h.length > 6 ? `<template class="more">${h.slice(6).join('\n')}</template>` : ''); };
 const carousel = (label, inner) => `<div class="car prods" data-auto="5000" data-car><button class="arr prev" type="button" aria-label="Previous ${label}">&lsaquo;</button><div class="track" tabindex="0" aria-label="${label}">${inner}</div><button class="arr next" type="button" aria-label="Next ${label}">&rsaquo;</button></div>`;
@@ -180,12 +183,13 @@ for (const [code, P] of Object.entries(D.products)) {
     + (gal.length > 1 ? `<button type="button" class="arr prev" data-g="-1" aria-label="Previous image">&lsaquo;</button><button type="button" class="arr next" data-g="1" aria-label="Next image">&rsaquo;</button>` : '')
     + `</div>${gal.length > 1 ? `<div class="gthumbs">${gal.map((g, i) => `<button type="button" data-gi="${i}" data-src="img/${g}-1000.webp" data-srcset="${ps(g)}" aria-label="Image ${i + 1}"${i === 0 ? ' aria-current="true"' : ''}><img src="img/${g}-120.webp" alt="" width="60" height="60" loading="lazy"></button>`).join('')}</div>` : ''}</div>`
     + `<div class="pinfo"><div class="code">PRODUCT CODE: ${esc(code)}</div><h1>${esc(P.name)}</h1>${P.brand ? `<p class="pbrand">Brand: <b>${esc(P.brand)}</b></p>` : ''}`
-    + `<p class="stk ${P.availCls}">${tick}${esc(P.avail.toUpperCase())}</p>`
+    + `<p class="prevw"><a href="${esc(abs(P.href))}#reviews" aria-label="Reviews on the live site"><span class="stars" aria-hidden="true">${'<svg width="16" height="16"><use href="#i-star"/></svg>'.repeat(5)}</span>Reviews</a><a href="${esc(abs(P.href))}#reviews">Write a review</a></p>`
+    + `<p class="stk ${P.availCls}">${stIcon(P.availCls)}${esc(P.avail.toUpperCase())}</p>`
     + `<div class="pprices">${P.inc ? `<div class="pinc">${P.was ? `<s>${esc(gst(P.was))}</s>` : ''}<b class="${P.was ? 'red' : ''}">${esc(P.inc)}</b> inc GST <small>${esc(unit)}</small></div>` : ''}<div class="pex">${P.was ? `<s>${esc(P.was)}</s>` : ''}<b class="${P.was ? 'red' : ''}">${esc(P.price)}</b> ex GST <small>${esc(unit)}</small></div></div>`
     + (P.promo[0] ? `<p class="cash ppromo">${esc(P.promo[0])}</p>` : '')
-    + `<div class="card pcard" data-key="d${esc(code)}" data-code="${esc(code)}" data-name="${esc(P.name)}" data-price="${esc(P.price)}" data-was="${esc(P.was)}" data-unit="${esc(unit)}" data-avail="${esc(P.avail)}" data-oos="${oos ? 1 : 0}" data-img="img/${s}-250.webp"><div class="buy">${step}<button type="button" class="add"${oos ? ' disabled' : ''}>Add to cart</button><a class="btn o" href="${esc(abs(P.href))}">Buy now</a><a class="btn o" href="${esc(abs(P.href))}">Request a Quote</a></div></div>`
+    + `<div class="card pcard" data-key="d${esc(code)}" data-code="${esc(code)}" data-name="${esc(P.name)}" data-price="${esc(P.price)}" data-was="${esc(P.was)}" data-unit="${esc(unit)}" data-minq="${P.minq || 1}" data-avail="${esc(P.avail)}" data-oos="${oos ? 1 : 0}" data-img="img/${s}-250.webp"><div class="buy">${stepq(P.minq)}<button type="button" class="add"${oos ? ' disabled' : ''}>Add to cart</button><a class="btn o" href="${esc(abs(P.href))}">Buy now</a><a class="btn o" href="${esc(abs(P.href))}">Request a Quote</a></div></div>`
     + `<div class="pmatch"><b>Found a better price? We'll match it!</b><span>If you find a better price on a like-for-like item, we'll match it. T&amp;Cs apply.</span></div>`
-    + `<p class="pzip">or pay nothing today with <b>Zip</b></p>`
+    + `<p class="pzip">or pay nothing today with <b class="zipw">Zip</b> <small>(Zip loads its own widget in the CV version)</small></p>`
     + `<div class="pavail"><b>Check availability</b><form data-availform role="search"><label class="sr" for="availq">Postcode or suburb</label><input id="availq" type="search" placeholder="Search postcode or suburb" autocomplete="off"><button type="submit" aria-label="Search stores"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg></button></form><ul class="availlist" hidden></ul></div>`
     + `<div class="ptrade"><b>TRADE ACCOUNT</b><span>Join for FREE and save more</span><a class="btn" href="${SITE}/trade-account-solutions">Create Free Trade Account</a></div>`
     + `</div></div>`
@@ -205,7 +209,7 @@ const addIdx = (p) => {
   if (!p.code || idx.has(p.code)) return;
   const s2 = addImg(p.img, 'p-' + slug(p.img), [250]);
   const m2 = addImg(p.img.replace(/\/ProductImages\/[^/]+\//, '/ProductImages/Medium/'), 'pm-' + slug(p.img), [500]);
-  idx.set(p.code, { code: p.code, name: p.name, brand: p.brand || '', cat: p.cat || '', type: p.type || '', price: p.price, was: p.was, unit: p.unit, avail: p.avail, availCls: p.availCls, badges: p.badges, promo: p.promo, img: `img/${s2}-250.webp`, med: `img/${m2}-500.webp`, page: PRODPAGE[p.code] || '', live: abs(p.href) });
+  idx.set(p.code, { code: p.code, name: p.name, brand: p.brand || '', cat: p.cat || '', type: p.type || '', price: p.price, was: p.was, unit: p.unit, minq: p.minq || 1, avail: p.avail, availCls: p.availCls, badges: p.badges, promo: p.promo, img: `img/${s2}-250.webp`, med: `img/${m2}-500.webp`, page: PRODPAGE[p.code] || '', live: abs(p.href) });
 };
 [...D.best, ...D.sale, ...Object.values(D.lists).flatMap((x) => x.products), ...Object.values(D.products).flatMap((x) => x.related)].forEach(addIdx);
 await fs.writeFile(`${OUT}/search.json`, JSON.stringify({ products: [...idx.values()], categories: D.categories.map((c) => ({ t: c.t, h: url(c.h), subs: c.subs.map((x) => ({ t: x.t, h: url(x.h) })) })) }));
@@ -223,6 +227,16 @@ const allPages = [['Homepage', 'index.html'], ...LISTS.map((l) => [`List: ${D.li
 const psi = (u, f) => `https://pagespeed.web.dev/report?url=${encodeURIComponent(PAGES_URL + u)}&form_factor=${f}`;
 const tMain = `<div class="w lp"><h1 class="lh2" style="margin-top:24px">Pages in this mockup</h1><p class="snote">${esc(stamp)}. Open a page, or run it through Google PageSpeed Insights.</p><table class="specs ttable"><thead><tr><th>Page</th><th>Open</th><th>PageSpeed</th></tr></thead><tbody>${allPages.map(([n, u]) => `<tr><td>${esc(n)}</td><td><a href="${esc(u)}">${esc(u)}</a></td><td><a href="${esc(psi(u, 'mobile'))}" target="_blank" rel="noopener">Mobile</a> &middot; <a href="${esc(psi(u, 'desktop'))}" target="_blank" rel="noopener">Desktop</a></td></tr>`).join('')}</tbody></table></div>`;
 await fs.writeFile(`${OUT}/test.html`, page('Page list and speed tests', 'Page list - Reward Hospitality speed test mockup', tMain));
+
+// ---------- mockup page switcher (every page): Prev / Next + full list ----------
+const navPages = [...allPages, ['Page list & speed tests', 'test.html']];
+const pbar = `<details class="mbar" id="mbar"><summary>Mockup pages</summary><div class="mbin"><div class="mbnav"><a href="#" data-mb="-1">&lt; Prev</a><span id="mbpos"></span><a href="#" data-mb="1">Next &gt;</a></div><ol>${navPages.map(([n, u]) => `<li><a href="${esc(u)}">${esc(n.replace(/^(List|Product): /, ''))}</a><small>${/^(List|Product):/.test(n) ? n.split(':')[0] : /^(Search|Sample)/.test(n) ? 'Sample' : ''}</small></li>`).join('')}</ol></div></details>`
+  + `<script>(function(){var b=document.getElementById("mbar");if(!b)return;var a=[].slice.call(b.querySelectorAll("ol a")),cur=-1,here=(location.pathname.split("/").pop()||"index.html")+location.search;a.forEach(function(x,i){if(x.getAttribute("href")===here||(cur<0&&x.getAttribute("href").split("?")[0]===here.split("?")[0]&&!location.search)){cur=i}});if(cur<0)a.forEach(function(x,i){if(cur<0&&x.getAttribute("href").split("?")[0]===here.split("?")[0])cur=i});if(cur>=0)a[cur].setAttribute("aria-current","page");document.getElementById("mbpos").textContent=(cur+1)+" / "+a.length;b.addEventListener("click",function(e){var m=e.target.closest("[data-mb]");if(!m)return;e.preventDefault();location.href=a[(Math.max(cur,0)+(+m.dataset.mb)+a.length)%a.length].getAttribute("href")})})();</script>`;
+for (const f of [...new Set(navPages.map(([, u]) => u.split('?')[0]))]) {
+  const fp = `${OUT}/${f}`;
+  const h = await fs.readFile(fp, 'utf8');
+  await fs.writeFile(fp, h.replace('</body>', pbar + '</body>'));
+}
 
 // ---------- menus + image list ----------
 const mabs = (x) => ({ t: x.t, h: url(x.h) });

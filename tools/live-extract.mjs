@@ -30,6 +30,7 @@ function cardFrom(tt, root) {
     avail: av ? T(av) : 'In Stock',
     availCls: av ? (av.className.match(/in-stock|out-of-stock|local-indent/) || ['in-stock'])[0] : 'in-stock',
     unit: ((u && T(u)) || 'each').toLowerCase(),
+    minq: minQty(w.querySelector('input.qty')),
   };
 }
 export function cardsIn(root) {
@@ -135,6 +136,7 @@ export function extractProduct(doc, raw) {
     was: d('hasdiscount') === '1' ? '$' + d('normalprice') : '',
     inc: ((T(C).match(/\$[\d,]+\.\d\d\s*inc\.? GST/) || [])[0] || '').replace(/\s*inc\.? GST/, ''),
     avail: av ? T(av).replace(/\s+\?$/, '') : 'In Stock',
+    minq: minQty(C.querySelector('input.qty:not(.widget-productlist-qty-input)')),
     availCls: av ? (av.className.match(/in-stock|out-of-stock|local-indent/) || ['in-stock'])[0] : 'in-stock',
     description: det ? clean(det) : (ld.description ? `<p>${ld.description}</p>` : ''),
     specs: spec ? [...spec.querySelectorAll('tr')].map((tr) => [...tr.querySelectorAll('td')].map(T)).filter((x) => x.length === 2 && x[1]) : [],
@@ -144,3 +146,6 @@ export function extractProduct(doc, raw) {
 }
 // CV writes some data- attributes in camelCase (data-hasDiscount); browsers lowercase them, linkedom keeps the case - match either
 const attr = (el, k) => { if (!el) return ''; const v = el.getAttribute(k); if (v != null) return v; const a = [...el.attributes].find((x) => x.name.toLowerCase() === k); return a ? a.value : ''; };
+
+// starting quantity: CV puts the product's minimum / pack quantity in the quantity box's min attribute (min="1.00", or e.g. 24.00 for a carton-only item)
+function minQty(el) { const n = Math.round(parseFloat(el ? attr(el, 'min') : '') || 1); return n > 1 && n < 100000 ? n : 1; }
