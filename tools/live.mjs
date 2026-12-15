@@ -1,85 +1,195 @@
-// Build step: pull menus + homepage product carousels from the live site (one read-only GET),
-// render them into index.html between <!--LIVE:x--> markers, and list the product images for
-// build-images.mjs. Fails (exit 1) instead of publishing a broken page if the data looks wrong.
-// Usage: node tools/live.mjs            (fetch live)
-//        node tools/live.mjs data.json  (use saved data, for testing)
+// Build step: pull live data (read-only GETs) and generate the static mockup pages.
+//  - index.html        homepage menus + product carousels (between <!--LIVE:x--> markers)
+//  - equipment.html    category page (category landing + product list)
+//  - sale.html, clearance.html, new.html   product list pages (same list template)
+//  - product-<code>.html  a handful of full product detail pages, plus pd/<code>.json for full quick view
+//  - menus.json        mega menu + mobile menu data (loaded on first open)
+// Fails (exit 1) instead of publishing a broken site if the data looks wrong.
+// Usage: node tools/live.mjs                 (fetch live)
+//        node tools/live.mjs sample.json     (use saved data, for testing)
 import fs from 'node:fs/promises';
-import { extract } from './live-extract.mjs';
+import { extract, extractList, extractProduct } from './live-extract.mjs';
 
 const SITE = 'https://www.rewardhospitality.com.au';
-const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
-const url = (h) => (/^https?:/i.test(h) ? h : SITE + (h.startsWith('/') ? '' : '/') + h);
-const slug = (p) => p.split('/').pop().replace(/%20|\(|\)| /g, '-').replace(/\.(jpe?g|png|gif|webp)$/i, '').replace(/-+/g, '-').replace(/^-|-$/g, '').toLowerCase();
+// pages this mockup builds itself; everything else links to the live site
+const LISTS = [
+  { file: 'equipment.html', path: '/equipment', key: 'equipment', bg: '#14304e', icon: '/Images/Category_Icons/Category-Icons_Furniture-_-Equipment.svg' },
+  { file: 'sale.html', path: '/sale/all-sale', alias: ['/sale'], key: 'sale', bg: '#0c2e4c' },
+  { file: 'clearance.html', path: '/clearance', alias: ['/sale/clearance'], key: 'clearance', bg: '#000000' },
+  { file: 'new.html', path: '/new', key: 'new', bg: '#007d81' },
+];
+// a handful of products get a full detail page (picked from the homepage carousels by code)
+const DETAIL = ['4007087', '4007085', '4007072', '4029051', '1442010', '3460256', '1324100'];
+
+const esc = (s) => String(s ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+const pathOf = (h) => (h || '').replace(/^https?:\/\/www\.rewardhospitality\.com\.au/i, '').replace(/\?.*$/, '').replace(/\/$/, '').toLowerCase() || '/';
+const abs = (h) => (/^https?:/i.test(h) ? h : SITE + (h.startsWith('/') ? '' : '/') + h);
+const LOCAL = {};
+for (const l of LISTS) for (const p of [l.path, ...(l.alias || [])]) LOCAL[p] = l.file;
+const url = (h) => LOCAL[pathOf(h)] || abs(h || '/');
+const slug = (p) => p.split('/').pop().replace(/%20|\(|\)| /g, '-').replace(/\.(jpe?g|png|gif|webp|svg)$/i, '').replace(/-+/g, '-').replace(/^-|-$/g, '').toLowerCase();
 const enc = (p) => p.replace(/ /g, '%20');
 
-let data;
+async function get(path) {
+  const res = await fetch(abs(path), { headers: { 'User-Agent': 'Mozilla/5.0 (speed-test mockup build)' } });
+  if (!res.ok) throw new Error(`${path} returned ${res.status}`);
+  return res.text();
+}
+let D;
 if (process.argv[2]) {
-  data = JSON.parse(await fs.readFile(process.argv[2], 'utf8'));
+  D = JSON.parse(await fs.readFile(process.argv[2], 'utf8'));
 } else {
   const { parseHTML } = await import('linkedom');
-  const res = await fetch(SITE + '/', { headers: { 'User-Agent': 'Mozilla/5.0 (speed-test mockup build)' } });
-  if (!res.ok) throw new Error(`Live homepage returned ${res.status}`);
-  const { document } = parseHTML(await res.text());
-  data = extract(document);
+  const parse = (h) => parseHTML(h).document;
+  const home = await get('/');
+  D = extract(parse(home), home);
+  D.lists = {};
+  for (const l of LISTS) { const h = await get(l.path); D.lists[l.key] = extractList(parse(h), h); }
+  D.products = {};
+  const all = [...D.best, ...D.sale, ...Object.values(D.lists).flatMap((x) => x.products)];
+  for (const code of DETAIL) {
+    const p = all.find((x) => x.code === code);
+    if (!p) { console.log(`Detail page skipped: ${code} not found on the pulled pages`); continue; }
+    const h = await get(p.href);
+    D.products[code] = { ...extractProduct(parse(h), h), href: p.href };
+  }
 }
 
-// sanity checks: stop rather than publish a half-empty page
-const checks = { 'top menu items': [data.top.length, 4], categories: [data.categories.length, 8], industries: [data.industries.length, 3], brands: [data.brands.length, 50], 'best sellers': [data.best.length, 8], 'sale products': [data.sale.length, 8] };
+// ---------- checks: stop rather than publish a half-empty site ----------
+const checks = {
+  'top menu items': [D.top.length, 4], categories: [D.categories.length, 8], brands: [D.brands.length, 50],
+  'best sellers': [D.best.length, 8], 'sale products': [D.sale.length, 8], 'detail pages': [Object.keys(D.products).length, 1],
+  ...Object.fromEntries(LISTS.map((l) => [`${l.key} list`, [(D.lists[l.key] || { products: [] }).products.length, 4]])),
+};
 const bad = Object.entries(checks).filter(([, [n, min]]) => n < min);
 if (bad.length) { console.error('Live data check FAILED:', bad.map(([k, [n, min]]) => `${k}=${n} (need ${min}+)`).join(', ')); process.exit(1); }
 console.log('Live data:', Object.entries(checks).map(([k, [n]]) => `${k} ${n}`).join(', '));
 
-// ---------- render: desktop nav ----------
+// product codes with a local detail page -> local link
+const PRODPAGE = {};
+for (const [code, p] of Object.entries(D.products)) { PRODPAGE[code] = `product-${code}.html`; LOCAL[pathOf(p.href)] = PRODPAGE[code]; }
+
+// ---------- images ----------
+const images = [];
+const seenImg = new Set();
+const addImg = (path, name, widths) => {
+  if (!seenImg.has(name)) { seenImg.add(name); images.push({ url: abs(enc(path)), name, widths }); }
+  return name;
+};
+
+// ---------- shared bits ----------
+const PH = 'data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7';
+const tick = '<svg width="16" height="16" aria-hidden="true"><use href="#i-tick"/></svg>';
+const heart = '<svg width="18" height="18" aria-hidden="true"><use href="#i-heart"/></svg>';
+const ribs = (b) => b.map((x) => `<span class="rib ${x.type === 'goldstar' ? 'gold' : esc(x.type)}">${esc(x.t)}</span>`).join('');
+const step = '<div class="step"><button type="button" data-s="-1" aria-label="Less">&minus;</button><input type="number" value="1" min="1" inputmode="numeric" aria-label="Quantity"><button type="button" data-s="1" aria-label="More">+</button></div>';
+let keyN = 0;
+const card = (p, i, list, eager = 5) => {
+  const s = addImg(p.img, 'p-' + slug(p.img), [250]);
+  const m = addImg(p.img.replace(/\/ProductImages\/[^/]+\//, '/ProductImages/Medium/'), 'pm-' + slug(p.img), [500]);
+  const key = `${list}${p.code || ++keyN}`;
+  const oos = p.availCls === 'out-of-stock';
+  const href = PRODPAGE[p.code] || url(p.href);
+  const im = i < eager ? `src="img/${s}-250.webp" loading="lazy" decoding="async"` : `src="${PH}" data-src="img/${s}-250.webp" decoding="async"`;
+  return `<article class="card" data-key="${esc(key)}" data-code="${esc(p.code)}" data-name="${esc(p.name)}" data-price="${esc(p.price)}" data-was="${esc(p.was)}" data-unit="${esc(p.unit)}" data-avail="${esc(p.avail)}" data-oos="${oos ? 1 : 0}" data-promo="${esc(p.promo.join(' | '))}" data-brand="${esc(p.brand || '')}" data-type="${esc(p.type || '')}" data-img="img/${s}-250.webp" data-med="img/${m}-500.webp"${PRODPAGE[p.code] ? ' data-full="1"' : ''}>`
+    + `<div class="ribs">${ribs(p.badges)}</div><button type="button" class="fav" aria-pressed="false" aria-label="Favourite">${heart}</button>`
+    + `<a href="${esc(href)}" class="pi"><img ${im} alt="${esc((p.code + ' ' + p.name).trim())}" width="250" height="250">${p.promo.map((t) => `<span class="cash">${esc(t)}</span>`).join('')}</a>`
+    + `<button type="button" class="qv">Quick View</button>`
+    + `<div class="cb"><h3><a href="${esc(href)}">${esc(p.name)}</a></h3><div class="row"><span class="stk ${p.availCls}">${tick}${esc(p.avail.toUpperCase())}</span>${p.code ? `<span class="sku">CODE: ${esc(p.code)}</span>` : ''}</div>`
+    + `<div class="pr">${p.was ? `<s>${esc(p.was)}</s><b class="red">${esc(p.price)}</b>` : `<b>${esc(p.price)}</b>`}<small>${esc(p.unit)} ex. GST</small></div>`
+    + `<div class="buy">${step}<button type="button" class="add"${oos ? ' disabled' : ''}>Add to cart</button></div></div></article>`;
+};
+const split = (list, k) => { const h = list.map((p, i) => card(p, i, k)); return h.slice(0, 6).join('\n') + (h.length > 6 ? `<template class="more">${h.slice(6).join('\n')}</template>` : ''); };
+const carousel = (label, inner) => `<div class="car prods" data-auto="5000" data-car><button class="arr prev" type="button" aria-label="Previous ${label}">&lsaquo;</button><div class="track" tabindex="0" aria-label="${label}">${inner}</div><button class="arr next" type="button" aria-label="Next ${label}">&rsaquo;</button></div>`;
+const crumbs = (list) => `<nav class="crumbs w" aria-label="Breadcrumb"><a href="index.html">Home</a>${list.map((c, i) => i === list.length - 1 ? ` <span>/</span> <b>${esc(c.t)}</b>` : ` <span>/</span> <a href="${esc(url(c.h))}">${esc(c.t)}</a>`).join('')}</nav>`;
+
+// ---------- homepage ----------
 const isRed = (t) => /^(sale|clearance)$/i.test(t);
 const dd = (it) => it.items.length
   ? `<div class="dd"><a class="ni${isRed(it.t) ? ' r' : ''}" href="${esc(url(it.h))}" aria-haspopup="true">${esc(it.t)}</a><ul class="ddl">${it.items.map((x) => `<li><a href="${esc(url(x.h))}">${esc(x.t)}</a></li>`).join('')}</ul></div>`
   : `<a class="ni${isRed(it.t) ? ' r' : ''}" href="${esc(url(it.h))}">${esc(it.t)}</a>`;
-const nav = `<div class="dd mh"><button class="ni" type="button" id="megabtn" aria-expanded="false" aria-controls="mega">Products</button></div>${data.top.map(dd).join('')}`;
+const nav = `<div class="dd mh"><button class="ni" type="button" id="megabtn" aria-expanded="false" aria-controls="mega">Products</button></div>${D.top.map(dd).join('')}`;
+const stamp = `Menus and products pulled from the live site ${new Date().toLocaleString('en-AU', { timeZone: 'Australia/Brisbane', dateStyle: 'medium', timeStyle: 'short' })} (Brisbane)`;
 
-// ---------- render: product cards ----------
-const images = [];
-const addImg = (path, name, widths) => { images.push({ url: url(enc(path)), name, widths }); return name; };
-const tick = '<svg width="16" height="16" aria-hidden="true"><use href="#i-tick"/></svg>';
-const heart = '<svg width="18" height="18" aria-hidden="true"><use href="#i-heart"/></svg>';
-const PH = 'data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7';
-let keyN = 0;
-const card = (p, i, list) => {
-  const s = addImg(p.img, 'p-' + slug(p.img), [250]);
-  const medPath = p.img.replace(/\/ProductImages\/[^/]+\//, '/ProductImages/Medium/');
-  const m = addImg(medPath, 'pm-' + slug(p.img), [500]);
-  const key = `${list}${p.code || ++keyN}`;
-  const oos = p.availCls === 'out-of-stock';
-  const ribs = p.badges.map((b) => `<span class="rib ${b.type === 'goldstar' ? 'gold' : b.type}">${esc(b.t)}</span>`).join('');
-  const lazy = i < 5 ? `src="img/${s}-250.webp" loading="lazy" decoding="async"` : `src="${PH}" data-src="img/${s}-250.webp" decoding="async"`;
-  return `<article class="card" data-key="${esc(key)}" data-code="${esc(p.code)}" data-name="${esc(p.name)}" data-price="${esc(p.price)}" data-was="${esc(p.was)}" data-unit="${esc(p.unit)}" data-avail="${esc(p.avail)}" data-oos="${oos ? 1 : 0}" data-promo="${esc(p.promo.join(' | '))}" data-img="img/${s}-250.webp" data-med="img/${m}-500.webp">`
-    + `<div class="ribs">${ribs}</div><button type="button" class="fav" aria-pressed="false" aria-label="Favourite">${heart}</button>`
-    + `<a href="${esc(url(p.href))}" class="pi"><img ${lazy} alt="${esc((p.code + ' ' + p.name).trim())}" width="250" height="250">${p.promo.map((t) => `<span class="cash">${esc(t)}</span>`).join('')}</a>`
-    + `<button type="button" class="qv">Quick View</button>`
-    + `<div class="cb"><h3><a href="${esc(url(p.href))}">${esc(p.name)}</a></h3><div class="row"><span class="stk ${p.availCls}">${tick}${esc(p.avail.toUpperCase())}</span>${p.code ? `<span class="sku">CODE: ${esc(p.code)}</span>` : ''}</div>`
-    + `<div class="pr">${p.was ? `<s>${esc(p.was)}</s><b class="red">${esc(p.price)}</b>` : `<b>${esc(p.price)}</b>`}<small>${esc(p.unit)} ex. GST</small></div>`
-    + `<div class="buy"><div class="step"><button type="button" data-s="-1" aria-label="Less">&minus;</button><input type="number" value="1" min="1" inputmode="numeric" aria-label="Quantity"><button type="button" data-s="1" aria-label="More">+</button></div><button type="button" class="add"${oos ? ' disabled' : ''}>Add to cart</button></div></div></article>`;
-};
-// first 6 cards are real page elements; the rest wait in a <template> until the carousel nears the screen
-const split = (list, k) => { const h = list.map((p, i) => card(p, i, k)); return h.slice(0, 6).join('\n') + (h.length > 6 ? `<template class="more">${h.slice(6).join('\n')}</template>` : ''); };
-const best = split(data.best, 'b');
-const sale = split(data.sale, 's');
-
-// ---------- write ----------
-let html = await fs.readFile('index.html', 'utf8');
-const put = (k, v) => {
+let base = await fs.readFile('index.html', 'utf8');
+const put = (html, k, v) => {
   const re = new RegExp(`(<!--LIVE:${k}-->)[\\s\\S]*?(<!--/LIVE:${k}-->)`);
   if (!re.test(html)) throw new Error(`Marker LIVE:${k} missing from index.html`);
-  html = html.replace(re, (_, a, b) => a + v + b);
+  return html.replace(re, (_, a, b) => a + v + b);
 };
-put('nav', nav); put('best', best); put('sale', sale);
-const abs = (x) => ({ t: x.t, h: url(x.h) });
-await fs.writeFile('menus.json', JSON.stringify({ categories: data.categories.map((c) => ({ ...abs(c), subs: c.subs.map(abs) })), industries: data.industries.map(abs), brands: data.brands.map(abs), top: data.top.map((t) => ({ ...abs(t), items: t.items.map(abs) })) }));
-put('stamp', `Menus and products pulled from the live site ${new Date().toLocaleString('en-AU', { timeZone: 'Australia/Brisbane', dateStyle: 'medium', timeStyle: 'short' })} (Brisbane)`);
-await fs.writeFile('index.html', html);
+base = put(base, 'nav', nav);
+base = put(base, 'stamp', stamp);
+const home = put(put(base, 'best', split(D.best, 'b')), 'sale', split(D.sale, 's'));
+await fs.writeFile('index.html', home);
 
-const list = JSON.parse(await fs.readFile('tools/images.json', 'utf8')).filter((x) => !/\/Images\/ProductImages\//.test(x.url));
-const seen = new Set(list.map((x) => x.name));
-for (const im of images) if (!seen.has(im.name)) { seen.add(im.name); list.push(im); }
+// other pages reuse the homepage shell (top bars, header, menus, footer, dialogs, scripts) with their own <main>
+const page = (title, desc, main) => base
+  .replace(/<title>[\s\S]*?<\/title>/, `<title>${esc(title)} - speed test mockup</title>`)
+  .replace(/<meta name="description" content="[^"]*">/, `<meta name="description" content="${esc(desc)}">`)
+  .replace(/<link rel="preload" as="image"[^>]*>/, '')
+  .replace(/<main id="main">[\s\S]*?<\/main>/, () => `<main id="main">${main}</main>`);
+
+// ---------- list pages ----------
+for (const l of LISTS) {
+  const L = D.lists[l.key];
+  const facet = (k) => { const m = {}; for (const p of L.products) if (p[k]) m[p[k]] = (m[p[k]] || 0) + 1; return Object.entries(m).sort((a, b) => a[0].localeCompare(b[0])); };
+  const fbox = (k, label) => { const f = facet(k); return f.length ? `<details class="fdd"><summary>${label}</summary><div class="fopts">${f.map(([v, n]) => `<label><input type="checkbox" data-f="${k}" value="${esc(v)}"> ${esc(v)} <small>(${n})</small></label>`).join('')}</div></details>` : ''; };
+  const tiles = L.tiles.map((t) => `<a class="ctile" href="${esc(url(t.h))}"><img src="img/${addImg(t.img, 'c-' + slug(t.img), [500])}-500.webp" alt="" width="250" height="250" loading="lazy" decoding="async"><span>${esc(t.t)}</span></a>`).join('');
+  const shown = L.products.length;
+  const main = crumbs(L.crumbs.length ? L.crumbs : [{ t: L.title.replace(/^Hospitality /, ''), h: l.path }])
+    + `<section class="lbanner" style="background:${l.bg}"><div class="w"><h1>${esc(L.title)}</h1>${l.icon ? `<img src="${SITE}${l.icon}" alt="" width="70" height="70">` : ''}</div></section>`
+    + `<div class="w lp">`
+    + (L.intro.length ? `<div class="intro" id="intro">${L.intro.map((t) => `<p>${esc(t)}</p>`).join('')}</div><button type="button" class="rmore" data-rmore aria-controls="intro" aria-expanded="false">Read more</button>` : '')
+    + (tiles ? `<div class="ctiles">${tiles}</div><h2 class="lh2">Explore our range of ${esc(L.title)} Products</h2>` : '')
+    + `<div class="lbar"><span class="flabel">FILTER BY</span>${fbox('brand', 'Brand')}${fbox('type', 'Product Type')}<button type="button" class="btn" data-fapply>Apply</button><button type="button" class="btn o" data-freset>Reset All</button><small class="fnote">Filters and sorting apply to the ${shown} products on this page (mockup).</small></div>`
+    + `<div class="ltools"><span class="lcount" data-total="${L.count}">Showing 1 &ndash; ${shown} of ${L.count.toLocaleString('en-AU')}</span><label class="sr" for="sort">Sort by</label><select id="sort" data-sort><option value="rel">Relevance</option><option value="plh">Price (Low to High)</option><option value="phl">Price (High to Low)</option><option value="c09">Product Code 0-9</option><option value="c90">Product Code 9-0</option><option value="az">Description A-Z</option><option value="za">Description Z-A</option></select><div class="vbtn" role="group" aria-label="View"><button type="button" data-view="grid" aria-pressed="true" aria-label="Grid view">&#9638;</button><button type="button" data-view="list" aria-pressed="false" aria-label="List view">&#9776;</button></div></div>`
+    + `<div class="pgrid" id="pgrid">${L.products.map((p, i) => card(p, i, l.key[0], 8)).join('\n')}</div>`
+    + `<p class="noresult" hidden>No products on this page match those filters.</p>`
+    + (L.count > shown ? `<nav class="pager" aria-label="Pages"><b>1</b><span>Page 1 of ${Math.ceil(L.count / shown)}</span><a class="btn o" href="${esc(abs(l.path))}">See all ${L.count.toLocaleString('en-AU')} on rewardhospitality.com.au</a></nav>` : '')
+    + `</div>`;
+  await fs.writeFile(l.file, page(L.title, `${L.title} - Reward Hospitality speed test mockup`, main));
+}
+
+// ---------- product detail pages + full quick view data ----------
+await fs.mkdir('pd', { recursive: true });
+for (const [code, P] of Object.entries(D.products)) {
+  const gal = P.images.map((src) => addImg(src, 'g-' + slug(src), [120, 600, 1000]));
+  const main0 = gal[0];
+  const oos = P.availCls === 'out-of-stock';
+  const unit = (D.best.concat(D.sale).find((x) => x.code === code) || {}).unit || 'each';
+  const s = addImg((D.best.concat(D.sale).find((x) => x.code === code) || { img: P.images[0] || '' }).img || P.images[0], 'p-' + slug((D.best.concat(D.sale).find((x) => x.code === code) || { img: P.images[0] || '' }).img || P.images[0]), [250]);
+  const ps = (n) => `img/${n}-600.webp 600w, img/${n}-1000.webp 1000w`;
+  const main = crumbs(P.crumbs.length ? [...P.crumbs, { t: P.name, h: P.href }] : [{ t: P.name, h: P.href }])
+    + `<div class="w pdp"><div class="pdtop">`
+    + `<div class="gal"><div class="gmain"><div class="ribs">${ribs(P.badges)}</div>`
+    + (main0 ? `<img id="gimg" src="img/${main0}-1000.webp" srcset="${ps(main0)}" sizes="(max-width:899px) 100vw, 50vw" alt="${esc(P.name)}" width="1000" height="1000" fetchpriority="high">` : '')
+    + (gal.length > 1 ? `<button type="button" class="arr prev" data-g="-1" aria-label="Previous image">&lsaquo;</button><button type="button" class="arr next" data-g="1" aria-label="Next image">&rsaquo;</button>` : '')
+    + `</div>${gal.length > 1 ? `<div class="gthumbs">${gal.map((g, i) => `<button type="button" data-gi="${i}" data-src="img/${g}-1000.webp" data-srcset="${ps(g)}" aria-label="Image ${i + 1}"${i === 0 ? ' aria-current="true"' : ''}><img src="img/${g}-120.webp" alt="" width="60" height="60" loading="lazy"></button>`).join('')}</div>` : ''}</div>`
+    + `<div class="pinfo"><div class="code">PRODUCT CODE: ${esc(code)}</div><h1>${esc(P.name)}</h1>${P.brand ? `<p class="pbrand">Brand: <b>${esc(P.brand)}</b></p>` : ''}`
+    + `<p class="stk ${P.availCls}">${tick}${esc(P.avail.toUpperCase())}</p>`
+    + `<div class="pprices">${P.was ? `<s>${esc(P.was)}</s>` : ''}${P.inc ? `<div class="pinc"><b>${esc(P.inc)}</b> inc GST <small>${esc(unit)}</small></div>` : ''}<div class="pex"><b class="${P.was ? 'red' : ''}">${esc(P.price)}</b> ex GST <small>${esc(unit)}</small></div></div>`
+    + (P.promo[0] ? `<p class="cash ppromo">${esc(P.promo[0])}</p>` : '')
+    + `<div class="card pcard" data-key="d${esc(code)}" data-code="${esc(code)}" data-name="${esc(P.name)}" data-price="${esc(P.price)}" data-was="${esc(P.was)}" data-unit="${esc(unit)}" data-avail="${esc(P.avail)}" data-oos="${oos ? 1 : 0}" data-img="img/${s}-250.webp"><div class="buy">${step}<button type="button" class="add"${oos ? ' disabled' : ''}>Add to cart</button><a class="btn o" href="${esc(abs(P.href))}">Buy now</a><a class="btn o" href="${esc(abs(P.href))}">Request a Quote</a></div></div>`
+    + `<div class="pmatch"><b>Found a better price? We'll match it!</b><span>If you find a better price on a like-for-like item, we'll match it. T&amp;Cs apply.</span></div>`
+    + `<p class="pzip">or pay nothing today with <b>Zip</b></p>`
+    + `<div class="ptrade"><b>TRADE ACCOUNT</b><span>Join for FREE and save more</span><a class="btn" href="${SITE}/trade-account-solutions">Create Free Trade Account</a></div>`
+    + `</div></div>`
+    + `<div class="ptabs"><div role="tablist" aria-label="Product information"><button type="button" role="tab" aria-selected="true" data-ptab="0">Product detail</button><button type="button" role="tab" aria-selected="false" data-ptab="1">Technical specifications</button><button type="button" role="tab" aria-selected="false" data-ptab="2">Downloads</button></div>`
+    + `<div class="ppanel rich" data-ppanel="0">${P.description || '<p>No description.</p>'}</div>`
+    + `<div class="ppanel" data-ppanel="1" hidden><table class="specs">${P.specs.map(([k, v]) => `<tr><th scope="row">${esc(k)}</th><td>${esc(v)}</td></tr>`).join('')}</table></div>`
+    + `<div class="ppanel" data-ppanel="2" hidden>${P.downloads.length ? `<ul class="dls">${P.downloads.map((x) => `<li><a href="${esc(abs(enc(x.h)))}" target="_blank" rel="noopener">${esc(x.t)}</a> <small>${esc(x.size)}</small></li>`).join('')}</ul>` : '<p>No downloads for this product.</p>'}</div></div>`
+    + (P.related.length ? `<section class="s"><h2>Related Products</h2>${carousel('related products', P.related.map((p, i) => card(p, i, 'r')).join('\n'))}</section>` : '')
+    + `</div>`;
+  await fs.writeFile(PRODPAGE[code], page(P.name, `${P.name} - Reward Hospitality speed test mockup`, main));
+  await fs.writeFile(`pd/${code}.json`, JSON.stringify({ gallery: gal.map((g) => ({ src: `img/${g}-600.webp`, thumb: `img/${g}-120.webp` })), description: P.description, specs: P.specs, downloads: P.downloads.map((x) => ({ ...x, h: abs(enc(x.h)) })), inc: P.inc, brand: P.brand, page: PRODPAGE[code] }));
+}
+
+// ---------- menus + image list ----------
+const mabs = (x) => ({ t: x.t, h: url(x.h) });
+await fs.writeFile('menus.json', JSON.stringify({ categories: D.categories.map((c) => ({ ...mabs(c), subs: c.subs.map(mabs) })), industries: D.industries.map(mabs), brands: D.brands.map(mabs), top: D.top.map((t) => ({ ...mabs(t), items: t.items.map(mabs) })) }));
+const list = JSON.parse(await fs.readFile('tools/images.json', 'utf8')).filter((x) => !/\/Images\/ProductImages\/|\/images\/CategoryImages\//i.test(x.url));
+const have = new Set(list.map((x) => x.name));
+for (const im of images) if (!have.has(im.name)) { have.add(im.name); list.push(im); }
 await fs.writeFile('tools/images.json', JSON.stringify(list, null, 1));
-await fs.writeFile('live-data.json', JSON.stringify(data));
-console.log(`Wrote index.html and ${list.length} image entries (${images.length / 2} products).`);
+await fs.writeFile('live-data.json', JSON.stringify(D));
+console.log(`Wrote index.html, ${LISTS.map((l) => l.file).join(', ')}, ${Object.keys(PRODPAGE).length} product pages and ${list.length} image entries.`);

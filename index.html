@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Reward Hospitality homepage - speed test mockup v11</title>
+<title>Reward Hospitality homepage - speed test mockup v12</title>
 <meta name="description" content="Speed test mockup of the Reward Hospitality homepage using live images.">
 <meta name="robots" content="noindex,nofollow">
 <link rel="icon" href="data:,">
@@ -163,7 +163,7 @@ a{color:inherit;text-decoration:none}img{display:block;max-width:100%;height:aut
 .lbt p{color:var(--mut);margin-bottom:16px}
 .lbb{display:flex;gap:10px;flex-wrap:wrap}
 .lbi img{aspect-ratio:796/488;width:100%;object-fit:cover}
-.lbc .dots button[aria-current="true"]::after{background:var(--teal)}
+.lbc .dots button{background:#d1d5db}.lbc .dots button[aria-current="true"]::after{background:var(--teal)}
 @media(max-width:799px){.lb{grid-template-columns:1fr}.lbi{order:-1}.lbt{padding:20px 20px 40px}}
 /* small tiles */
 .smalls{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
@@ -329,6 +329,73 @@ html{scroll-padding-top:190px}
 .cash{text-transform:uppercase}
 .clrstore{width:100%;text-align:left;border:1px dashed #d1d5db;background:#fff;color:var(--red);font:inherit;font-size:13px;font-weight:600;padding:8px 10px;border-radius:6px;margin-bottom:8px;cursor:pointer}
 
+/* ---------- v12: list + product pages ---------- */
+.crumbs{font-size:13px;color:var(--mut);padding-top:12px;padding-bottom:12px}.crumbs a{color:var(--teal);text-decoration:underline;text-underline-offset:2px}.crumbs span{margin:0 4px}.crumbs b{color:var(--ink);font-weight:600}
+.lbanner{color:#fff}.lbanner .w{display:flex;justify-content:space-between;align-items:center;min-height:96px;padding-top:14px;padding-bottom:14px}
+.lbanner h1{font-size:clamp(26px,3vw,38px)}.lbanner img{width:70px;height:70px;filter:brightness(0) invert(1)}
+.lp{padding-bottom:40px}
+.intro{margin-top:20px;color:var(--ink);font-size:15px;max-height:3.1em;overflow:hidden;position:relative}
+.intro.open{max-height:none}.intro p+p{margin-top:10px}
+.rmore{border:0;background:none;color:var(--teal);font:inherit;font-size:14px;text-decoration:underline;cursor:pointer;padding:4px 0}
+.ctiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,190px));gap:16px;margin:20px 0 6px}
+.ctile{border:1px solid var(--line);border-radius:6px;overflow:hidden;background:#fff;text-align:center;font-weight:700;font-size:14px}
+.ctile img{width:100%;aspect-ratio:1;object-fit:cover}.ctile span{display:block;padding:10px 8px}
+.ctile:hover{border-color:var(--teal)}
+.lh2{font-size:22px;margin:26px 0 10px;color:var(--h)}
+.lbar{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:12px 14px;margin-top:14px}
+.flabel{font-size:12px;font-weight:700;letter-spacing:.05em;color:var(--mut)}
+.fdd{position:relative}.fdd summary{list-style:none;cursor:pointer;font-weight:600;font-size:14px;padding:8px 12px;border:1px solid #d1d5db;border-radius:6px;background:#fff}
+.fdd summary::-webkit-details-marker{display:none}.fdd summary::after{content:" \25BE"}
+.fopts{position:absolute;top:calc(100% + 6px);left:0;z-index:20;background:#fff;border:1px solid var(--line);border-radius:8px;box-shadow:0 10px 24px rgba(0,0,0,.12);padding:10px;min-width:240px;max-height:300px;overflow:auto;display:grid;gap:6px}
+.fopts label{display:flex;gap:8px;align-items:center;font-size:14px;cursor:pointer}.fopts small{color:var(--mut)}
+.lbar .btn{min-height:38px;padding:0 14px;font-size:14px}.fnote{color:var(--mut);font-size:12px;flex-basis:100%}
+.ltools{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin:18px 0 12px}
+.lcount{font-size:14px;color:var(--mut)}.ltools select{height:40px;border:1px solid #d1d5db;border-radius:6px;padding:0 10px;font:inherit;font-size:14px;margin-left:auto}
+.vbtn{display:flex;border:1px solid #d1d5db;border-radius:6px;overflow:hidden}.vbtn button{width:40px;height:38px;border:0;background:#fff;font-size:18px;cursor:pointer;color:var(--mut)}
+.vbtn button[aria-pressed="true"]{background:var(--ink);color:#fff}
+.pgrid{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+@media(max-width:1099px){.pgrid{grid-template-columns:repeat(3,1fr)}}@media(max-width:799px){.pgrid{grid-template-columns:repeat(2,1fr);gap:10px}}
+.pgrid.list{grid-template-columns:1fr}
+.pgrid.list .card{display:grid;grid-template-columns:200px 1fr;align-items:center}
+.pgrid.list .pi{grid-row:1/3}.pgrid.list .qv{display:none}.pgrid.list .cb h3{min-height:0}
+.card[hidden]{display:none!important}
+.noresult{padding:30px;text-align:center;color:var(--mut)}
+.pager{display:flex;align-items:center;gap:14px;justify-content:center;margin-top:26px;flex-wrap:wrap}.pager b{width:36px;height:36px;display:grid;place-items:center;background:var(--teal);color:#fff;border-radius:6px}
+/* product page */
+.pdp{padding-bottom:30px}
+.pdtop{display:grid;grid-template-columns:1fr 1fr;gap:36px;align-items:start}
+@media(max-width:899px){.pdtop{grid-template-columns:1fr;gap:20px}}
+.gmain{position:relative;border:1px solid var(--line);border-radius:8px;padding:20px;background:#fff}
+.gmain img{width:100%;aspect-ratio:1;object-fit:contain}
+.gmain .arr{top:50%}.gmain .prev{left:6px}.gmain .next{right:6px}
+.gthumbs{display:flex;gap:8px;margin-top:10px;flex-wrap:wrap}
+.gthumbs button{width:72px;height:72px;border:1px solid var(--line);border-radius:6px;background:#fff;padding:5px;cursor:pointer}
+.gthumbs button[aria-current="true"]{border:2px solid var(--teal)}.gthumbs img{width:100%;height:100%;object-fit:contain}
+.pinfo .code{font-size:12px;letter-spacing:.05em;color:var(--mut)}
+.pinfo h1{font-size:clamp(24px,2.8vw,34px);line-height:1.15;color:var(--h);margin:6px 0 10px}
+.pbrand{font-size:14px;color:var(--mut);margin-bottom:8px}
+.pinfo .stk{font-size:13px;margin-bottom:12px}
+.pprices s{display:block;color:#9ca3af;font-weight:700;font-size:18px}
+.pinc{font-size:15px;color:var(--mut)}.pinc b{font-size:24px;color:#6b7280}
+.pex{font-size:15px;color:var(--mut)}.pex b{font-size:26px;color:var(--ink)}.pex b.red{color:var(--red)}
+.ppromo{position:static;display:inline-block;margin:12px 0 0}
+.pcard{border:0;margin:16px 0 0;overflow:visible}.pcard .buy{flex-wrap:wrap;gap:10px}.pcard .buy .add{flex:0 0 auto;padding:0 28px}.pcard .buy .btn{min-height:44px;font-size:15px}
+.pmatch{margin-top:16px;background:#fdecef;border-radius:8px;padding:12px 14px;display:grid;gap:4px;font-size:13px}.pmatch b{color:var(--red);font-size:14px;text-decoration:underline}
+.pzip{margin-top:12px;font-size:14px;color:var(--mut)}
+.ptrade{margin-top:12px;border:1px solid #cfe7e8;background:#f0f9f9;border-radius:8px;padding:12px 14px;display:flex;flex-wrap:wrap;align-items:center;gap:6px 14px;font-size:14px}.ptrade b{color:var(--teal);font-size:12px;letter-spacing:.05em}.ptrade .btn{margin-left:auto;min-height:38px;font-size:14px}
+.ptabs{margin-top:34px}
+.ptabs [role=tablist]{display:grid;grid-template-columns:repeat(3,1fr);border:1px solid var(--line);border-radius:8px;overflow:hidden}
+.ptabs [role=tab]{height:46px;border:0;background:var(--bg);font:inherit;font-size:14px;font-weight:700;color:var(--ink);cursor:pointer}
+.ptabs [role=tab][aria-selected="true"]{background:#fff;color:var(--red);box-shadow:inset 0 -3px 0 var(--red)}
+.ppanel{padding:20px 4px;font-size:15px;color:var(--ink)}
+.rich p{margin-bottom:12px}.rich ul{padding-left:22px;margin-bottom:12px}.rich li{margin-bottom:4px}
+.specs{width:100%;max-width:760px;border-collapse:collapse;font-size:14px}.specs th,.specs td{text-align:left;padding:9px 12px;border-bottom:1px solid var(--line)}.specs th{width:40%;background:var(--bg);font-weight:600}
+.dls{list-style:none;display:grid;gap:10px}.dls a{color:var(--teal);font-weight:600;text-decoration:underline}.dls small{color:var(--mut)}
+/* full quick view extras */
+.qvl{min-width:0}.qvl .gthumbs{justify-content:center}.qvinc{color:var(--mut);font-size:14px;margin:-8px 0 8px}
+.qvd .rich{margin-top:8px;font-size:14px}.qvh{font-size:16px;margin:16px 0 8px}.qvd .specs{font-size:13px}
+.qvd details{max-height:none}
+
 </style>
 </head>
 <body>
@@ -489,10 +556,10 @@ html{scroll-padding-top:190px}
 <div class="cb"><h3><a href="#">Pro.equip Steam Canopy Suits Passthrough Dishwasher Stainless Steel 1100x1100x600mm</a></h3><span class="sku">CODE: 4007088</span><span class="stk">IN STOCK</span>
 <div class="pr"><b>$2,172.22</b> <small>each ex. GST</small></div>
 <div class="buy"><label class="sr" for="q4007088">Quantity</label><input id="q4007088" type="number" value="1" min="1" inputmode="numeric"><button type="button" class="add">Add to cart</button></div></div></article>
-<article class="card" data-key="71407" data-code="" data-name="Pro.equip Digital Scale 30kg" data-price="$329.00" data-was="" data-unit="each" data-badge="GOLD STAR" data-gold="1" data-cash="0" data-oos="0" data-img="img/yh-b-front-1-250.webp" data-med="img/yh-b-front-1-73-500.webp"><span class="rib gold">GOLD STAR</span><a href="#" class="pi"><img src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" data-src="img/yh-b-front-1-250.webp" alt="Pro.equip Digital Scale 30kg" width="250" height="250" decoding="async"></a><button type="button" class="qv">Quick View</button>
+<article class="card" data-key="98304" data-code="" data-name="Pro.equip Digital Scale 30kg" data-price="$329.00" data-was="" data-unit="each" data-badge="GOLD STAR" data-gold="1" data-cash="0" data-oos="0" data-img="img/yh-b-front-1-250.webp" data-med="img/yh-b-front-1-73-500.webp"><span class="rib gold">GOLD STAR</span><a href="#" class="pi"><img src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" data-src="img/yh-b-front-1-250.webp" alt="Pro.equip Digital Scale 30kg" width="250" height="250" decoding="async"></a><button type="button" class="qv">Quick View</button>
 <div class="cb"><h3><a href="#">Pro.equip Digital Scale 30kg</a></h3><span class="stk">IN STOCK</span>
 <div class="pr"><b>$329.00</b> <small>each ex. GST</small></div>
-<div class="buy"><label class="sr" for="q71407">Quantity</label><input id="q71407" type="number" value="1" min="1" inputmode="numeric"><button type="button" class="add">Add to cart</button></div></div></article>
+<div class="buy"><label class="sr" for="q98304">Quantity</label><input id="q98304" type="number" value="1" min="1" inputmode="numeric"><button type="button" class="add">Add to cart</button></div></div></article>
 <article class="card" data-key="4004070" data-code="4004070" data-name="Pro.equip 3 Door Undercounter Freezer 465L" data-price="$3,440.00" data-was="$3,619.00" data-unit="each" data-badge="$179 OFF" data-gold="0" data-cash="1" data-oos="0" data-img="img/4004070_2-250.webp" data-med="img/4004070_2-75-500.webp"><span class="rib">$179 OFF</span><a href="#" class="pi"><img src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" data-src="img/4004070_2-250.webp" alt="4004070 Pro.equip 3 Door Undercounter Freezer 465L" width="250" height="250" decoding="async"><span class="cash">RECEIVE $200 CASHBACK</span></a><button type="button" class="qv">Quick View</button>
 <div class="cb"><h3><a href="#">Pro.equip 3 Door Undercounter Freezer 465L</a></h3><span class="sku">CODE: 4004070</span><span class="stk">IN STOCK</span>
 <div class="pr"><s>$3,619.00</s><b class="red">$3,440.00</b> <small>each ex. GST</small></div>
@@ -780,7 +847,7 @@ document.querySelectorAll("[data-car]").forEach(function(c){
  /* quick view */
  var qv=$("#qvd");
  document.addEventListener("click",function(e){var b=e.target.closest(".qv");if(!b)return;var c=b.closest(".card"),d=c.dataset;
-  var h='<div class="qvb"><div class="qvi"><div class="ribs"></div><img alt="" width="500" height="500"></div><div class="qvd"><div class="code"></div><h2></h2><div class="pr"></div><p class="stk"></p><div class="qvbuy" style="margin-top:14px"><div class="step"><button type="button" data-s="-1" aria-label="Decrease">&minus;</button><input type="number" value="1" min="1" aria-label="Quantity"><button type="button" data-s="1" aria-label="Increase">+</button></div><button type="button" class="add"'+(d.oos==="1"?" disabled":"")+'>Add to cart</button></div><p class="qvpromo"></p><details open><summary>Product details</summary><p>The full description, specifications and gallery are on the <a class="pl" href="#">product page</a>.</p></details></div></div>';
+  var h='<div class="qvb"><div class="qvl"><div class="qvi"><div class="ribs"></div><img alt="" width="500" height="500"></div></div><div class="qvd"><div class="code"></div><h2></h2><div class="pr"></div><p class="stk"></p><div class="qvbuy" style="margin-top:14px"><div class="step"><button type="button" data-s="-1" aria-label="Decrease">&minus;</button><input type="number" value="1" min="1" aria-label="Quantity"><button type="button" data-s="1" aria-label="Increase">+</button></div><button type="button" class="add"'+(d.oos==="1"?" disabled":"")+'>Add to cart</button></div><p class="qvpromo"></p><details open><summary>Product details</summary><p>The full description, specifications and gallery are on the <a class="pl" href="#">product page</a>.</p></details></div></div>';
   $("#qvbody").innerHTML=h;var r=$("#qvbody");
   r.querySelector(".ribs").innerHTML=c.querySelector(".ribs").innerHTML;
   var im=r.querySelector(".qvi img");im.alt=(d.code+" "+d.name).trim();im.onerror=function(){im.onerror=null;im.src=d.img};im.src=d.med;
@@ -791,6 +858,12 @@ document.querySelectorAll("[data-car]").forEach(function(c){
   var pa=c.querySelector(".pi");if(pa)r.querySelector(".pl").href=pa.href;
   var qi=r.querySelector(".step input");r.querySelector(".step").addEventListener("click",function(ev){var s=ev.target.closest("[data-s]");if(s)qi.value=Math.max(1,(+qi.value||1)+(+s.dataset.s))});
   r.querySelector(".add").addEventListener("click",function(){add(c,+qi.value);qv.close()});
+  if(d.full==="1"){fetch("pd/"+d.code+".json").then(function(x){return x.json()}).then(function(j){
+   var g=r.querySelector(".qvi");if(j.gallery&&j.gallery.length>1){var th=document.createElement("div");th.className="gthumbs";j.gallery.forEach(function(gi,k){var b=document.createElement("button");b.type="button";b.setAttribute("aria-label","Image "+(k+1));if(!k)b.setAttribute("aria-current","true");b.innerHTML='<img alt="" width="60" height="60">';b.querySelector("img").src=gi.thumb;b.onclick=function(){im.src=gi.src;th.querySelectorAll("button").forEach(function(x){x.removeAttribute("aria-current")});b.setAttribute("aria-current","true")};th.appendChild(b)});g.parentNode.appendChild(th)}
+   var det=r.querySelector("details");det.innerHTML='<summary>Product details</summary><div class="rich"></div>'+(j.specs&&j.specs.length?'<h3 class="qvh">Technical specifications</h3><table class="specs"></table>':'')+'<p><a class="pl" href="'+j.page+'">View full product page</a></p>';
+   det.querySelector(".rich").innerHTML=j.description||"";var tb=det.querySelector(".specs");if(tb)j.specs.forEach(function(s){var tr=document.createElement("tr");tr.innerHTML="<th></th><td></td>";tr.firstChild.textContent=s[0];tr.lastChild.textContent=s[1];tb.appendChild(tr)});
+   if(j.inc){var pe=document.createElement("p");pe.className="qvinc";pe.textContent=j.inc+" inc GST";r.querySelector(".pr").after(pe)}
+  }).catch(function(){})}
   open(qv)});
  /* login (built on first open, nothing submitted) */
  var lg=$("#logind");
@@ -847,6 +920,30 @@ window.rhMenus=(function(){var p=null;function e(s){return String(s).replace(/&/
  btn.parentNode.addEventListener("mouseleave",hide);mega.addEventListener("mouseenter",function(){clearTimeout(tm)});mega.addEventListener("mouseleave",hide);
  document.addEventListener("keydown",function(e){if(e.key==="Escape"&&!mega.hidden){mega.hidden=true;btn.setAttribute("aria-expanded","false");btn.focus()}});
  document.addEventListener("click",function(e){if(!mega.hidden&&!e.target.closest(".nav"))mega.hidden=true});
+})();
+
+/* ---------- v12: list pages (filters, sort, view, read more) + product page (gallery, tabs) ---------- */
+(function(){
+ function $(s,r){return (r||document).querySelector(s)}function $$(s,r){return [].slice.call((r||document).querySelectorAll(s))}
+ var rm=$("[data-rmore]");if(rm){rm.addEventListener("click",function(){var i=$("#intro"),o=i.classList.toggle("open");rm.textContent=o?"Read less":"Read more";rm.setAttribute("aria-expanded",o)})}
+ var grid=$("#pgrid");
+ if(grid){var cards=$$(".card",grid),order=cards.slice(),num=function(s){return parseFloat(String(s).replace(/[$,]/g,""))||0};
+  function apply(){var sel={};$$("[data-f]:checked").forEach(function(x){(sel[x.dataset.f]=sel[x.dataset.f]||[]).push(x.value)});var n=0;
+   cards.forEach(function(c){var ok=Object.keys(sel).every(function(k){return sel[k].indexOf(c.dataset[k])>=0});c.hidden=!ok;if(ok)n++});
+   $(".noresult").hidden=n>0;var lc=$(".lcount");lc.textContent=Object.keys(sel).length?("Showing "+n+" of "+cards.length+" on this page (filtered)"):("Showing 1 \u2013 "+cards.length+" of "+(+lc.dataset.total).toLocaleString("en-AU"));
+   $$("details.fdd").forEach(function(x){x.open=false})}
+  $("[data-fapply]").addEventListener("click",apply);
+  $("[data-freset]").addEventListener("click",function(){$$("[data-f]").forEach(function(x){x.checked=false});apply()});
+  $("[data-sort]").addEventListener("change",function(e){var v=e.target.value,list=order.slice();
+   var f={plh:function(a,b){return num(a.dataset.price)-num(b.dataset.price)},phl:function(a,b){return num(b.dataset.price)-num(a.dataset.price)},c09:function(a,b){return a.dataset.code.localeCompare(b.dataset.code)},c90:function(a,b){return b.dataset.code.localeCompare(a.dataset.code)},az:function(a,b){return a.dataset.name.localeCompare(b.dataset.name)},za:function(a,b){return b.dataset.name.localeCompare(a.dataset.name)}}[v];
+   if(f)list.sort(f);list.forEach(function(c){grid.appendChild(c)});rhDefer(grid)});
+  $$("[data-view]").forEach(function(b){b.addEventListener("click",function(){grid.classList.toggle("list",b.dataset.view==="list");$$("[data-view]").forEach(function(x){x.setAttribute("aria-pressed",x===b)})})});
+  document.addEventListener("click",function(e){$$("details.fdd[open]").forEach(function(x){if(!x.contains(e.target))x.open=false})});
+ }
+ var gimg=$("#gimg");
+ if(gimg){var th=$$(".gthumbs button"),gi=0;function show(i){if(!th.length)return;gi=(i+th.length)%th.length;var b=th[gi];gimg.src=b.dataset.src;gimg.srcset=b.dataset.srcset;th.forEach(function(x){x.removeAttribute("aria-current")});b.setAttribute("aria-current","true")}
+  th.forEach(function(b,i){b.addEventListener("click",function(){show(i)})});$$("[data-g]").forEach(function(b){b.addEventListener("click",function(){show(gi+(+b.dataset.g))})})}
+ $$("[data-ptab]").forEach(function(b){b.addEventListener("click",function(){$$("[data-ptab]").forEach(function(x){x.setAttribute("aria-selected",x===b)});$$("[data-ppanel]").forEach(function(p){p.hidden=p.dataset.ppanel!==b.dataset.ptab})})});
 })();
 </script>
 </body>
