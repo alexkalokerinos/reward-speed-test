@@ -1,0 +1,305 @@
+<!DOCTYPE html>
+<html lang="en-AU">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Reward Hospitality homepage - speed test mockup</title>
+<meta name="description" content="Speed test mockup of the Reward Hospitality homepage using live images.">
+<meta name="robots" content="noindex,nofollow">
+<link rel="icon" href="data:,">
+<link rel="preconnect" href="https://www.rewardhospitality.com.au">
+<link rel="preload" as="image" href="https://www.rewardhospitality.com.au/Images/DEC_26_Desktop_1215x650_MainSlider3%20(1).jpg" fetchpriority="high">
+<style>
+:root{--teal:#007d81;--teal2:#00666a;--red:#b81237;--red2:#960e2c;--ink:#1e3232;--h:#111827;--mut:#4b5563;--line:#e5e7eb;--bg:#f7f7f7;--r:10px}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font:16px/1.5 "Work Sans",system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;color:var(--ink);background:#fff}
+a{color:inherit;text-decoration:none}img{display:block;max-width:100%;height:auto}button,input{font:inherit}
+.w{max-width:1300px;margin:0 auto;padding:0 16px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+:focus-visible{outline:3px solid #2563eb;outline-offset:2px}
+/* top promo bar */
+.promo{background:var(--teal);color:#fff;font-size:14px;height:32px;overflow:hidden}
+.promo ul{list-style:none;display:flex;justify-content:center;gap:40px;height:32px;align-items:center;white-space:nowrap}
+.promo b{text-decoration:underline}
+.promo img{width:24px;height:24px;display:inline-block;vertical-align:middle;margin-right:6px}
+@media(max-width:899px){.promo li:nth-child(n+2){display:none}}
+/* utility bar */
+.util{background:var(--red);color:#fff;font-size:13px}
+.util .w{display:flex;justify-content:space-between;align-items:center;height:30px;gap:12px}
+.util nav{display:flex;gap:20px;text-transform:uppercase;font-weight:500}
+.util .chg{background:rgba(255,255,255,.2);border-radius:4px;padding:1px 8px;margin-left:6px}
+@media(max-width:799px){.util nav a:nth-child(n+3){display:none}}
+/* header */
+.hd{background:#fff;position:sticky;top:0;z-index:20;border-bottom:1px solid var(--line)}
+.hd .w{display:grid;grid-template-columns:auto 1fr auto;gap:24px;align-items:center;height:72px}
+.logo img{width:170px;height:48px}
+.srch{display:flex;height:44px;border:1px solid #d1d5db;border-radius:22px;overflow:hidden;max-width:560px;width:100%;justify-self:center}
+.srch input{flex:1;border:0;padding:0 20px;min-width:0;outline-offset:-3px}
+.srch button{background:var(--teal);border:0;color:#fff;width:48px;border-radius:50%;margin:-1px;cursor:pointer;display:grid;place-items:center}
+.acts{display:flex;align-items:center;gap:10px}
+.ic{width:40px;height:40px;border:1px solid var(--line);border-radius:50%;display:grid;place-items:center;color:var(--teal);position:relative}
+.cnt{position:absolute;top:-6px;right:-4px;background:var(--red);color:#fff;font-size:11px;font-weight:700;border-radius:9px;min-width:18px;height:18px;display:grid;place-items:center}
+.login{font-weight:600;display:flex;align-items:center;gap:6px}
+@media(max-width:899px){.hd .w{grid-template-columns:auto 1fr;height:auto;padding-top:8px;padding-bottom:8px;row-gap:8px}.srch{grid-column:1/-1;grid-row:2;max-width:none}.acts{justify-self:end}.login span{display:none}.logo img{width:140px;height:40px}}
+/* nav */
+.nav{border-bottom:1px solid var(--line);background:#fff;position:relative}
+.nav .w{display:flex;gap:6px;height:46px;align-items:center;overflow-x:auto;scrollbar-width:none}
+.nav a,.nav summary{padding:0 12px;font-weight:600;white-space:nowrap;cursor:pointer;list-style:none;height:46px;display:flex;align-items:center}
+.nav summary::-webkit-details-marker{display:none}
+.nav .r{color:var(--red)}
+.nav a:hover,.nav summary:hover{color:var(--teal)}
+.mega{position:absolute;left:0;right:0;top:100%;background:#fff;box-shadow:0 12px 24px rgba(0,0,0,.1);padding:20px 0;z-index:30}
+.mega .w{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));height:auto;gap:2px 24px;overflow:visible}
+.mega a{height:auto;padding:8px 0;font-weight:500}
+/* hero */
+.hero .w{display:grid;grid-template-columns:2.2fr 1fr 1fr;gap:10px;padding-top:12px;padding-bottom:12px}
+.hero a{border-radius:6px;overflow:hidden;display:block;background:#eee}
+.hero .main img{aspect-ratio:1215/695;width:100%;object-fit:cover}
+.hero .tile img{aspect-ratio:500/650;width:100%;height:100%;object-fit:cover}
+@media(max-width:899px){.hero .w{grid-template-columns:1fr 1fr}.hero .main{grid-column:1/-1}}
+/* sections */
+.s{padding:36px 0}
+.s h2{font-size:24px;font-weight:600;color:var(--h);margin-bottom:18px}
+.intro h1{font-size:clamp(26px,3.4vw,40px);line-height:1.15;text-align:center;padding:12px 0 0}
+.hlinks{display:flex;justify-content:center;gap:12px;flex-wrap:wrap;margin-top:16px}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:0 20px;border-radius:6px;font-weight:600;background:var(--teal);color:#fff}
+.btn.o{background:#fff;color:var(--teal);border:2px solid var(--teal)}
+/* brand tiles */
+.brands{display:grid;grid-template-columns:repeat(6,1fr);gap:14px}
+.bt{border-radius:var(--r);overflow:hidden}
+.bt img{aspect-ratio:306/400;width:100%;object-fit:cover}
+@media(max-width:999px){.brands{grid-template-columns:repeat(3,1fr)}}
+@media(max-width:599px){.brands{grid-template-columns:repeat(2,1fr)}}
+/* product cards */
+.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+@media(max-width:999px){.grid{grid-template-columns:repeat(3,1fr)}}
+@media(max-width:699px){.grid{grid-template-columns:repeat(2,1fr);gap:10px}}
+.card{border:1px solid var(--line);border-radius:var(--r);background:#fff;display:flex;flex-direction:column;position:relative;overflow:hidden}
+.rib{position:absolute;top:10px;left:10px;z-index:1;background:var(--red);color:#fff;font-size:12px;font-weight:700;padding:4px 10px;border-radius:4px}
+.pi{display:block;padding:12px}
+.pi img{aspect-ratio:1;width:100%;object-fit:contain}
+.cb{padding:0 14px 14px;display:flex;flex-direction:column;gap:6px;flex:1}
+.cb h3{font-size:15px;font-weight:600;line-height:1.3;min-height:3.9em}
+.row{display:flex;justify-content:space-between;gap:6px;font-size:12px;flex-wrap:wrap}
+.stk{color:#11743b;font-weight:700}.sku{color:var(--mut)}
+.pr{margin-top:auto}
+.pr s{display:block;color:#6b7280;font-size:15px}
+.pr b{font-size:20px;color:var(--red)}
+.pr small{font-size:12px;color:var(--mut)}
+.buy{display:flex;gap:8px}
+.buy input{width:56px;height:42px;border:1px solid #d1d5db;border-radius:6px;text-align:center}
+.buy button{flex:1;height:42px;border:0;border-radius:6px;background:var(--teal);color:#fff;font-weight:600;cursor:pointer}
+.buy button:hover{background:var(--teal2)}
+/* medium tiles on red */
+.redband{background:var(--red)}
+.meds{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.mt{background:#fff;border-radius:var(--r);overflow:hidden;display:flex;flex-direction:column}
+.mt img{aspect-ratio:435/395;width:100%;object-fit:cover}
+.mt div{padding:16px 18px 20px}
+.pill{display:inline-block;background:var(--red);color:#fff;font-size:13px;font-weight:700;padding:5px 12px;border-radius:16px;margin-bottom:10px}
+.mt h3{color:var(--red);font-size:19px;margin-bottom:8px}
+.mt p{font-size:15px;color:var(--mut)}
+@media(max-width:799px){.meds{grid-template-columns:1fr}}
+/* small tiles */
+.smalls{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+.st{border:1px solid var(--line);border-radius:var(--r);overflow:hidden;background:#fff}
+.st img{aspect-ratio:214/192;width:100%;object-fit:cover}
+.st h3{font-size:16px;padding:12px 14px 4px;color:var(--h)}
+.st p{font-size:13px;padding:0 14px 14px;color:var(--mut)}
+.clr{background:var(--red);color:#fff;border-radius:var(--r);display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;padding:20px}
+.clr b{font-size:22px;letter-spacing:.06em}.clr strong{font-size:46px;line-height:1}.clr span{font-size:13px;margin-top:10px}
+@media(max-width:799px){.smalls{grid-template-columns:repeat(2,1fr)}}
+/* usp */
+.usps{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;background:var(--bg);border-radius:var(--r);padding:20px}
+.usps li{list-style:none;display:flex;gap:14px;align-items:flex-start;font-size:13px;color:var(--mut)}
+.usps b{display:block;color:var(--h);font-size:15px}
+.ubg{flex:none;width:56px;height:56px;border-radius:50%;display:grid;place-items:center}
+.ubg img{width:34px;height:34px}
+@media(max-width:799px){.usps{grid-template-columns:1fr}}
+/* logos */
+.logos{list-style:none;display:grid;grid-template-columns:repeat(6,1fr);gap:14px}
+.logos li{border:1px solid var(--line);border-radius:var(--r);padding:10px;background:#fff}
+.logos img{width:100%;aspect-ratio:8/5;object-fit:contain}
+@media(max-width:799px){.logos{grid-template-columns:repeat(3,1fr)}}
+/* categories */
+.cats{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+.ct{color:#fff;border-radius:var(--r);padding:22px;min-height:300px;display:flex;flex-direction:column;gap:10px}
+.ct img{width:90px;height:90px;margin:0 auto 10px}
+.ct h3{font-size:21px;line-height:1.2}.ct p{font-size:14px;opacity:.9}
+@media(max-width:899px){.cats{grid-template-columns:repeat(2,1fr)}}
+/* blogs */
+.blogs{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.bl img{aspect-ratio:1;width:100%;object-fit:cover;border-radius:var(--r)}
+.bl h3{font-size:16px;margin-top:10px;color:var(--h)}
+@media(max-width:699px){.blogs{grid-template-columns:1fr}}
+/* seo copy */
+.copy h2{font-size:20px;margin:22px 0 8px}.copy p{color:var(--mut);max-width:80ch}
+/* newsletter + footer */
+.news{background:var(--red);color:#fff;text-align:center;padding:26px 16px}
+.news h2{font-size:24px}.news p{font-size:14px;margin-bottom:12px}
+.news form{display:flex;gap:8px;max-width:520px;margin:0 auto}
+.news input{flex:1;min-width:0;height:44px;border:0;border-radius:6px;padding:0 14px}
+.news button{height:44px;border:0;border-radius:6px;padding:0 20px;background:#1e3232;color:#fff;font-weight:600;cursor:pointer}
+.ft{background:#2f3433;color:#e5e7eb;font-size:14px;padding:36px 0}
+.ft .cols{display:grid;grid-template-columns:1fr 1fr 1fr 1fr auto;gap:24px}
+.ft h2{font-size:15px;color:#fff;margin-bottom:12px}
+.ft ul{list-style:none;display:grid;gap:8px}
+.ft a:hover{text-decoration:underline}
+.gptw{width:90px;height:127px}
+@media(max-width:799px){.ft .cols{grid-template-columns:1fr 1fr}}
+</style>
+</head>
+<body>
+<a class="sr" href="#main">Skip to content</a>
+<div class="promo" role="region" aria-label="Offers"><ul>
+<li><img src="https://www.rewardhospitality.com.au/Themes/BPDTHEME01/theme-client-updates/img/icons/Free-icon.png" alt="" width="24" height="24"><b>Free Metro Delivery!</b> On Orders Over $200!* T&amp;Cs apply.</li>
+<li><img src="https://www.rewardhospitality.com.au/Themes/BPDTHEME01/theme-client-updates/img/icons/2009RH_POS%20Icons_Click%20and%20Collect_White%20(1).png" alt="" width="24" height="24"><b>Click &amp; Collect Available Nationally!</b> Shop today, collect today.</li>
+<li><img src="https://www.rewardhospitality.com.au/Themes/BPDTHEME01/theme-client-updates/img/icons/2009RH_POS%20Icons_Ordering%20Online_White.png" alt="" width="24" height="24"><b>Trade Account Pricing</b></li>
+</ul></div>
+<div class="util"><div class="w"><a href="#"><b>My Store:</b> Please select your store <span class="chg">Change Store</span></a>
+<nav aria-label="Utility"><a href="#">About Us</a><a href="#">Contact</a><a href="#">Subscribe</a><a href="#">Store Locator</a><a href="#">Catalogues</a></nav></div></div>
+<header class="hd"><div class="w">
+<a class="logo" href="#"><img src="https://www.rewardhospitality.com.au/Themes/BPDTHEME01/theme-client-updates/img/logos/logo_short.svg" alt="Reward Hospitality" width="170" height="48"></a>
+<form class="srch" role="search" action="#"><label class="sr" for="q">Search</label><input id="q" type="search" placeholder="Search 'Tork Dispensers'"><button type="submit" aria-label="Search"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg></button></form>
+<div class="acts">
+<a class="ic" href="#" aria-label="Cart, 0 items"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 9h16l-2 11H6zM8 9l4-5 4 5"/></svg><span class="cnt">0</span></a>
+<a class="ic" href="#" aria-label="Favourites"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 21s-8-5.2-8-11a4.5 4.5 0 0 1 8-2.8A4.5 4.5 0 0 1 20 10c0 5.8-8 11-8 11z"/></svg></a>
+<a class="login" href="#"><span>Register / Log in</span><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="11" fill="#007d81"/><circle cx="12" cy="10" r="4" fill="#fff"/><path d="M5 19a8 8 0 0 1 14 0" fill="#fff"/></svg></a>
+</div></div></header>
+<nav class="nav" aria-label="Main"><div class="w">
+<details><summary>Products</summary><div class="mega"><div class="w"><a href="#">Tabletop</a><a href="#">Kitchenware</a><a href="#">Equipment</a><a href="#">Takeaway &amp; Packaging</a><a href="#">Drinkware</a><a href="#">Bar Tools</a><a href="#">Food &amp; Beverage</a><a href="#">Hotel</a><a href="#">Catering</a><a href="#">Cleaning &amp; Bathroom</a><a href="#">Uniforms &amp; Safety</a><a href="#">Furniture</a></div></div></details>
+<a href="#">Our Services</a>
+<details><summary>Industry Solutions</summary><div class="mega"><div class="w"><a href="#">Accommodation</a><a href="#">Education</a><a href="#">Government</a><a href="#">Healthcare</a><a href="#">Hospitality</a><a href="#">Leisure</a><a href="#">Transportation</a></div></div></details>
+<a href="#">Resource Centre</a><a class="r" href="#">Sale</a><a class="r" href="#">Clearance</a><a href="#">New</a>
+</div></nav>
+<main id="main">
+<section class="hero" aria-label="Current offers"><div class="w">
+<a class="main" href="#"><img src="https://www.rewardhospitality.com.au/Images/DEC_26_Desktop_1215x650_MainSlider3%20(1).jpg" alt="Claim your free gift: spend $300+ online and receive a Pro.cooker kitchenware pack" width="1215" height="695" fetchpriority="high"></a>
+<a class="tile" href="#"><img src="https://www.rewardhospitality.com.au/Documents/DEC_2026_MainStaticTiles_500x650_02.jpg" alt="Whip up a little magic - iSi cream whippers and soda syphons" width="500" height="650" fetchpriority="high"></a>
+<a class="tile" href="#"><img src="https://www.rewardhospitality.com.au/Documents/DEC_2026_MainStaticTiles_500x6505.jpg" alt="Get $200 cashback with any Pro.equip undercounter fridge or freezer" width="500" height="650" fetchpriority="high"></a>
+</div></section>
+<section class="s" aria-labelledby="hb"><div class="w"><h2 id="hb">Shop Our Brands</h2><div class="brands">
+<a class="bt" href="#"><img src="https://www.rewardhospitality.com.au/Documents/Brand%20tiles%20for%20Website_2.jpg" alt="Shop Pro.equip" width="306" height="400" loading="lazy" decoding="async"></a>
+<a class="bt" href="#"><img src="https://www.rewardhospitality.com.au/Documents/Brand%20tiles%20for%20Website5_2.jpg" alt="Shop Pro.cooker" width="306" height="400" loading="lazy" decoding="async"></a>
+<a class="bt" href="#"><img src="https://www.rewardhospitality.com.au/Documents/Brand%20tiles%20for%20Website3_2.jpg" alt="Shop Accolade" width="306" height="400" loading="lazy" decoding="async"></a>
+<a class="bt" href="#"><img src="https://www.rewardhospitality.com.au/Documents/Brand%20tiles%20for%20Website4_2.jpg" alt="Shop Earth Essentials" width="306" height="400" loading="lazy" decoding="async"></a>
+<a class="bt" href="#"><img src="https://www.rewardhospitality.com.au/Documents/Brand%20tiles%20for%20Website5_3.jpg" alt="Shop Soft Clean" width="306" height="400" loading="lazy" decoding="async"></a>
+<a class="bt" href="#"><img src="https://www.rewardhospitality.com.au/Documents/Brand%20tiles%20for%20Website6_3.jpg" alt="Shop Pro.mundi" width="306" height="400" loading="lazy" decoding="async"></a>
+</div></div></section>
+<section class="intro"><div class="w"><h1>Hospitality &amp; Catering Supplies, Delivered Australia-Wide</h1>
+<div class="hlinks"><a class="btn" href="#">Shop Hospitality Supplies On Sale</a><a class="btn o" href="#">Shop Commercial Equipment On Sale</a></div></div></section>
+<section class="s" aria-labelledby="hbs"><div class="w"><h2 id="hbs">Equipment Best Sellers</h2><div class="grid">
+<article class="card"><a href="#" class="pi"><img src="https://www.rewardhospitality.com.au/Images/ProductImages/Small/4007087_1.png" alt="4007087 Pro.equip Microwave Oven 1000W Stainless Steel 25L" width="250" height="250" loading="lazy" decoding="async"></a>
+<div class="cb"><h3><a href="#">Pro.equip Microwave Oven 1000W Stainless Steel 25L</a></h3><div class="row"><span class="stk">In stock</span><span class="sku">CODE: 4007087</span></div>
+<div class="pr"><s>$713.00</s><b>$679.00</b> <small>each ex. GST</small></div>
+<div class="buy"><label class="sr" for="q4007087">Quantity</label><input id="q4007087" type="number" value="1" min="1" inputmode="numeric"><button type="button">Add to cart</button></div></div></article>
+<article class="card"><a href="#" class="pi"><img src="https://www.rewardhospitality.com.au/Images/ProductImages/Small/4007085.jpg" alt="4007085 Pro.equip Single Glass Door Pie Warmer" width="250" height="250" loading="lazy" decoding="async"></a>
+<div class="cb"><h3><a href="#">Pro.equip Single Glass Door Pie Warmer</a></h3><div class="row"><span class="stk">In stock</span><span class="sku">CODE: 4007085</span></div>
+<div class="pr"><b>$685.00</b> <small>each ex. GST</small></div>
+<div class="buy"><label class="sr" for="q4007085">Quantity</label><input id="q4007085" type="number" value="1" min="1" inputmode="numeric"><button type="button">Add to cart</button></div></div></article>
+<article class="card"><a href="#" class="pi"><img src="https://www.rewardhospitality.com.au/Images/ProductImages/Small/4009393.jpg" alt="4009393 Pro.equip Fridge Upright 1 Door 650L" width="250" height="250" loading="lazy" decoding="async"></a>
+<div class="cb"><h3><a href="#">Pro.equip Fridge Upright 1 Door 650L</a></h3><div class="row"><span class="stk">In stock</span><span class="sku">CODE: 4009393</span></div>
+<div class="pr"><b>$2,645.00</b> <small>each ex. GST</small></div>
+<div class="buy"><label class="sr" for="q4009393">Quantity</label><input id="q4009393" type="number" value="1" min="1" inputmode="numeric"><button type="button">Add to cart</button></div></div></article>
+<article class="card"><a href="#" class="pi"><img src="https://www.rewardhospitality.com.au/Images/ProductImages/Small/4007050.jpg" alt="4007050 Pro.equip Meat Slicer 250mm Blade" width="250" height="250" loading="lazy" decoding="async"></a>
+<div class="cb"><h3><a href="#">Pro.equip Meat Slicer 250mm Blade</a></h3><div class="row"><span class="stk">In stock</span><span class="sku">CODE: 4007050</span></div>
+<div class="pr"><b>$739.00</b> <small>each ex. GST</small></div>
+<div class="buy"><label class="sr" for="q4007050">Quantity</label><input id="q4007050" type="number" value="1" min="1" inputmode="numeric"><button type="button">Add to cart</button></div></div></article>
+<article class="card"><a href="#" class="pi"><img src="https://www.rewardhospitality.com.au/Images/ProductImages/Small/4012336.jpg" alt="4012336 Pro.equip Undercounter Dishwasher 575mm PE500" width="250" height="250" loading="lazy" decoding="async"></a>
+<div class="cb"><h3><a href="#">Pro.equip Undercounter Dishwasher 575mm PE500</a></h3><div class="row"><span class="stk">In stock</span><span class="sku">CODE: 4012336</span></div>
+<div class="pr"><b>$4,079.00</b> <small>each ex. GST</small></div>
+<div class="buy"><label class="sr" for="q4012336">Quantity</label><input id="q4012336" type="number" value="1" min="1" inputmode="numeric"><button type="button">Add to cart</button></div></div></article>
+<article class="card"><span class="rib">RECEIVE $200 CASHBACK</span><a href="#" class="pi"><img src="https://www.rewardhospitality.com.au/Images/ProductImages/Small/4007072.jpg" alt="4007072 Pro.equip 3 Door Undercounter Fridge 465L" width="250" height="250" loading="lazy" decoding="async"></a>
+<div class="cb"><h3><a href="#">Pro.equip 3 Door Undercounter Fridge 465L</a></h3><div class="row"><span class="stk">In stock</span><span class="sku">CODE: 4007072</span></div>
+<div class="pr"><s>$3,015.00</s><b>$2,865.00</b> <small>each ex. GST</small></div>
+<div class="buy"><label class="sr" for="q4007072">Quantity</label><input id="q4007072" type="number" value="1" min="1" inputmode="numeric"><button type="button">Add to cart</button></div></div></article>
+<article class="card"><a href="#" class="pi"><img src="https://www.rewardhospitality.com.au/Images/ProductImages/Small/4007054.jpg" alt="4007054 Pro.equip Single Induction Cooker 2000W" width="250" height="250" loading="lazy" decoding="async"></a>
+<div class="cb"><h3><a href="#">Pro.equip Single Induction Cooker 2000W</a></h3><div class="row"><span class="stk">In stock</span><span class="sku">CODE: 4007054</span></div>
+<div class="pr"><b>$209.00</b> <small>each ex. GST</small></div>
+<div class="buy"><label class="sr" for="q4007054">Quantity</label><input id="q4007054" type="number" value="1" min="1" inputmode="numeric"><button type="button">Add to cart</button></div></div></article>
+<article class="card"><a href="#" class="pi"><img src="https://www.rewardhospitality.com.au/Images/ProductImages/Small/4012335.jpg" alt="4012335 Pro.equip Undercounter Glasswasher 436mm PE435" width="250" height="250" loading="lazy" decoding="async"></a>
+<div class="cb"><h3><a href="#">Pro.equip Undercounter Glasswasher 436mm PE435</a></h3><div class="row"><span class="stk">In stock</span><span class="sku">CODE: 4012335</span></div>
+<div class="pr"><b>$3,039.00</b> <small>each ex. GST</small></div>
+<div class="buy"><label class="sr" for="q4012335">Quantity</label><input id="q4012335" type="number" value="1" min="1" inputmode="numeric"><button type="button">Add to cart</button></div></div></article>
+</div></div></section>
+<section class="s redband" aria-label="Featured deals"><div class="w"><div class="meds">
+<a class="mt" href="#"><img src="https://www.rewardhospitality.com.au/Documents/DEC_%202026_MediumTiles_435x395%20(1).jpg" alt="" width="435" height="395" loading="lazy" decoding="async"><div><span class="pill">30% OFF</span><h3>Pro.equip Passthrough Dishwasher</h3><p>Featuring dual outlet wash pumps &amp; four cycle options, these passthrough dishwashers deliver fast, efficient &amp; hygienic cleaning.</p></div></a>
+<a class="mt" href="#"><img src="https://www.rewardhospitality.com.au/Documents/DEC_%202026_MediumTiles_435x3952.jpg" alt="" width="435" height="395" loading="lazy" decoding="async"><div><span class="pill">25% OFF</span><h3>Pop The Top &amp; Celebrate</h3><p>Keep busy bars moving with the Essentials Collection stainless steel bar blade bottle opener, perfect for everyday service.</p></div></a>
+<a class="mt" href="#"><img src="https://www.rewardhospitality.com.au/Documents/DEC_%202026_MediumTiles_435x3953.jpg" alt="" width="435" height="395" loading="lazy" decoding="async"><div><span class="pill">NEW + 20% OFF</span><h3>Serve Up Diner Classics</h3><p>Bring casual dining to life with classic diner baskets by Essentials Collection. Perfect for burgers, chips &amp; finger foods.</p></div></a>
+</div></div></section>
+<section class="s" aria-label="More deals"><div class="w"><div class="smalls">
+<a class="st" href="#"><img src="https://www.rewardhospitality.com.au/Documents/DEC%202026_SmallTiles_214x192_01.jpg" alt="" width="214" height="192" loading="lazy" decoding="async"><h3>Rethink Pur&eacute;ed Food</h3><p>Save 15% OFF Puree Food Moulds &amp; enhance meal presentation.</p></a>
+<a class="st" href="#"><img src="https://www.rewardhospitality.com.au/Documents/DEC%202026_SmallTiles_214x192_02.jpg" alt="" width="214" height="192" loading="lazy" decoding="async"><h3>Raise A Glass To New Styles</h3><p>Save 25% on contemporary Nadir glassware designed for everyday service.</p></a>
+<a class="st" href="#"><img src="https://www.rewardhospitality.com.au/Documents/DEC%202026_SmallTiles_214x192_03.jpg" alt="" width="214" height="192" loading="lazy" decoding="async"><h3>Simple Hygienic Disposal</h3><p>Save 20% on TerraCyclic sanitary bins with disposable lids &amp; liners.</p></a>
+<a class="clr" href="#"><b>CLEARANCE</b><strong>SALE</strong><span>Clearance Sale - only while stocks last!</span></a>
+</div></div></section>
+<section class="s" style="padding-top:0" aria-label="Why shop with us"><div class="w"><ul class="usps">
+<li><span class="ubg" style="background:#7aa58f"><img src="https://www.rewardhospitality.com.au/Themes/BPDTHEME01/theme-client-updates/img/icons/2009RH_POS%20Icons_Free%20Shipping_White.png" alt="" width="34" height="34" loading="lazy"></span><span><b>Free Shipping!</b>Free Shipping available on all online orders over $200 for trade account customers. Exclusions Apply*</span></li>
+<li><span class="ubg" style="background:#b98aa3"><img src="https://www.rewardhospitality.com.au/Themes/BPDTHEME01/theme-client-updates/img/icons/2009RH_POS%20Icons_Next%20Day%20Delivery_White.svg" alt="" width="34" height="34" loading="lazy"></span><span><b>Prompt Delivery</b>Contact-free delivery within 1-2 business days on stocked lines in metro areas.*</span></li>
+<li><span class="ubg" style="background:#7d9bc0"><img src="https://www.rewardhospitality.com.au/Themes/BPDTHEME01/theme-client-updates/img/icons/2009RH_POS%20Icons_Price%20Match_White.svg" alt="" width="34" height="34" loading="lazy"></span><span><b>Price Match Promise</b>Have a comparable quote? We'll price match it.*</span></li>
+</ul></div></section>
+<section class="s" style="padding-top:0" aria-labelledby="hos"><div class="w"><h2 id="hos">On Sale</h2><div class="grid">
+<article class="card"><span class="rib">25% OFF</span><a href="#" class="pi"><img src="https://www.rewardhospitality.com.au/Images/ProductImages/Small/3460256_01.jpg" alt="3460256 EziServe Bamboo Heart Skewer Black 120mm" width="250" height="250" loading="lazy" decoding="async"></a>
+<div class="cb"><h3><a href="#">EziServe Bamboo Heart Skewer Black 120mm</a></h3><div class="row"><span class="stk">In stock</span><span class="sku">CODE: 3460256</span></div>
+<div class="pr"><s>$10.29</s><b>$7.65</b> <small>packet ex. GST</small></div>
+<div class="buy"><label class="sr" for="q3460256">Quantity</label><input id="q3460256" type="number" value="1" min="1" inputmode="numeric"><button type="button">Add to cart</button></div></div></article>
+<article class="card"><span class="rib">25% OFF</span><a href="#" class="pi"><img src="https://www.rewardhospitality.com.au/Images/ProductImages/Small/1824165.jpg" alt="1824165 Cater Polycarbonate Plate Cover Clear 240x65mm" width="250" height="250" loading="lazy" decoding="async"></a>
+<div class="cb"><h3><a href="#">Cater Polycarbonate Plate Cover Clear 240x65mm</a></h3><div class="row"><span class="stk">In stock</span><span class="sku">CODE: 1824165</span></div>
+<div class="pr"><s>$14.29</s><b>$10.65</b> <small>each ex. GST</small></div>
+<div class="buy"><label class="sr" for="q1824165">Quantity</label><input id="q1824165" type="number" value="1" min="1" inputmode="numeric"><button type="button">Add to cart</button></div></div></article>
+<article class="card"><span class="rib">25% OFF</span><a href="#" class="pi"><img src="https://www.rewardhospitality.com.au/Images/ProductImages/250/1442010.jpg" alt="1442010 Style 180 Table Knife Stainless Steel 226mm" width="250" height="250" loading="lazy" decoding="async"></a>
+<div class="cb"><h3><a href="#">Style 180 Table Knife Stainless Steel 226mm</a></h3><div class="row"><span class="stk">In stock</span><span class="sku">CODE: 1442010</span></div>
+<div class="pr"><s>$34.99</s><b>$26.15</b> <small>dozen ex. GST</small></div>
+<div class="buy"><label class="sr" for="q1442010">Quantity</label><input id="q1442010" type="number" value="1" min="1" inputmode="numeric"><button type="button">Add to cart</button></div></div></article>
+<article class="card"><span class="rib">20% OFF</span><a href="#" class="pi"><img src="https://www.rewardhospitality.com.au/Images/ProductImages/Small/1818050.jpg" alt="1818050 Culinary Chafing Dish 1/1" width="250" height="250" loading="lazy" decoding="async"></a>
+<div class="cb"><h3><a href="#">Culinary Chafing Dish 1/1</a></h3><div class="row"><span class="stk">In stock</span><span class="sku">CODE: 1818050</span></div>
+<div class="pr"><s>$113.99</s><b>$91.15</b> <small>each ex. GST</small></div>
+<div class="buy"><label class="sr" for="q1818050">Quantity</label><input id="q1818050" type="number" value="1" min="1" inputmode="numeric"><button type="button">Add to cart</button></div></div></article>
+<article class="card"><span class="rib">20% OFF</span><a href="#" class="pi"><img src="https://www.rewardhospitality.com.au/Images/ProductImages/Small/2005093.jpg" alt="2005093 Ice Bucket Two Handle Clear 8L" width="250" height="250" loading="lazy" decoding="async"></a>
+<div class="cb"><h3><a href="#">Ice Bucket Two Handle Clear 8L</a></h3><div class="row"><span class="stk">In stock</span><span class="sku">CODE: 2005093</span></div>
+<div class="pr"><s>$50.99</s><b>$40.75</b> <small>each ex. GST</small></div>
+<div class="buy"><label class="sr" for="q2005093">Quantity</label><input id="q2005093" type="number" value="1" min="1" inputmode="numeric"><button type="button">Add to cart</button></div></div></article>
+<article class="card"><span class="rib">20% OFF</span><a href="#" class="pi"><img src="https://www.rewardhospitality.com.au/Images/ProductImages/Small/1021104_1.jpg" alt="1021104 Pacific Oval Plate Blue 280x145mm" width="250" height="250" loading="lazy" decoding="async"></a>
+<div class="cb"><h3><a href="#">Pacific Oval Plate Blue 280x145mm</a></h3><div class="row"><span class="stk">In stock</span><span class="sku">CODE: 1021104</span></div>
+<div class="pr"><s>$19.49</s><b>$15.55</b> <small>each ex. GST</small></div>
+<div class="buy"><label class="sr" for="q1021104">Quantity</label><input id="q1021104" type="number" value="1" min="1" inputmode="numeric"><button type="button">Add to cart</button></div></div></article>
+</div></div></section>
+<section class="s" aria-labelledby="htr"><div class="w"><h2 id="htr">Our customers trust us</h2><ul class="logos">
+<li><img src="https://www.rewardhospitality.com.au/Documents/customer_logos/ALH%20Group.jpg" alt="ALH Group" width="160" height="100" loading="lazy" decoding="async"></li>
+<li><img src="https://www.rewardhospitality.com.au/Documents/customer_logos/KFC_2.jpg" alt="KFC" width="160" height="100" loading="lazy" decoding="async"></li>
+<li><img src="https://www.rewardhospitality.com.au/Documents/customer_logos/Bluecare-logo.png" alt="Blue Care" width="160" height="100" loading="lazy" decoding="async"></li>
+<li><img src="https://www.rewardhospitality.com.au/Documents/customer_logos/Marriot.jpg" alt="Marriott" width="160" height="100" loading="lazy" decoding="async"></li>
+<li><img src="https://www.rewardhospitality.com.au/Documents/customer_logos/St%20Johns.jpg" alt="St John's" width="160" height="100" loading="lazy" decoding="async"></li>
+<li><img src="https://www.rewardhospitality.com.au/Documents/customer_logos/Holiday%20Inn.jpg" alt="Holiday Inn" width="160" height="100" loading="lazy" decoding="async"></li>
+</ul></div></section>
+<section class="s" aria-labelledby="hcat"><div class="w"><h2 id="hcat">Shop by Category</h2><div class="cats">
+<a class="ct" href="#" style="background:#4a2a2a"><img src="https://www.rewardhospitality.com.au/Images/Category_Icons/Category-Icons_Takeaway-_-Packaging.svg" alt="" width="90" height="90" loading="lazy" decoding="async"><h3>Shop Takeaway &amp; Packaging</h3><p>Reward offers comprehensive range of packaging and fast-food disposables.</p></a>
+<a class="ct" href="#" style="background:#16385a"><img src="https://www.rewardhospitality.com.au/Images/Category_Icons/Category-Icons_Furniture-_-Equipment.svg" alt="" width="90" height="90" loading="lazy" decoding="async"><h3>Shop Equipment</h3><p>Equipment for your hospitality, healthcare, school, pubs or accommodation venue.</p></a>
+<a class="ct" href="#" style="background:#5b2f5e"><img src="https://www.rewardhospitality.com.au/Images/Category_Icons/Category-Icons_Tabletop.svg" alt="" width="90" height="90" loading="lazy" decoding="async"><h3>Shop Tabletop</h3><p>Everything you need to design your restaurant tabletop.</p></a>
+<a class="ct" href="#" style="background:#1f4f86"><img src="https://www.rewardhospitality.com.au/Images/Category_Icons/Category-Icons_Drinkware-_-Bar.svg" alt="" width="90" height="90" loading="lazy" decoding="async"><h3>Shop Drinkware</h3><p>A full range of commercial glassware for every venue.</p></a>
+</div></div></section>
+<section class="s" aria-labelledby="hart"><div class="w"><h2 id="hart">Latest articles &amp; resources</h2><div class="blogs">
+<a class="bl" href="#"><img src="https://www.rewardhospitality.com.au/Documents/Pro.equip%20blog%201.png" alt="" width="350" height="350" loading="lazy" decoding="async"><h3>Best Commercial Stick Blenders in Australia: A Buying Guide</h3></a>
+<a class="bl" href="#"><img src="https://www.rewardhospitality.com.au/Images/thumbnail-ice-machines-blog.jpg" alt="" width="350" height="350" loading="lazy" decoding="async"><h3>Commercial Ice Machines and GEMS Compliance</h3></a>
+<a class="bl" href="#"><img src="https://www.rewardhospitality.com.au/Images/thumbnail-circular-impact-blog.jpg" alt="" width="350" height="350" loading="lazy" decoding="async"><h3>Circularity Beyond Materials: Why Purpose Can Flow Through Every Part of a Business</h3></a>
+</div></div></section>
+<section class="s copy" aria-label="About"><div class="w">
+<h2>Why Buy Hospitality Supplies From Reward Hospitality?</h2><p>Placeholder copy for the SEO text block. The live page has six question-and-answer sections here.</p>
+<h2>What does Reward Hospitality Supply?</h2><p>Placeholder copy.</p>
+</div></section>
+</main>
+<section class="news" aria-labelledby="hn"><h2 id="hn">Never Miss a Deal!</h2><p>Sign Up For Exclusive Offers, Discounts &amp; Industry News</p>
+<form action="#"><label class="sr" for="em">Email</label><input id="em" type="email" placeholder="Email address" autocomplete="email"><button type="submit">Subscribe</button></form></section>
+<footer class="ft"><div class="w"><div class="cols">
+<div><h2>Reward Hospitality</h2><ul><li><a href="#">About Us</a></li><li><a href="#">Our Own Brands</a></li><li><a href="#">Why Buy From Us</a></li><li><a href="#">Finance Solutions</a></li><li><a href="#">Price Match Promise</a></li><li><a href="#">Careers</a></li><li><a href="#">Credit Application</a></li></ul></div>
+<div><h2 class="sr">More</h2><ul><li><a href="#">Direct Debit Request</a></li><li><a href="#">Customer Reviews</a></li><li><a href="#">Click and Collect</a></li><li><a href="#">Trade Account Solutions</a></li><li><a href="#">Bulk Quote</a></li></ul></div>
+<div><h2>Support</h2><ul><li><a href="#">Store Locator</a></li><li><a href="#">Warranty Information</a></li><li><a href="#">Delivery Information</a></li><li><a href="#">Policies</a></li><li><a href="#">Terms and Conditions</a></li></ul></div>
+<div><h2 class="sr">Info</h2><ul><li><a href="#">Sitemap</a></li><li><a href="#">Sustainability Information</a></li><li><a href="#">Customer Notices</a></li><li><a href="#">Frequently Asked Questions</a></li></ul></div>
+<div><img class="gptw" src="https://www.rewardhospitality.com.au/Themes/BPDTHEME01/theme-client-updates/img/icons/ECF_GROUP_AU_English_2026_Certification_Badge.png" alt="Great Place To Work Certified" width="90" height="127" loading="lazy" decoding="async"></div>
+</div></div></footer>
+<script>
+document.querySelectorAll(".nav details").forEach(function(x,_,d){x.addEventListener("toggle",function(){if(x.open)d.forEach(function(y){if(y!==x)y.open=false})})});
+document.addEventListener("click",function(e){if(!e.target.closest(".nav"))document.querySelectorAll(".nav details[open]").forEach(function(y){y.open=false})});
+</script>
+</body>
+</html>
