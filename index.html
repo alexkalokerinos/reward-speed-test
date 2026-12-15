@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Reward Hospitality homepage - speed test mockup v10</title>
+<title>Reward Hospitality homepage - speed test mockup v11</title>
 <meta name="description" content="Speed test mockup of the Reward Hospitality homepage using live images.">
 <meta name="robots" content="noindex,nofollow">
 <link rel="icon" href="data:,">
@@ -43,14 +43,31 @@ a{color:inherit;text-decoration:none}img{display:block;max-width:100%;height:aut
 .cnt{position:absolute;top:-6px;right:-4px;background:var(--red);color:#fff;font-size:11px;font-weight:700;border-radius:10px;min-width:20px;height:20px;display:grid;place-items:center}
 .login{font-weight:600;display:flex;align-items:center;gap:6px}
 .nav{border-top:1px solid var(--line);position:relative}
-.nav .w{display:flex;gap:6px;height:48px;align-items:center;overflow-x:auto;scrollbar-width:none}
-.nav a,.nav summary{padding:0 14px;font-weight:600;font-size:17px;white-space:nowrap;cursor:pointer;list-style:none;height:48px;display:flex;align-items:center}
-.nav summary::-webkit-details-marker{display:none}
-.nav .r{color:var(--red)}
-.nav a:hover,.nav summary:hover{color:var(--teal)}
-.mega{position:absolute;left:0;right:0;top:100%;background:#fff;box-shadow:0 12px 24px rgba(0,0,0,.1);padding:20px 0;z-index:30}
-.mega .w{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));height:auto;gap:2px 24px;overflow:visible}
-.mega a{height:auto;padding:8px 0;font-weight:500;font-size:16px}
+.nav>.w{display:flex;gap:2px;height:48px;align-items:stretch}
+.nav .ni{padding:0 14px;font-weight:600;font-size:17px;white-space:nowrap;cursor:pointer;height:48px;display:flex;align-items:center;border:0;background:none;color:inherit;font-family:inherit}
+.nav .ni.r{color:var(--red)}
+.nav .ni:hover,.nav .dd:focus-within>.ni,.nav [aria-expanded="true"]{color:var(--teal)}
+.dd{position:relative;display:flex}
+.ddl{list-style:none;position:absolute;top:100%;left:0;min-width:280px;background:#fff;box-shadow:0 10px 24px rgba(0,0,0,.14);padding:8px 0;z-index:35;display:none}
+.dd:hover>.ddl,.dd:focus-within>.ddl{display:block}
+.ddl a{display:block;padding:10px 16px;font-size:14px;font-weight:700;color:#111}
+.ddl a:hover{color:var(--red);background:#fafafa}
+.mega{position:absolute;left:0;right:0;top:100%;z-index:34}
+.mega>.w{background:#fff;box-shadow:0 14px 28px rgba(0,0,0,.16);padding:0;max-height:calc(100vh - 220px);overflow:auto}
+.mtabs{display:flex;background:#ebebeb;position:sticky;top:0;z-index:1}
+.mtabs button{flex:0 0 250px;height:50px;border:0;background:none;font:inherit;font-size:12px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:var(--teal);cursor:pointer}
+.mtabs button[aria-selected="true"]{background:#fff;color:#333}
+.mpanel{padding:18px 16px 22px}
+.mcats{display:grid;grid-template-columns:280px 1fr;gap:24px}
+.mtitle{font-size:22px;font-weight:600;margin-bottom:8px}.mtitle a{color:var(--ink)}
+.l1,.sub ul,.mlist{list-style:none}
+.l1 a,.sub ul a,.mlist a{display:block;padding:9px 24px 9px 24px;border-bottom:1px solid #eee;font-weight:700;font-size:15px;color:#111}
+.l1 a.on,.l1 a:hover,.sub ul a:hover,.mlist a:hover,.bcols a:hover{color:var(--red)}
+.l1 a.on{background:#fafafa}
+.mlist a{padding-left:8px}
+.bcols{list-style:none;columns:6 160px;column-gap:16px}
+.bcols li{break-inside:avoid}.bcols a{display:block;padding:8px 4px;border-bottom:1px solid #eee;font-weight:700;font-size:14px;color:#111}
+@media(max-width:899px){.nav{display:none}}
 @media(max-width:899px){
  .promo{height:32px}.tick ul{height:32px}
  .hd .w{grid-template-columns:auto 1fr;height:auto;padding-top:8px;padding-bottom:8px;row-gap:8px}
@@ -288,17 +305,42 @@ html{scroll-padding-top:190px}
 .mmr a::after{content:"\203A"}
 .toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:var(--ink);color:#fff;padding:10px 16px;border-radius:8px;font-size:14px;z-index:80}
 
+.mmsub details summary,.mmn details details summary{padding-left:32px;font-size:15px}
+.mmsub details details summary{padding-left:44px}
+.mmn details details a{padding-left:56px}
+.stamp{opacity:.7;font-size:12px}
+/* v11 product cards (live style) */
+.ribs{position:absolute;top:10px;left:10px;right:52px;z-index:1;display:flex;flex-wrap:wrap;gap:6px}
+.ribs .rib{position:static}
+.rib.gold{background:#e3a83a;color:#fff}
+.rib.new,.rib.preorder{background:#3d93b0}
+.fav{position:absolute;top:8px;right:8px;z-index:2;width:36px;height:36px;border-radius:50%;border:1px solid #e5e7eb;background:#fff;color:#9ca3af;display:grid;place-items:center;cursor:pointer}
+.fav.on{color:var(--red)}
+.pi{padding-top:46px}
+.cb h3{font-size:14.5px;color:#111}
+.row{display:flex;justify-content:space-between;align-items:center;gap:6px;flex-wrap:wrap}
+.stk{display:inline-flex;align-items:center;gap:5px;color:var(--teal)}.stk::before{display:none}
+.stk.out-of-stock{color:#6b7280}.stk.local-indent{color:#b45309}
+.sku{font-weight:600;color:#9ca3af}
+.pr s{display:inline;font-size:20px;font-weight:700;color:#9ca3af;margin-right:8px}
+.pr b{font-size:21px}.pr small{display:block;margin-top:4px}
+.buy .step{height:44px;flex:none;border-color:#d1d5db}.buy .step button{flex:none;width:30px;height:auto;font-size:18px;background:#fff;color:var(--ink);border-radius:0;font-weight:700}.buy .step button:hover{background:#f3f4f6}.buy .step input{width:30px;height:auto;border:0;font-weight:700;padding:0;-moz-appearance:textfield}.buy .step input::-webkit-inner-spin-button{-webkit-appearance:none}
+.buy .add{height:44px}
+.cash{text-transform:uppercase}
+.clrstore{width:100%;text-align:left;border:1px dashed #d1d5db;background:#fff;color:var(--red);font:inherit;font-size:13px;font-weight:600;padding:8px 10px;border-radius:6px;margin-bottom:8px;cursor:pointer}
+
 </style>
 </head>
 <body>
 <a class="sr" href="#main">Skip to content</a>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="i-tick" viewBox="0 0 24 24"><circle cx="12" cy="12" r="11" fill="currentColor"/><path d="m7 12.5 3.2 3.2L17 9" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></symbol><symbol id="i-heart" viewBox="0 0 24 24"><path d="M12 21s-8-5.2-8-11a4.5 4.5 0 0 1 8-2.8A4.5 4.5 0 0 1 20 10c0 5.8-8 11-8 11z" fill="currentColor"/></symbol></svg>
 <div class="top">
 <div class="promo" role="region" aria-label="Offers"><div class="tick">
 <ul><li><img src="https://www.rewardhospitality.com.au/Themes/BPDTHEME01/theme-client-updates/img/icons/Free-icon.png" alt="" width="24" height="24"><b>Free Metro Delivery!</b> On Orders Over $200!* T&amp;Cs apply.</li><li><a href="#"><img src="https://www.rewardhospitality.com.au/Themes/BPDTHEME01/theme-client-updates/img/icons/2009RH_POS%20Icons_Click%20and%20Collect_White%20(1).png" alt="" width="24" height="24"><b>Click &amp; Collect Available Nationally!</b> Shop today, collect today. T&amp;Cs apply.</a></li><li><img src="https://www.rewardhospitality.com.au/Themes/BPDTHEME01/theme-client-updates/img/icons/2009RH_POS%20Icons_Ordering%20Online_White.png" alt="" width="24" height="24"><b>Trade Account Pricing</b> Unlock credit &amp; benefits by opening a Trade Account here!</li></ul>
 <ul aria-hidden="true"><li><img src="https://www.rewardhospitality.com.au/Themes/BPDTHEME01/theme-client-updates/img/icons/Free-icon.png" alt="" width="24" height="24"><b>Free Metro Delivery!</b> On Orders Over $200!* T&amp;Cs apply.</li><li><img src="https://www.rewardhospitality.com.au/Themes/BPDTHEME01/theme-client-updates/img/icons/2009RH_POS%20Icons_Click%20and%20Collect_White%20(1).png" alt="" width="24" height="24"><b>Click &amp; Collect Available Nationally!</b> Shop today, collect today. T&amp;Cs apply.</li><li><img src="https://www.rewardhospitality.com.au/Themes/BPDTHEME01/theme-client-updates/img/icons/2009RH_POS%20Icons_Ordering%20Online_White.png" alt="" width="24" height="24"><b>Trade Account Pricing</b> Unlock credit &amp; benefits by opening a Trade Account here!</li></ul>
 </div></div>
 <div class="util"><div class="w"><span><b>My Store:</b> <span id="mystore">Please select your store</span> <button type="button" class="chg" id="chgstore" aria-expanded="false" aria-controls="storebox">Change Store</button></span>
-<div class="storebox" id="storebox" hidden><form id="storeform" role="search"><label class="sr" for="storeq">Suburb, postcode or store</label><input id="storeq" type="search" placeholder="Suburb, postcode or store name" autocomplete="off"><button class="btn" type="submit">Find my nearest store</button></form><ul id="storelist"><li><button type="button" data-store="Yatala (Head Office &amp; DC)">Yatala (Head Office &amp; DC) <small>QLD</small></button></li><li><button type="button" data-store="Toowoomba (Store)">Toowoomba (Store) <small>QLD</small></button></li><li><button type="button" data-store="Townsville (DC)">Townsville (DC) <small>QLD</small></button></li><li><button type="button" data-store="Mackay (DC)">Mackay (DC) <small>QLD</small></button></li><li><button type="button" data-store="Cairns (Store &amp; DC)">Cairns (Store &amp; DC) <small>QLD</small></button></li><li><button type="button" data-store="Airlie Beach (Store &amp; DC)">Airlie Beach (Store &amp; DC) <small>QLD</small></button></li><li><button type="button" data-store="Newcastle (DC)">Newcastle (DC) <small>NSW</small></button></li><li><button type="button" data-store="Camperdown (Store)">Camperdown (Store) <small>NSW</small></button></li><li><button type="button" data-store="Dubbo (DC)">Dubbo (DC) <small>NSW</small></button></li><li><button type="button" data-store="Tamworth (DC)">Tamworth (DC) <small>NSW</small></button></li><li><button type="button" data-store="South Melbourne (Showroom)">South Melbourne (Showroom) <small>VIC</small></button></li><li><button type="button" data-store="Melbourne (DC)">Melbourne (DC) <small>VIC</small></button></li><li><button type="button" data-store="Devonport (Store)">Devonport (Store) <small>TAS</small></button></li><li><button type="button" data-store="Hobart (Store &amp; DC)">Hobart (Store &amp; DC) <small>TAS</small></button></li><li><button type="button" data-store="Launceston (Store &amp; DC)">Launceston (Store &amp; DC) <small>TAS</small></button></li><li><button type="button" data-store="City West (Store and Showroom)">City West (Store and Showroom) <small>WA</small></button></li><li><button type="button" data-store="Perth (DC)">Perth (DC) <small>WA</small></button></li><li><button type="button" data-store="Adelaide (Store &amp; DC)">Adelaide (Store &amp; DC) <small>SA</small></button></li><li><button type="button" data-store="Canberra (Store and DC)">Canberra (Store and DC) <small>ACT</small></button></li><li><button type="button" data-store="Darwin (Store)">Darwin (Store) <small>NT</small></button></li></ul></div>
+<div class="storebox" id="storebox" hidden><form id="storeform" role="search"><label class="sr" for="storeq">Suburb, postcode or store</label><input id="storeq" type="search" placeholder="Suburb, postcode or store name" autocomplete="off"><button class="btn" type="submit">Find my nearest store</button></form><button type="button" class="clrstore" id="clrstore" hidden>Clear my store (back to "Please select your store")</button><ul id="storelist"><li><button type="button" data-store="Yatala (Head Office &amp; DC)">Yatala (Head Office &amp; DC) <small>QLD</small></button></li><li><button type="button" data-store="Toowoomba (Store)">Toowoomba (Store) <small>QLD</small></button></li><li><button type="button" data-store="Townsville (DC)">Townsville (DC) <small>QLD</small></button></li><li><button type="button" data-store="Mackay (DC)">Mackay (DC) <small>QLD</small></button></li><li><button type="button" data-store="Cairns (Store &amp; DC)">Cairns (Store &amp; DC) <small>QLD</small></button></li><li><button type="button" data-store="Airlie Beach (Store &amp; DC)">Airlie Beach (Store &amp; DC) <small>QLD</small></button></li><li><button type="button" data-store="Newcastle (DC)">Newcastle (DC) <small>NSW</small></button></li><li><button type="button" data-store="Camperdown (Store)">Camperdown (Store) <small>NSW</small></button></li><li><button type="button" data-store="Dubbo (DC)">Dubbo (DC) <small>NSW</small></button></li><li><button type="button" data-store="Tamworth (DC)">Tamworth (DC) <small>NSW</small></button></li><li><button type="button" data-store="South Melbourne (Showroom)">South Melbourne (Showroom) <small>VIC</small></button></li><li><button type="button" data-store="Melbourne (DC)">Melbourne (DC) <small>VIC</small></button></li><li><button type="button" data-store="Devonport (Store)">Devonport (Store) <small>TAS</small></button></li><li><button type="button" data-store="Hobart (Store &amp; DC)">Hobart (Store &amp; DC) <small>TAS</small></button></li><li><button type="button" data-store="Launceston (Store &amp; DC)">Launceston (Store &amp; DC) <small>TAS</small></button></li><li><button type="button" data-store="City West (Store and Showroom)">City West (Store and Showroom) <small>WA</small></button></li><li><button type="button" data-store="Perth (DC)">Perth (DC) <small>WA</small></button></li><li><button type="button" data-store="Adelaide (Store &amp; DC)">Adelaide (Store &amp; DC) <small>SA</small></button></li><li><button type="button" data-store="Canberra (Store and DC)">Canberra (Store and DC) <small>ACT</small></button></li><li><button type="button" data-store="Darwin (Store)">Darwin (Store) <small>NT</small></button></li></ul></div>
 <nav aria-label="Utility"><a href="#">About Us</a><a href="#">Contact</a><a href="#">Subscribe</a><a href="#">Store Locator</a><a href="#">Catalogues</a></nav></div></div>
 <header class="hd"><div class="w">
 <button class="burger" type="button" id="burger" aria-label="Open menu"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18"/></svg></button>
@@ -309,12 +351,9 @@ html{scroll-padding-top:190px}
 <a class="ic" href="#" aria-label="Favourites"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 21s-8-5.2-8-11a4.5 4.5 0 0 1 8-2.8A4.5 4.5 0 0 1 20 10c0 5.8-8 11-8 11z"/></svg></a>
 <button class="login" type="button" id="loginbtn" aria-label="Register or log in"><span>Register / Log in</span><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="11" fill="#007d81"/><circle cx="12" cy="10" r="4" fill="#fff"/><path d="M5 19a8 8 0 0 1 14 0" fill="#fff"/></svg></button>
 </div></div></header>
-<nav class="nav" aria-label="Main"><div class="w">
-<details><summary>Products</summary><div class="mega"><div class="w"><a href="#">Tabletop</a><a href="#">Kitchenware</a><a href="#">Equipment</a><a href="#">Takeaway &amp; Packaging</a><a href="#">Drinkware</a><a href="#">Bar Tools</a><a href="#">Food &amp; Beverage</a><a href="#">Hotel</a><a href="#">Catering</a><a href="#">Cleaning &amp; Bathroom</a><a href="#">Uniforms &amp; Safety</a><a href="#">Furniture</a></div></div></details>
-<a href="#">Our Services</a>
-<details><summary>Industry Solutions</summary><div class="mega"><div class="w"><a href="#">Accommodation</a><a href="#">Education</a><a href="#">Government</a><a href="#">Healthcare</a><a href="#">Hospitality</a><a href="#">Leisure</a><a href="#">Transportation</a></div></div></details>
-<a href="#">Resource Centre</a><a class="r" href="#">Sale</a><a class="r" href="#">Clearance</a><a href="#">New</a>
-</div></nav>
+<nav class="nav" aria-label="Main"><div class="w"><!--LIVE:nav--><a class="ni" href="#">Products</a><a class="ni" href="#">Our Services</a><a class="ni" href="#">Industry Solutions</a><a class="ni" href="#">Resource Centre</a><a class="ni r" href="#">Sale</a><a class="ni r" href="#">Clearance</a><a class="ni" href="#">New</a><!--/LIVE:nav--></div>
+<div class="mega" id="mega" hidden><div class="w" id="megain"></div></div></nav>
+
 </div>
 <main id="main">
 <section class="hero" aria-label="Current offers"><div class="w">
@@ -334,7 +373,7 @@ html{scroll-padding-top:190px}
 <a class="bt" href="#" style="--brand:#b81237"><span class="bti"><img src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" data-src="img/brand-tiles-for-website8-612.webp" alt="" width="306" height="400" decoding="async"></span><span class="btf"><b>Simplicity That Delivers</b><span>Dependable kitchen &amp; crockery essentials that keep service flowing smoothly &amp; efficiently.</span><span class="btb">Shop Essentials Collection</span></span></a>
 <a class="bt" href="#" style="--brand:#58595b"><span class="bti"><img src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" data-src="img/brand-tiles-for-website9-612.webp" alt="" width="306" height="400" decoding="async"></span><span class="btf"><b>Elevated Guest Comfort</b><span>Premium amenities and linens designed to create welcoming, memorable stays through thoughtful detail.</span><span class="btb">Shop Choyer</span></span></a></div><button class="arr next" type="button" aria-label="Next brands">&rsaquo;</button></div></div></section>
 <section class="intro"><div class="w"><h1>Hospitality &amp; Catering Supplies, Delivered Australia-Wide</h1></div></section>
-<section class="s" aria-labelledby="hbs"><div class="w"><h2 id="hbs">Equipment Best Sellers</h2><div class="car prods" data-auto="5000" data-car><button class="arr prev" type="button" aria-label="Previous best sellers">&lsaquo;</button><div class="track" tabindex="0" aria-label="best sellers"><article class="card" data-key="4007087" data-code="4007087" data-name="Pro.equip Microwave Oven 1000W Stainless Steel 25L" data-price="$679.00" data-was="" data-unit="each" data-badge="GOLD STAR" data-gold="1" data-cash="0" data-oos="0" data-img="img/4007087_1-250.webp" data-med="img/4007087_1-15-500.webp"><span class="rib gold">GOLD STAR</span><a href="#" class="pi"><img src="img/4007087_1-250.webp" alt="4007087 Pro.equip Microwave Oven 1000W Stainless Steel 25L" width="250" height="250" loading="lazy" decoding="async"></a><button type="button" class="qv">Quick View</button>
+<section class="s" aria-labelledby="hbs"><div class="w"><h2 id="hbs">Equipment Best Sellers</h2><div class="car prods" data-auto="5000" data-car><button class="arr prev" type="button" aria-label="Previous best sellers">&lsaquo;</button><div class="track" tabindex="0" aria-label="best sellers"><!--LIVE:best--><article class="card" data-key="4007087" data-code="4007087" data-name="Pro.equip Microwave Oven 1000W Stainless Steel 25L" data-price="$679.00" data-was="" data-unit="each" data-badge="GOLD STAR" data-gold="1" data-cash="0" data-oos="0" data-img="img/4007087_1-250.webp" data-med="img/4007087_1-15-500.webp"><span class="rib gold">GOLD STAR</span><a href="#" class="pi"><img src="img/4007087_1-250.webp" alt="4007087 Pro.equip Microwave Oven 1000W Stainless Steel 25L" width="250" height="250" loading="lazy" decoding="async"></a><button type="button" class="qv">Quick View</button>
 <div class="cb"><h3><a href="#">Pro.equip Microwave Oven 1000W Stainless Steel 25L</a></h3><span class="sku">CODE: 4007087</span><span class="stk">IN STOCK</span>
 <div class="pr"><b>$679.00</b> <small>each ex. GST</small></div>
 <div class="buy"><label class="sr" for="q4007087">Quantity</label><input id="q4007087" type="number" value="1" min="1" inputmode="numeric"><button type="button" class="add">Add to cart</button></div></div></article>
@@ -450,10 +489,10 @@ html{scroll-padding-top:190px}
 <div class="cb"><h3><a href="#">Pro.equip Steam Canopy Suits Passthrough Dishwasher Stainless Steel 1100x1100x600mm</a></h3><span class="sku">CODE: 4007088</span><span class="stk">IN STOCK</span>
 <div class="pr"><b>$2,172.22</b> <small>each ex. GST</small></div>
 <div class="buy"><label class="sr" for="q4007088">Quantity</label><input id="q4007088" type="number" value="1" min="1" inputmode="numeric"><button type="button" class="add">Add to cart</button></div></div></article>
-<article class="card" data-key="21902" data-code="" data-name="Pro.equip Digital Scale 30kg" data-price="$329.00" data-was="" data-unit="each" data-badge="GOLD STAR" data-gold="1" data-cash="0" data-oos="0" data-img="img/yh-b-front-1-250.webp" data-med="img/yh-b-front-1-73-500.webp"><span class="rib gold">GOLD STAR</span><a href="#" class="pi"><img src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" data-src="img/yh-b-front-1-250.webp" alt="Pro.equip Digital Scale 30kg" width="250" height="250" decoding="async"></a><button type="button" class="qv">Quick View</button>
+<article class="card" data-key="71407" data-code="" data-name="Pro.equip Digital Scale 30kg" data-price="$329.00" data-was="" data-unit="each" data-badge="GOLD STAR" data-gold="1" data-cash="0" data-oos="0" data-img="img/yh-b-front-1-250.webp" data-med="img/yh-b-front-1-73-500.webp"><span class="rib gold">GOLD STAR</span><a href="#" class="pi"><img src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" data-src="img/yh-b-front-1-250.webp" alt="Pro.equip Digital Scale 30kg" width="250" height="250" decoding="async"></a><button type="button" class="qv">Quick View</button>
 <div class="cb"><h3><a href="#">Pro.equip Digital Scale 30kg</a></h3><span class="stk">IN STOCK</span>
 <div class="pr"><b>$329.00</b> <small>each ex. GST</small></div>
-<div class="buy"><label class="sr" for="q21902">Quantity</label><input id="q21902" type="number" value="1" min="1" inputmode="numeric"><button type="button" class="add">Add to cart</button></div></div></article>
+<div class="buy"><label class="sr" for="q71407">Quantity</label><input id="q71407" type="number" value="1" min="1" inputmode="numeric"><button type="button" class="add">Add to cart</button></div></div></article>
 <article class="card" data-key="4004070" data-code="4004070" data-name="Pro.equip 3 Door Undercounter Freezer 465L" data-price="$3,440.00" data-was="$3,619.00" data-unit="each" data-badge="$179 OFF" data-gold="0" data-cash="1" data-oos="0" data-img="img/4004070_2-250.webp" data-med="img/4004070_2-75-500.webp"><span class="rib">$179 OFF</span><a href="#" class="pi"><img src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" data-src="img/4004070_2-250.webp" alt="4004070 Pro.equip 3 Door Undercounter Freezer 465L" width="250" height="250" decoding="async"><span class="cash">RECEIVE $200 CASHBACK</span></a><button type="button" class="qv">Quick View</button>
 <div class="cb"><h3><a href="#">Pro.equip 3 Door Undercounter Freezer 465L</a></h3><span class="sku">CODE: 4004070</span><span class="stk">IN STOCK</span>
 <div class="pr"><s>$3,619.00</s><b class="red">$3,440.00</b> <small>each ex. GST</small></div>
@@ -465,7 +504,7 @@ html{scroll-padding-top:190px}
 <article class="card" data-key="4007058" data-code="4007058" data-name="Pro.equip Hot Water Urn Stainless Steel 30L" data-price="$309.00" data-was="" data-unit="each" data-badge="GOLD STAR" data-gold="1" data-cash="0" data-oos="0" data-img="img/urn-4007058-250.webp" data-med="img/urn-4007058-79-500.webp"><span class="rib gold">GOLD STAR</span><a href="#" class="pi"><img src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" data-src="img/urn-4007058-250.webp" alt="4007058 Pro.equip Hot Water Urn Stainless Steel 30L" width="250" height="250" decoding="async"></a><button type="button" class="qv">Quick View</button>
 <div class="cb"><h3><a href="#">Pro.equip Hot Water Urn Stainless Steel 30L</a></h3><span class="sku">CODE: 4007058</span><span class="stk">IN STOCK</span>
 <div class="pr"><b>$309.00</b> <small>each ex. GST</small></div>
-<div class="buy"><label class="sr" for="q4007058">Quantity</label><input id="q4007058" type="number" value="1" min="1" inputmode="numeric"><button type="button" class="add">Add to cart</button></div></div></article></div><button class="arr next" type="button" aria-label="Next best sellers">&rsaquo;</button></div></div></section>
+<div class="buy"><label class="sr" for="q4007058">Quantity</label><input id="q4007058" type="number" value="1" min="1" inputmode="numeric"><button type="button" class="add">Add to cart</button></div></div></article><!--/LIVE:best--></div><button class="arr next" type="button" aria-label="Next best sellers">&rsaquo;</button></div></div></section>
 <section class="s redband" aria-label="Featured deals"><div class="w"><div class="meds"><a class="mt" href="#"><img src="img/dec_-2026_mediumtiles_435x395-1-870.webp" alt="" width="435" height="395" loading="lazy" decoding="async"><div><span class="pill">30% OFF</span><h3>Pro.equip Passthrough Dishwasher</h3><p>Featuring dual outlet wash pumps &amp; four cycle options, these passthrough dishwashers deliver fast, efficient &amp; hygienic cleaning.</p></div></a>
 <a class="mt" href="#"><img src="img/dec_-2026_mediumtiles_435x3952-870.webp" alt="" width="435" height="395" loading="lazy" decoding="async"><div><span class="pill">25% OFF</span><h3>Pop The Top &amp; Celebrate</h3><p>Keep busy bars moving with the Essentials Collection stainless steel bar blade bottle opener, perfect for everyday service.</p></div></a>
 <a class="mt" href="#"><img src="img/dec_-2026_mediumtiles_435x3953-870.webp" alt="" width="435" height="395" loading="lazy" decoding="async"><div><span class="pill">NEW + 20% OFF</span><h3>Serve Up Diner Classics</h3><p>Bring casual dining to life with classic diner baskets by Essentials Collection. Perfect for burgers, chips &amp; finger foods.</p></div></a></div></div></section>
@@ -481,7 +520,7 @@ html{scroll-padding-top:190px}
 <li><span class="ubg" style="background:#b98aa3"><img src="https://www.rewardhospitality.com.au/Themes/BPDTHEME01/theme-client-updates/img/icons/2009RH_POS%20Icons_Next%20Day%20Delivery_White.svg" alt="" width="34" height="34" loading="lazy"></span><span><b>Prompt Delivery</b>Contact-free delivery within 1-2 business days on stocked lines in metro areas.*</span></li>
 <li><span class="ubg" style="background:#7d9bc0"><img src="https://www.rewardhospitality.com.au/Themes/BPDTHEME01/theme-client-updates/img/icons/2009RH_POS%20Icons_Price%20Match_White.svg" alt="" width="34" height="34" loading="lazy"></span><span><b>Price Match Promise</b>Have a comparable quote? We'll price match it.*</span></li>
 </ul></div></section>
-<section class="s" style="padding-top:0" aria-labelledby="hos"><div class="w"><h2 id="hos">On Sale</h2><div class="car prods" data-auto="5000" data-car><button class="arr prev" type="button" aria-label="Previous sale products">&lsaquo;</button><div class="track" tabindex="0" aria-label="sale products"><article class="card" data-key="3460256" data-code="3460256" data-name="EziServe Bamboo Heart Skewer Black 120mm Earth Essentials" data-price="$7.65" data-was="$10.29" data-unit="packet" data-badge="25% OFF" data-gold="0" data-cash="0" data-oos="0" data-img="img/3460256_01-250.webp" data-med="img/3460256_01-81-500.webp"><span class="rib">25% OFF</span><a href="#" class="pi"><img src="img/3460256_01-250.webp" alt="3460256 EziServe Bamboo Heart Skewer Black 120mm Earth Essentials" width="250" height="250" loading="lazy" decoding="async"></a><button type="button" class="qv">Quick View</button>
+<section class="s" style="padding-top:0" aria-labelledby="hos"><div class="w"><h2 id="hos">On Sale</h2><div class="car prods" data-auto="5000" data-car><button class="arr prev" type="button" aria-label="Previous sale products">&lsaquo;</button><div class="track" tabindex="0" aria-label="sale products"><!--LIVE:sale--><article class="card" data-key="3460256" data-code="3460256" data-name="EziServe Bamboo Heart Skewer Black 120mm Earth Essentials" data-price="$7.65" data-was="$10.29" data-unit="packet" data-badge="25% OFF" data-gold="0" data-cash="0" data-oos="0" data-img="img/3460256_01-250.webp" data-med="img/3460256_01-81-500.webp"><span class="rib">25% OFF</span><a href="#" class="pi"><img src="img/3460256_01-250.webp" alt="3460256 EziServe Bamboo Heart Skewer Black 120mm Earth Essentials" width="250" height="250" loading="lazy" decoding="async"></a><button type="button" class="qv">Quick View</button>
 <div class="cb"><h3><a href="#">EziServe Bamboo Heart Skewer Black 120mm Earth Essentials</a></h3><span class="sku">CODE: 3460256</span><span class="stk">IN STOCK</span>
 <div class="pr"><s>$10.29</s><b class="red">$7.65</b> <small>packet ex. GST</small></div>
 <div class="buy"><label class="sr" for="q3460256">Quantity</label><input id="q3460256" type="number" value="1" min="1" inputmode="numeric"><button type="button" class="add">Add to cart</button></div></div></article>
@@ -620,7 +659,7 @@ html{scroll-padding-top:190px}
 <article class="card" data-key="1442060" data-code="1442060" data-name="Style 180 Soup Spoon Stainless Steel 195mm Pro.mundi" data-price="$15.15" data-was="$20.29" data-unit="dozen" data-badge="25% OFF" data-gold="0" data-cash="0" data-oos="0" data-img="img/1442060-250.webp" data-med="img/1442060-149-500.webp"><span class="rib">25% OFF</span><a href="#" class="pi"><img src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" data-src="img/1442060-250.webp" alt="1442060 Style 180 Soup Spoon Stainless Steel 195mm Pro.mundi" width="250" height="250" decoding="async"></a><button type="button" class="qv">Quick View</button>
 <div class="cb"><h3><a href="#">Style 180 Soup Spoon Stainless Steel 195mm Pro.mundi</a></h3><span class="sku">CODE: 1442060</span><span class="stk">IN STOCK</span>
 <div class="pr"><s>$20.29</s><b class="red">$15.15</b> <small>dozen ex. GST</small></div>
-<div class="buy"><label class="sr" for="q1442060">Quantity</label><input id="q1442060" type="number" value="1" min="1" inputmode="numeric"><button type="button" class="add">Add to cart</button></div></div></article></div><button class="arr next" type="button" aria-label="Next sale products">&rsaquo;</button></div></div></section>
+<div class="buy"><label class="sr" for="q1442060">Quantity</label><input id="q1442060" type="number" value="1" min="1" inputmode="numeric"><button type="button" class="add">Add to cart</button></div></div></article><!--/LIVE:sale--></div><button class="arr next" type="button" aria-label="Next sale products">&rsaquo;</button></div></div></section>
 <section class="s trust" aria-labelledby="htr"><div class="w"><h2 id="htr">Our customers trust us</h2><ul class="logos"><li><img src="img/alh-group-320.webp" alt="ALH Group" width="160" height="100" loading="lazy" decoding="async"></li>
 <li><img src="img/kfc_2-320.webp" alt="KFC" width="160" height="100" loading="lazy" decoding="async"></li>
 <li><img src="img/bluecare-logo-320.webp" alt="Blue Care" width="160" height="100" loading="lazy" decoding="async"></li>
@@ -659,7 +698,7 @@ html{scroll-padding-top:190px}
 <div><h2 class="sr">Info</h2><ul style="margin-top:31px"><li><a href="#">Terms and Conditions</a></li><li><a href="#">Sitemap</a></li><li><a href="#">Sustainability Information</a></li><li><a href="#">Customer Notices</a></li><li><a href="#">Frequently Asked Questions</a></li></ul></div>
 <div class="gptw"><img src="img/ecf_group_au_english_2026_certification_badge-216.webp" alt="Great Place To Work Certified" width="108" height="152" loading="lazy" decoding="async"></div>
 </div>
-<div class="ft-base"><span>&copy;Copyright 2026 Reward Hospitality</span><div class="pays"><img src="img/visa-white-138.webp" alt="Visa" width="46" height="15" loading="lazy" decoding="async"><img src="img/mastercard_hrz_rev_300px_2x-resized-228.webp" alt="Mastercard" width="76" height="15" loading="lazy" decoding="async"><img src="img/american-express-132.webp" alt="American Express" width="44" height="15" loading="lazy" decoding="async"><img src="img/rhlogopng-102.webp" alt="Reward Hospitality account" width="34" height="15" loading="lazy" decoding="async"><img src="img/paypal-white-183.webp" alt="PayPal" width="61" height="15" loading="lazy" decoding="async"><img src="img/zip_500-x-183_reverse@2x-123.webp" alt="Zip" width="41" height="15" loading="lazy" decoding="async"><img src="img/direct-debit-135.webp" alt="Direct Debit" width="45" height="15" loading="lazy" decoding="async"><img src="img/google-pay-logo-transparent-114.webp" alt="Google Pay" width="38" height="15" loading="lazy" decoding="async"><img src="img/apple-pay-logo-transparent-96.webp" alt="Apple Pay" width="32" height="15" loading="lazy" decoding="async"><img src="https://www.rewardhospitality.com.au/Themes/BPDTHEME01/theme-client-updates/img/payment-icons/SilverChef-Logo.svg" alt="SilverChef" width="31" height="15" loading="lazy"></div></div>
+<div class="ft-base"><span>&copy;Copyright 2026 Reward Hospitality<br><small class="stamp"><!--LIVE:stamp-->Static fallback content (live pull not run)<!--/LIVE:stamp--></small></span><div class="pays"><img src="img/visa-white-138.webp" alt="Visa" width="46" height="15" loading="lazy" decoding="async"><img src="img/mastercard_hrz_rev_300px_2x-resized-228.webp" alt="Mastercard" width="76" height="15" loading="lazy" decoding="async"><img src="img/american-express-132.webp" alt="American Express" width="44" height="15" loading="lazy" decoding="async"><img src="img/rhlogopng-102.webp" alt="Reward Hospitality account" width="34" height="15" loading="lazy" decoding="async"><img src="img/paypal-white-183.webp" alt="PayPal" width="61" height="15" loading="lazy" decoding="async"><img src="img/zip_500-x-183_reverse@2x-123.webp" alt="Zip" width="41" height="15" loading="lazy" decoding="async"><img src="img/direct-debit-135.webp" alt="Direct Debit" width="45" height="15" loading="lazy" decoding="async"><img src="img/google-pay-logo-transparent-114.webp" alt="Google Pay" width="38" height="15" loading="lazy" decoding="async"><img src="img/apple-pay-logo-transparent-96.webp" alt="Apple Pay" width="32" height="15" loading="lazy" decoding="async"><img src="https://www.rewardhospitality.com.au/Themes/BPDTHEME01/theme-client-updates/img/payment-icons/SilverChef-Logo.svg" alt="SilverChef" width="31" height="15" loading="lazy"></div></div>
 </div></footer>
 
 <dialog id="qvd" class="modal" aria-label="Quick view"><button class="dx" type="button" data-close aria-label="Close">&times;</button><div id="qvbody"></div></dialog>
@@ -674,11 +713,7 @@ html{scroll-padding-top:190px}
 </div></div></template>
 <dialog id="mmd" class="drawer left mm" aria-label="Menu"></dialog>
 <template id="mmtpl"><div class="dh"><img src="https://www.rewardhospitality.com.au/Themes/BPDTHEME01/theme-client-updates/img/logos/logo_short.svg" alt="Reward Hospitality" width="44" height="38"><button class="dx" type="button" data-close aria-label="Close menu">&times;</button></div>
-<ul class="mmn">
-<li><details><summary>Products</summary><a href="#">Tabletop</a><a href="#">Kitchenware</a><a href="#">Equipment</a><a href="#">Takeaway &amp; Packaging</a><a href="#">Drinkware</a><a href="#">Bar Tools</a><a href="#">Food &amp; Beverage</a><a href="#">Hotel</a><a href="#">Catering</a><a href="#">Cleaning &amp; Bathroom</a><a href="#">Uniforms &amp; Safety</a><a href="#">Furniture</a></details></li>
-<li><a href="#">Our Services</a></li>
-<li><details><summary>Industry Solutions</summary><a href="#">Accommodation</a><a href="#">Education</a><a href="#">Government</a><a href="#">Healthcare</a><a href="#">Hospitality</a><a href="#">Leisure</a><a href="#">Transportation</a></details></li>
-<li><a href="#">Resource Library</a></li><li><a class="r" href="#">Sale</a></li><li><a class="r" href="#">Clearance</a></li><li><a href="#">New</a></li></ul>
+<ul class="mmn" id="mmn"><li><a href="#">Loading menu...</a></li></ul>
 <div class="mmr"><button class="st" type="button" data-openstore><span id="mmstore">Please select your store</span><span>Change</span></button><a href="#">About Us</a><a href="#">Contact</a><a href="#">Subscribe</a><a href="#">Store Locator</a><a href="#">Catalogues</a></div></template>
 <script>
 /* Menus: one open at a time, close on outside click */
@@ -686,7 +721,13 @@ document.querySelectorAll(".nav details").forEach(function(x,_,d){x.addEventList
 document.addEventListener("click",function(e){if(!e.target.closest(".nav"))document.querySelectorAll(".nav details[open]").forEach(function(y){y.open=false})});
 /* Deferred images: load when the carousel slide comes near view */
 var io="IntersectionObserver" in window?new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){var i=e.target;i.src=i.getAttribute("data-src");i.removeAttribute("data-src");io.unobserve(i)}})},{rootMargin:"0px 400px"}):null;
-document.querySelectorAll("img[data-src]").forEach(function(i){if(io)io.observe(i);else i.src=i.getAttribute("data-src")});
+window.rhDefer=function(root){(root||document).querySelectorAll("img[data-src]").forEach(function(i){if(io)io.observe(i);else i.src=i.getAttribute("data-src")})};rhDefer();
+/* Extra product cards wait in a <template> until their carousel comes near the screen (keeps first load light) */
+(function(){var ts=document.querySelectorAll(".track > template.more");if(!ts.length)return;
+ function expand(tp){if(!tp.parentNode)return;var tr=tp.parentNode;tr.appendChild(tp.content.cloneNode(true));tp.remove();rhDefer(tr);tr.closest("[data-car]").dispatchEvent(new Event("car:refresh"))}
+ if(!("IntersectionObserver" in window)){ts.forEach(expand);return}
+ var o=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){o.unobserve(e.target);expand(e.target.querySelector("template.more"))}})},{rootMargin:"600px 0px"});
+ ts.forEach(function(tp){var c=tp.closest("[data-car]");o.observe(c);c.addEventListener("pointerdown",function(){expand(tp)},{once:true});c.addEventListener("focusin",function(){expand(tp)},{once:true})})})();
 /* Carousels: native scroll-snap + arrows. data-dots="slide" = dot per slide and wrap-around; data-dots="page" = dot per page. data-auto = autoplay ms: moves on by itself, goes back to the start after the last page, pauses on hover/focus and when off screen, off for reduced motion */
 document.querySelectorAll("[data-car]").forEach(function(c){
  var t=c.querySelector(".track"),p=c.querySelector(".prev"),n=c.querySelector(".next"),mode=c.getAttribute("data-dots"),loop=mode==="slide",dots=null;
@@ -694,14 +735,14 @@ document.querySelectorAll("[data-car]").forEach(function(c){
  function per(){return Math.max(1,Math.round((t.clientWidth+4)/step()))}
  function pg(){return per()*step()}
  function idx(){return Math.round(t.scrollLeft/pg())}
- function pages(){return Math.max(1,Math.ceil(t.children.length/per()))}
+ function pages(){return Math.max(1,Math.ceil(t.querySelectorAll(":scope > :not(template)").length/per()))}
  function go(i){var max=pages()-1;if(loop){i=(i+max+1)%(max+1)}else{i=Math.max(0,Math.min(max,i))}t.scrollTo({left:i*pg()})}
  p.onclick=function(){go(idx()-1)};n.onclick=function(){go(idx()+1)};
  function build(){if(!mode)return;if(!dots){dots=document.createElement("div");dots.className="dots";c.appendChild(dots)}dots.innerHTML="";for(var i=0;i<pages();i++){var b=document.createElement("button");b.type="button";b.setAttribute("aria-label","Go to "+(loop?"slide ":"page ")+(i+1));b.onclick=(function(k){return function(){go(k)}})(i);dots.appendChild(b)}}
  function upd(){var i=idx(),max=pages()-1;if(!loop){p.disabled=i<=0;n.disabled=i>=max&&t.scrollLeft+t.clientWidth>=t.scrollWidth-4}if(dots){[].forEach.call(dots.children,function(d,k){d.setAttribute("aria-current",k===i?"true":"false")})}}
  var raf;t.addEventListener("scroll",function(){cancelAnimationFrame(raf);raf=requestAnimationFrame(upd)},{passive:true});
  var rt;window.addEventListener("resize",function(){clearTimeout(rt);rt=setTimeout(function(){build();upd()},150)});
- build();upd();
+ build();upd();c.addEventListener("car:refresh",function(){build();upd()});
  var ms=+c.getAttribute("data-auto");
  if(ms&&!matchMedia("(prefers-reduced-motion: reduce)").matches){var hold=false;
   c.addEventListener("mouseenter",function(){hold=true});c.addEventListener("mouseleave",function(){hold=false});
@@ -739,12 +780,15 @@ document.querySelectorAll("[data-car]").forEach(function(c){
  /* quick view */
  var qv=$("#qvd");
  document.addEventListener("click",function(e){var b=e.target.closest(".qv");if(!b)return;var c=b.closest(".card"),d=c.dataset;
-  var h='<div class="qvb"><div class="qvi">'+(d.badge?'<span class="rib'+(d.gold==="1"?" gold":"")+'"></span>':'')+'<img alt="" width="500" height="500"></div><div class="qvd"><div class="code"></div><h2></h2><div class="pr"></div><p class="stk'+(d.oos==="1"?' oos">OUT OF STOCK':'">IN STOCK')+'</p><div class="qvbuy" style="margin-top:14px"><div class="step"><button type="button" data-s="-1" aria-label="Decrease">-</button><input type="number" value="1" min="1" aria-label="Quantity"><button type="button" data-s="1" aria-label="Increase">+</button></div><button type="button" class="add"'+(d.oos==="1"?" disabled":"")+'>Add to cart</button></div>'+(d.cash==="1"?'<p class="cash" style="position:static;margin:14px 0 0">RECEIVE $200 CASHBACK</p>':'')+'<details open><summary>Product details</summary><p>The full description, specifications and gallery load from the product page. (Mockup: description not included in this test.)</p></details></div></div>';
+  var h='<div class="qvb"><div class="qvi"><div class="ribs"></div><img alt="" width="500" height="500"></div><div class="qvd"><div class="code"></div><h2></h2><div class="pr"></div><p class="stk"></p><div class="qvbuy" style="margin-top:14px"><div class="step"><button type="button" data-s="-1" aria-label="Decrease">&minus;</button><input type="number" value="1" min="1" aria-label="Quantity"><button type="button" data-s="1" aria-label="Increase">+</button></div><button type="button" class="add"'+(d.oos==="1"?" disabled":"")+'>Add to cart</button></div><p class="qvpromo"></p><details open><summary>Product details</summary><p>The full description, specifications and gallery are on the <a class="pl" href="#">product page</a>.</p></details></div></div>';
   $("#qvbody").innerHTML=h;var r=$("#qvbody");
-  if(d.badge)r.querySelector(".rib").textContent=d.badge;
+  r.querySelector(".ribs").innerHTML=c.querySelector(".ribs").innerHTML;
   var im=r.querySelector(".qvi img");im.alt=(d.code+" "+d.name).trim();im.onerror=function(){im.onerror=null;im.src=d.img};im.src=d.med;
   r.querySelector(".code").textContent=d.code?"PRODUCT CODE: "+d.code:"";r.querySelector("h2").textContent=d.name;
   r.querySelector(".pr").innerHTML=(d.was?'<s></s><b class="red"></b>':'<b></b>')+' <small></small>';if(d.was)r.querySelector(".pr s").textContent=d.was;r.querySelector(".pr b").textContent=d.price;r.querySelector(".pr small").textContent=d.unit+" ex. GST";
+  var st=r.querySelector(".stk");st.className="stk "+(c.querySelector(".stk")||{className:""}).className.replace("stk","").trim();st.textContent=(d.avail||"In Stock").toUpperCase();
+  var pm=r.querySelector(".qvpromo");if(d.promo){pm.className="cash qvpromo";pm.textContent=d.promo}else pm.remove();
+  var pa=c.querySelector(".pi");if(pa)r.querySelector(".pl").href=pa.href;
   var qi=r.querySelector(".step input");r.querySelector(".step").addEventListener("click",function(ev){var s=ev.target.closest("[data-s]");if(s)qi.value=Math.max(1,(+qi.value||1)+(+s.dataset.s))});
   r.querySelector(".add").addEventListener("click",function(){add(c,+qi.value);qv.close()});
   open(qv)});
@@ -753,7 +797,7 @@ document.querySelectorAll("[data-car]").forEach(function(c){
  $("#loginbtn").addEventListener("click",function(){if(!lg.firstChild)lg.appendChild($("#logintpl").content.cloneNode(true));open(lg)});
  /* mobile menu */
  var mm=$("#mmd");
- $("#burger").addEventListener("click",function(){if(!mm.firstChild){mm.appendChild($("#mmtpl").content.cloneNode(true));mm.querySelector("[data-openstore]").addEventListener("click",function(){mm.close();toggleStore(true);$("#storeq").focus()});showStore()}open(mm)});
+ $("#burger").addEventListener("click",function(){if(!mm.firstChild){mm.appendChild($("#mmtpl").content.cloneNode(true));mm.querySelector("[data-openstore]").addEventListener("click",function(){mm.close();toggleStore(true);$("#storeq").focus()});showStore();rhMenus.load().then(function(d){$("#mmn").innerHTML=rhMenus.mobile(d)}).catch(function(){})}open(mm)});
  /* store picker */
  var box=$("#storebox"),btn=$("#chgstore");
  function toggleStore(on){on=on===undefined?box.hidden:on;box.hidden=!on;btn.setAttribute("aria-expanded",on)}
@@ -761,9 +805,48 @@ document.querySelectorAll("[data-car]").forEach(function(c){
  document.addEventListener("click",function(e){if(!box.hidden&&!e.target.closest("#storebox")&&e.target!==btn)toggleStore(false)});
  function filter(){var q=$("#storeq").value.toLowerCase().trim();[].forEach.call(box.querySelectorAll("li"),function(li){li.hidden=q&&li.textContent.toLowerCase().indexOf(q)<0})}
  $("#storeq").addEventListener("input",filter);$("#storeform").addEventListener("submit",function(e){e.preventDefault();filter()});
- function showStore(){var s=store("rhStore");var t=s||"Please select your store";$("#mystore").textContent=t;var m=$("#mmstore");if(m)m.textContent=s?s:"Please select your store"}
+ $("#clrstore").addEventListener("click",function(){try{localStorage.removeItem("rhStore")}catch(x){}showStore();toggleStore(false);toast("Store cleared")});
+ function showStore(){var s=store("rhStore");$("#clrstore").hidden=!s;var t=s||"Please select your store";$("#mystore").textContent=t;var m=$("#mmstore");if(m)m.textContent=s?s:"Please select your store"}
  box.addEventListener("click",function(e){var b=e.target.closest("[data-store]");if(!b)return;store("rhStore",b.dataset.store);showStore();toggleStore(false);toast("Store set: "+b.dataset.store)});
  showStore();
+})();
+
+/* ---------- v11: menus from menus.json (loaded on first open), card stepper + favourites ---------- */
+window.rhMenus=(function(){var p=null;function e(s){return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;")}
+ function a(x){return '<a href="'+e(x.h)+'">'+e(x.t)+'</a>'}
+ function load(){if(!p)p=fetch("menus.json").then(function(r){if(!r.ok)throw 0;return r.json()});return p}
+ function mega(d){return '<div class="mtabs" role="tablist"><button type="button" role="tab" aria-selected="true" data-tab="c">Shop by Categories</button><button type="button" role="tab" aria-selected="false" data-tab="i">Shop by Industry</button><button type="button" role="tab" aria-selected="false" data-tab="b">Shop by Brands</button></div>'
+  +'<div class="mpanel" data-panel="c"><div class="mcats"><div class="l1w"><p class="mtitle"><a href="https://www.rewardhospitality.com.au/categories">All Categories &gt;</a></p><ul class="l1">'+d.categories.map(function(c,i){return '<li><a href="'+e(c.h)+'" data-cat="'+i+'">'+e(c.t)+'</a></li>'}).join("")+'</ul></div><div class="l2">'
+  +d.categories.map(function(c,i){return '<div class="sub" data-sub="'+i+'" hidden><p class="mtitle"><a href="'+e(c.h)+'">'+e(c.t)+' &gt;</a></p><ul>'+c.subs.map(function(s){return "<li>"+a(s)+"</li>"}).join("")+'</ul></div>'}).join("")+'</div></div></div>'
+  +'<div class="mpanel" data-panel="i" hidden><ul class="mlist">'+d.industries.map(function(x){return "<li>"+a(x)+"</li>"}).join("")+'</ul></div>'
+  +'<div class="mpanel" data-panel="b" hidden><ul class="bcols">'+d.brands.map(function(x){return "<li>"+a(x)+"</li>"}).join("")+'</ul></div>'}
+ function red(t){return /^(sale|clearance)$/i.test(t)}
+ function mobile(d){return '<li><details><summary>Products</summary><div class="mmsub">'+d.categories.map(function(c){return c.subs.length?'<details><summary>'+e(c.t)+'</summary>'+a({t:"All "+c.t,h:c.h})+c.subs.map(a).join("")+'</details>':a(c)}).join("")
+  +'<details><summary>Shop by Industry</summary>'+d.industries.map(a).join("")+'</details><details><summary>Shop by Brands</summary>'+d.brands.map(a).join("")+'</details></div></details></li>'
+  +d.top.map(function(t){return t.items.length?'<li><details><summary'+(red(t.t)?' class="r"':'')+'>'+e(t.t)+'</summary>'+a({t:"All "+t.t,h:t.h})+t.items.map(a).join("")+'</details></li>':'<li><a'+(red(t.t)?' class="r"':'')+' href="'+e(t.h)+'">'+e(t.t)+'</a></li>'}).join("")}
+ window.addEventListener("load",function(){(window.requestIdleCallback||setTimeout)(load,{timeout:4000})});
+ return {load:load,mega:mega,mobile:mobile}})();
+(function(){
+ function $(s,r){return (r||document).querySelector(s)}
+ /* card quantity stepper */
+ document.addEventListener("click",function(e){var b=e.target.closest(".card .step [data-s]");if(!b)return;var i=b.parentNode.querySelector("input");i.value=Math.max(1,(+i.value||1)+(+b.dataset.s))});
+ /* favourites (this browser only) */
+ var fav={};try{fav=JSON.parse(localStorage.getItem("rhFav"))||{}}catch(x){}
+ document.querySelectorAll(".card").forEach(function(c){if(fav[c.dataset.key]){var f=c.querySelector(".fav");f.classList.add("on");f.setAttribute("aria-pressed","true")}});
+ document.addEventListener("click",function(e){var f=e.target.closest(".card .fav");if(!f)return;var k=f.closest(".card").dataset.key,on=!fav[k];if(on)fav[k]=1;else delete fav[k];f.classList.toggle("on",on);f.setAttribute("aria-pressed",on);try{localStorage.setItem("rhFav",JSON.stringify(fav))}catch(x){}});
+ /* Products mega menu: opens on hover or click, content built on first open */
+ var btn=$("#megabtn"),mega=$("#mega"),inner=$("#megain"),tm;if(!btn)return;
+ function build(){if(inner.dataset.built)return;inner.dataset.built=1;inner.innerHTML='<p style="padding:20px">Loading menu...</p>';rhMenus.load().then(function(d){inner.innerHTML=rhMenus.mega(d);wire()}).catch(function(){inner.innerHTML='<p style="padding:20px">Menu unavailable</p>';delete inner.dataset.built})}
+ function wire(){
+  inner.addEventListener("click",function(e){var t=e.target.closest("[data-tab]");if(!t)return;inner.querySelectorAll("[data-tab]").forEach(function(x){x.setAttribute("aria-selected",x===t)});inner.querySelectorAll("[data-panel]").forEach(function(p){p.hidden=p.dataset.panel!==t.dataset.tab})});
+  function showSub(a){inner.querySelectorAll(".l1 a").forEach(function(x){x.classList.toggle("on",x===a)});inner.querySelectorAll(".sub").forEach(function(s){s.hidden=s.dataset.sub!==a.dataset.cat})}
+  inner.querySelectorAll(".l1 a").forEach(function(a){a.addEventListener("mouseenter",function(){showSub(a)});a.addEventListener("focus",function(){showSub(a)})})}
+ function show(){clearTimeout(tm);build();mega.hidden=false;btn.setAttribute("aria-expanded","true")}
+ function hide(){tm=setTimeout(function(){mega.hidden=true;btn.setAttribute("aria-expanded","false")},180)}
+ btn.addEventListener("mouseenter",show);btn.addEventListener("click",function(){if(mega.hidden)show();else{clearTimeout(tm);mega.hidden=true;btn.setAttribute("aria-expanded","false")}});
+ btn.parentNode.addEventListener("mouseleave",hide);mega.addEventListener("mouseenter",function(){clearTimeout(tm)});mega.addEventListener("mouseleave",hide);
+ document.addEventListener("keydown",function(e){if(e.key==="Escape"&&!mega.hidden){mega.hidden=true;btn.setAttribute("aria-expanded","false");btn.focus()}});
+ document.addEventListener("click",function(e){if(!mega.hidden&&!e.target.closest(".nav"))mega.hidden=true});
 })();
 </script>
 </body>
