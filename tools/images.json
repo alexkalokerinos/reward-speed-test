@@ -733,7 +733,70 @@
   "url": "https://www.rewardhospitality.com.au/Themes/BPDTHEME01/theme-client-updates/img/icons/ECF_GROUP_AU_English_2026_Certification_Badge.png",
   "name": "ecf_group_au_english_2026_certification_badge",
   "widths": [
-   180
+   216
+  ]
+ },
+ {
+  "url": "https://www.rewardhospitality.com.au/Themes/BPDTHEME01/theme-client-updates/img/payment-icons/visa-white.png",
+  "name": "visa-white",
+  "widths": [
+   138
+  ]
+ },
+ {
+  "url": "https://www.rewardhospitality.com.au/Themes/BPDTHEME01/theme-client-updates/img/payment-icons/mastercard_hrz_rev_300px_2x-resized.png",
+  "name": "mastercard_hrz_rev_300px_2x-resized",
+  "widths": [
+   228
+  ]
+ },
+ {
+  "url": "https://www.rewardhospitality.com.au/Themes/BPDTHEME01/theme-client-updates/img/payment-icons/american-express.png",
+  "name": "american-express",
+  "widths": [
+   132
+  ]
+ },
+ {
+  "url": "https://www.rewardhospitality.com.au/Themes/BPDTHEME01/theme-client-updates/img/payment-icons/rhlogopng.png",
+  "name": "rhlogopng",
+  "widths": [
+   102
+  ]
+ },
+ {
+  "url": "https://www.rewardhospitality.com.au/Themes/BPDTHEME01/theme-client-updates/img/payment-icons/paypal-white.png",
+  "name": "paypal-white",
+  "widths": [
+   183
+  ]
+ },
+ {
+  "url": "https://www.rewardhospitality.com.au/Themes/BPDTHEME01/theme-client-updates/img/payment-icons/ZIP_500%20x%20183_Reverse@2x.png",
+  "name": "zip_500-x-183_reverse@2x",
+  "widths": [
+   123
+  ]
+ },
+ {
+  "url": "https://www.rewardhospitality.com.au/Themes/BPDTHEME01/theme-client-updates/img/payment-icons/Direct%20Debit.png",
+  "name": "direct-debit",
+  "widths": [
+   135
+  ]
+ },
+ {
+  "url": "https://www.rewardhospitality.com.au/Themes/BPDTHEME01/theme-client-updates/img/payment-icons/Google-Pay-Logo-transparent.png",
+  "name": "google-pay-logo-transparent",
+  "widths": [
+   114
+  ]
+ },
+ {
+  "url": "https://www.rewardhospitality.com.au/Themes/BPDTHEME01/theme-client-updates/img/payment-icons/Apple-Pay-Logo-transparent.png",
+  "name": "apple-pay-logo-transparent",
+  "widths": [
+   96
   ]
  }
 ]

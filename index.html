@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Reward Hospitality homepage - speed test mockup v7</title>
+<title>Reward Hospitality homepage - speed test mockup v8</title>
 <meta name="description" content="Speed test mockup of the Reward Hospitality homepage using live images.">
 <meta name="robots" content="noindex,nofollow">
 <link rel="icon" href="data:,">
@@ -93,7 +93,7 @@ a{color:inherit;text-decoration:none}img{display:block;max-width:100%;height:aut
 .brands .bt{width:calc((100% - 60px)/4);border:5px solid var(--brand);border-radius:5px;overflow:hidden;background:#fff;display:flex;flex-direction:column}
 .bti{display:block;height:400px;overflow:hidden}
 .bti img{width:100%;height:100%;object-fit:cover}
-.btf{background:var(--brand);color:#fff;padding:16px;display:flex;flex-direction:column;gap:6px;min-height:180px}
+.btf{background:var(--brand);color:#fff;padding:16px;display:flex;flex-direction:column;gap:6px;min-height:180px;flex:1}
 .btf b{font-size:16.5px;line-height:1.25}
 .btf>span:not(.btb){font-size:14px;line-height:1.35;flex:1}
 .btb{display:block;text-align:center;font-weight:700;font-size:15px;padding:11px 16px;border:1px solid rgba(255,255,255,.65);background:rgba(255,255,255,.12);border-radius:5px;margin-top:6px}
@@ -179,19 +179,25 @@ a{color:inherit;text-decoration:none}img{display:block;max-width:100%;height:aut
 .bl img{aspect-ratio:1;width:100%;object-fit:cover;border-radius:var(--r)}
 .bl h3{font-size:16px;margin-top:10px;color:var(--h)}
 @media(max-width:699px){.blogs{grid-template-columns:1fr}}
-.copy h2{font-size:20px;margin:22px 0 8px}.copy p{color:var(--mut);max-width:80ch}
-.news{background:var(--red);color:#fff;text-align:center;padding:26px 16px}
-.news h2{font-size:24px}.news p{font-size:14px;margin-bottom:12px}
-.news form{display:flex;gap:8px;max-width:520px;margin:0 auto}
-.news input{flex:1;min-width:0;height:44px;border:0;border-radius:6px;padding:0 14px}
-.news button{height:44px;border:0;border-radius:6px;padding:0 20px;background:#1e3232;color:#fff;font-weight:600;cursor:pointer}
-.ft{background:#2f3433;color:#e5e7eb;font-size:14px;padding:36px 0}
-.ft .cols{display:grid;grid-template-columns:1fr 1fr 1fr 1fr auto;gap:24px}
-.ft h2{font-size:15px;color:#fff;margin-bottom:12px}
+.copy h2{font-size:20px;font-weight:600;color:var(--h);margin:26px 0 8px}.copy h2:first-child{margin-top:0}
+.copy p{color:var(--mut);margin-bottom:10px}.copy a{color:var(--teal);text-decoration:underline}
+.news{background:var(--red);color:#fff;text-align:center;padding:22px 16px}
+.news h2{font-size:24px;line-height:1.3}.news p{font-size:15px}
+.ft{background:#343a40;color:#e5e7eb;font-size:15px}
+.ft-top{display:flex;justify-content:space-between;align-items:center;gap:20px;padding:30px 0;border-bottom:1px solid #4b535b}
+.ft-top img{width:255px;height:28px}
+.ft-tel{display:inline-flex;align-items:center;gap:10px;margin-top:8px;font-size:16px}
+.soc{display:flex;gap:8px}
+.soc a{width:34px;height:34px;border-radius:50%;background:#fff;color:#343a40;display:grid;place-items:center}
+.ft .cols{display:grid;grid-template-columns:1fr 1fr 1fr 1fr auto;gap:24px;padding:36px 0}
+.ft h2{font-size:15px;color:#fff;margin-bottom:12px;font-weight:700}
 .ft ul{list-style:none;display:grid;gap:4px}.ft li a{display:inline-block;padding:3px 0}
 .ft a:hover{text-decoration:underline}
-.ft img{width:90px;height:127px}
-@media(max-width:799px){.ft .cols{grid-template-columns:1fr 1fr}}
+.ft .gptw img{width:108px;height:152px}
+.ft-base{display:flex;justify-content:space-between;align-items:center;gap:20px;flex-wrap:wrap;padding:22px 0;border-top:1px solid #4b535b}
+.pays{display:flex;flex-wrap:wrap;gap:14px 18px;align-items:center;justify-content:flex-end;max-width:720px}
+.pays img{height:20px;width:auto;filter:brightness(0) invert(1)}.pays img[alt="Mastercard"]{filter:none}
+@media(max-width:799px){.ft .cols{grid-template-columns:1fr 1fr}.ft-top{flex-direction:column;align-items:flex-start}.pays{justify-content:flex-start}}
 
 </style>
 </head>
@@ -357,7 +363,7 @@ a{color:inherit;text-decoration:none}img{display:block;max-width:100%;height:aut
 <article class="card"><span class="rib gold">GOLD STAR</span><a href="#" class="pi"><img src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" data-src="img/yh-b-front-1-250.webp" alt="Pro.equip Digital Scale 30kg" width="250" height="250" decoding="async"></a>
 <div class="cb"><h3><a href="#">Pro.equip Digital Scale 30kg</a></h3><span class="stk">IN STOCK</span>
 <div class="pr"><b>$329.00</b> <small>each ex. GST</small></div>
-<div class="buy"><label class="sr" for="q140393689316240">Quantity</label><input id="q140393689316240" type="number" value="1" min="1" inputmode="numeric"><button type="button">Add to cart</button></div></div></article>
+<div class="buy"><label class="sr" for="q140316985176704">Quantity</label><input id="q140316985176704" type="number" value="1" min="1" inputmode="numeric"><button type="button">Add to cart</button></div></div></article>
 <article class="card"><span class="rib">$179 OFF</span><a href="#" class="pi"><img src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" data-src="img/4004070_2-250.webp" alt="4004070 Pro.equip 3 Door Undercounter Freezer 465L" width="250" height="250" decoding="async"><span class="cash">RECEIVE $200 CASHBACK</span></a>
 <div class="cb"><h3><a href="#">Pro.equip 3 Door Undercounter Freezer 465L</a></h3><span class="sku">CODE: 4004070</span><span class="stk">IN STOCK</span>
 <div class="pr"><s>$3,619.00</s><b class="red">$3,440.00</b> <small>each ex. GST</small></div>
@@ -538,20 +544,33 @@ a{color:inherit;text-decoration:none}img{display:block;max-width:100%;height:aut
 <section class="s" aria-labelledby="hart"><div class="w"><h2 id="hart">Latest articles &amp; resources</h2><div class="blogs"><a class="bl" href="#"><img src="img/pro.equip-blog-1-700.webp" alt="" width="350" height="350" loading="lazy" decoding="async"><h3>Best Commercial Stick Blenders in Australia: A Buying Guide</h3></a>
 <a class="bl" href="#"><img src="img/thumbnail-ice-machines-blog-700.webp" alt="" width="350" height="350" loading="lazy" decoding="async"><h3>Commercial Ice Machines and GEMS Compliance</h3></a>
 <a class="bl" href="#"><img src="img/thumbnail-circular-impact-blog-700.webp" alt="" width="350" height="350" loading="lazy" decoding="async"><h3>Circularity Beyond Materials: Why Purpose Can Flow Through Every Part of a Business</h3></a></div></div></section>
-<section class="s copy" aria-label="About"><div class="w">
-<h2>Why Buy Hospitality Supplies From Reward Hospitality?</h2><p>Placeholder copy for the SEO text block. The live page has six question-and-answer sections here.</p>
-<h2>What does Reward Hospitality Supply?</h2><p>Placeholder copy.</p>
+<section class="s copy" aria-label="About Reward Hospitality"><div class="w">
+<h2>Why Buy Hospitality Supplies From Reward Hospitality?</h2><p>Reward Hospitality is Australia's leading hospitality supplier, stocking everything a venue needs front and back of house: <a href="#">kitchenware</a>, <a href="#">tabletop</a>, <a href="#">commercial catering equipment</a>, <a href="#">drinkware</a>, cleaning supplies, and custom-branded uniforms and dinnerware. We supply restaurants, hotels, pubs, healthcare, schools and accommodation venues through our physical and digital showrooms, with delivery Australia-wide.</p>
+<h2>What does Reward Hospitality Supply?</h2><p>We cover the whole venue, so you aren't managing a different vendor for every category. Our range runs from kitchen tools and cookware to table service, glassware and <a href="#">bar tools</a>, commercial kitchen equipment, takeaway packaging, cleaning supplies and uniforms. It includes our exclusive brands: <a href="#">Pro.equip</a>, <a href="#">Pro.mundi</a>, <a href="#">Pro.cooker</a>, <a href="#">Accolade</a>, <a href="#">Choyer</a>, <a href="#">Kleaning Essentials</a>, <a href="#">Earth Essentials</a>, <a href="#">Essentials Collection</a> and <a href="#">Soft Clean</a>.</p>
+<h2>Is it better to buy hospitality supplies online?</h2><p>Sourcing your catering supplies isn&rsquo;t a matter of which option is better for online and in-person catering wholesalers or mobile catering equipment suppliers. Instead, it&rsquo;s better to focus on which option is more practical for your purposes and budget.</p><p>Every company or business has unique requirements for providing quality comfort service to customers or constituents. Organisations that work with the elderly or care for special needs will not have the same criteria as an insurance company looking for washroom toiletries for their walk-in clients. The same is true for vice versa. Some businesses and service providers may also prefer to consult with catering equipment suppliers in person for quality checks, while others prefer speedy delivery and faster order fulfilment.</p><p>For example, food services establishments needing bar tools or table accoutrements may prefer that their catering equipment supplies be delivered directly to their location because it&rsquo;s more cost-effective than driving around town looking for matching glassware or crockery that you&rsquo;ll source as bulk catering supplies regardless.</p><p>Hotels may also rely on such deliveries, especially for high-capacity periods or seasons, like the Christmas holidays or during summertime. When establishments need all hands on deck to serve their clients, it&rsquo;s impractical to spend valuable human resources to ferry hotel catering supplies when there&rsquo;s a delivery option available.</p><p>Your business or organisation&rsquo;s needs will inform how you plan your approach towards procuring catering supplies. If possible, find a supplier that has warehouses based in areas that are easily accessible, like Brisbane, Melbourne, or Sydney. At Reward Hospitality, we understand you value comfort and convenience for your customers, and we want to extend that courtesy to you as well. Our Australia-wide delivery services ensure you get what you need when you need it.</p>
+<h2>How do I choose the right hospitality supplier?</h2><p>Look for range, reliability and support. The right supplier stocks commercial-grade equipment that meets Australian health and food safety requirements, delivers on time through your busiest periods, and gives you a person to call when an order needs adjusting. Whether you need a <a href="#">restaurant supply store</a> for day-to-day <a href="#">restaurant supplies</a> or a partner for a full kitchen fit-out, Reward Hospitality backs every order with dedicated account managers and a price match promise on comparable quotes.</p>
+<h2>Which hospitality supplies should a new venue buy first?</h2><p>Start with what keeps service running: commercial kitchen equipment and kitchenware, then tabletop and drinkware that suit your concept. Many new venues add branded items early, and we offer custom printing on napkins and tableware as well as embroidered uniforms. Our team can advise on what similar venues typically buy, so your opening order fits your budget. Open a trade account or talk to our team to get started.</p>
+<h2>How do I find the best deals when it comes to catering equipment?</h2><p>It&rsquo;s important to have a strong idea of what you want when you&rsquo;re canvassing for catering supplies.</p><p>For example, when searching for a hospitality or <strong><a href="#">restaurant supply store</a></strong>, you want to be specific enough to narrow the search down to a handful of catering supply options. However, you don&rsquo;t want to be so specific that you leave out some choices for catering tools you might not have considered but are otherwise still perfect for your purposes.</p><p>This advice applies to in-person and online searches. A clear vision for what you need and having room for last-minute adjustments based on available supplies will help you or your procurement staff find the catering supplies you need in due time.</p><p>Looking online for reliable hospitality and catering suppliers? Look no further than Reward Hospitality.</p><p>Reward Hospitality is Australia&rsquo;s leading hospitality supplier and offers physical and digital showrooms for catering supplies. We supply a wide range of hospitality supplies online and through our showrooms, from custom embroidered uniforms and brand-printed dinnerware to industry-standard kitchen equipment and cleaning supplies. We even carry exclusive brands such as <strong><a href="#">Kleaning Essentials</a></strong>, <strong><a href="#">Choyer</a></strong>, <strong><a href="#">Pro.mundi</a></strong>, <strong><a href="#">Pro.cooker</a></strong>, <strong><a href="#">Earth Essentials</a></strong>, <strong><a href="#">Essentials Collection</a></strong>, and <strong><a href="#">Soft Clean</a></strong> &ndash; all geared towards elevating your hospitality service.</p><p>Our physical store staff and account managers offer free consultations on which hospitality and catering supplies match your business or organisation's requirements. Moreover, our online store offers consolidated shipping from any of our several warehouses all over the country.</p>
 </div></section>
 </main>
-<section class="news" aria-labelledby="hn"><h2 id="hn">Never Miss a Deal!</h2><p>Sign Up For Exclusive Offers, Discounts &amp; Industry News</p>
-<form action="#"><label class="sr" for="em">Email</label><input id="em" type="email" placeholder="Email address" autocomplete="email"><button type="submit">Subscribe</button></form></section>
-<footer class="ft"><div class="w"><div class="cols">
+<section class="news" aria-labelledby="hn"><a href="#"><h2 id="hn">Never Miss a Deal!</h2><p>Sign Up For Exclusive Offers, Discounts &amp; Industry News</p></a></section>
+<footer class="ft"><div class="w">
+<div class="ft-top"><div><img src="https://www.rewardhospitality.com.au/Themes/BPDTHEME01/theme-client-updates/img/logos/logo_white.svg" alt="Reward Hospitality" width="255" height="28" loading="lazy"><br><a class="ft-tel" href="tel:1800473927"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1A17 17 0 0 1 3 4c0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.3.2 2.5.6 3.6.1.3 0 .7-.2 1z"/></svg>1800 473 927</a></div>
+<div class="soc">
+<a href="#" aria-label="YouTube"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M23 7.2a3 3 0 0 0-2.1-2.1C19 4.6 12 4.6 12 4.6s-7 0-8.9.5A3 3 0 0 0 1 7.2 31 31 0 0 0 .5 12 31 31 0 0 0 1 16.8a3 3 0 0 0 2.1 2.1c1.9.5 8.9.5 8.9.5s7 0 8.9-.5a3 3 0 0 0 2.1-2.1 31 31 0 0 0 .5-4.8 31 31 0 0 0-.5-4.8zM9.7 15V9l5.8 3z"/></svg></a>
+<a href="#" aria-label="LinkedIn"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5zM3 9.5h4V21H3zM9.5 9.5h3.8v1.6h.1c.5-1 1.8-2 3.8-2 4 0 4.8 2.6 4.8 6V21h-4v-5.2c0-1.3 0-2.9-1.8-2.9s-2 1.4-2 2.8V21h-4z"/></svg></a>
+<a href="#" aria-label="Instagram"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg></a>
+<a href="#" aria-label="Facebook"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M14 8V6.2c0-.8.2-1.2 1.4-1.2H17V2h-2.6C11.5 2 10.5 3.6 10.5 6v2H8v3h2.5v11H14V11h2.7l.3-3z"/></svg></a>
+</div></div>
+<div class="cols">
 <div><h2>Reward Hospitality</h2><ul><li><a href="#">About Us</a></li><li><a href="#">Our Own Brands</a></li><li><a href="#">Why Buy From Us</a></li><li><a href="#">Finance Solutions</a></li><li><a href="#">Price Match Promise</a></li><li><a href="#">Careers</a></li><li><a href="#">Credit Application</a></li></ul></div>
-<div><h2 class="sr">More</h2><ul><li><a href="#">Direct Debit Request</a></li><li><a href="#">Customer Reviews</a></li><li><a href="#">Click and Collect</a></li><li><a href="#">Trade Account Solutions</a></li><li><a href="#">Proudly Part of the ECF Group</a></li><li><a href="#">Bulk Quote</a></li></ul></div>
-<div><h2>Support</h2><ul><li><a href="#">Store Locator</a></li><li><a href="#">Warranty Information</a></li><li><a href="#">Delivery Information</a></li><li><a href="#">Policies</a></li><li><a href="#">Disclaimer</a></li><li><a href="#">Terms and Conditions</a></li></ul></div>
-<div><h2 class="sr">Info</h2><ul><li><a href="#">Sitemap</a></li><li><a href="#">Sustainability Information</a></li><li><a href="#">Customer Notices</a></li><li><a href="#">Frequently Asked Questions</a></li></ul></div>
-<div><img src="img/ecf_group_au_english_2026_certification_badge-180.webp" alt="Great Place To Work Certified" width="90" height="127" loading="lazy" decoding="async"></div>
-</div></div></footer>
+<div><h2 class="sr">More</h2><ul style="margin-top:31px"><li><a href="#">Direct Debit Request</a></li><li><a href="#">Customer Reviews</a></li><li><a href="#">Click and Collect</a></li><li><a href="#">Trade Account Solutions</a></li><li><a href="#">Proudly Part of the ECF Group</a></li><li><a href="#">Bulk Quote</a></li></ul></div>
+<div><h2>Support</h2><ul><li><a href="#">Store Locator</a></li><li><a href="#">Warranty Information</a></li><li><a href="#">Delivery Information</a></li><li><a href="#">Policies</a></li><li><a href="#">Disclaimer</a></li></ul></div>
+<div><h2 class="sr">Info</h2><ul style="margin-top:31px"><li><a href="#">Terms and Conditions</a></li><li><a href="#">Sitemap</a></li><li><a href="#">Sustainability Information</a></li><li><a href="#">Customer Notices</a></li><li><a href="#">Frequently Asked Questions</a></li></ul></div>
+<div class="gptw"><img src="img/ecf_group_au_english_2026_certification_badge-216.webp" alt="Great Place To Work Certified" width="108" height="152" loading="lazy" decoding="async"></div>
+</div>
+<div class="ft-base"><span>&copy;Copyright 2026 Reward Hospitality</span><div class="pays"><img src="img/visa-white-138.webp" alt="Visa" width="46" height="15" loading="lazy" decoding="async"><img src="img/mastercard_hrz_rev_300px_2x-resized-228.webp" alt="Mastercard" width="76" height="15" loading="lazy" decoding="async"><img src="img/american-express-132.webp" alt="American Express" width="44" height="15" loading="lazy" decoding="async"><img src="img/rhlogopng-102.webp" alt="Reward Hospitality account" width="34" height="15" loading="lazy" decoding="async"><img src="img/paypal-white-183.webp" alt="PayPal" width="61" height="15" loading="lazy" decoding="async"><img src="img/zip_500-x-183_reverse@2x-123.webp" alt="Zip" width="41" height="15" loading="lazy" decoding="async"><img src="img/direct-debit-135.webp" alt="Direct Debit" width="45" height="15" loading="lazy" decoding="async"><img src="img/google-pay-logo-transparent-114.webp" alt="Google Pay" width="38" height="15" loading="lazy" decoding="async"><img src="img/apple-pay-logo-transparent-96.webp" alt="Apple Pay" width="32" height="15" loading="lazy" decoding="async"><img src="https://www.rewardhospitality.com.au/Themes/BPDTHEME01/theme-client-updates/img/payment-icons/SilverChef-Logo.svg" alt="SilverChef" width="31" height="15" loading="lazy"></div></div>
+</div></footer>
 <script>
 /* Menus: one open at a time, close on outside click */
 document.querySelectorAll(".nav details").forEach(function(x,_,d){x.addEventListener("toggle",function(){if(x.open)d.forEach(function(y){if(y!==x)y.open=false})})});
