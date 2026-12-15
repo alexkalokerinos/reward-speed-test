@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Reward Hospitality homepage - speed test mockup v5</title>
+<title>Reward Hospitality homepage - speed test mockup v7</title>
 <meta name="description" content="Speed test mockup of the Reward Hospitality homepage using live images.">
 <meta name="robots" content="noindex,nofollow">
 <link rel="icon" href="data:,">
@@ -74,14 +74,14 @@ a{color:inherit;text-decoration:none}img{display:block;max-width:100%;height:aut
 .dots button[aria-current="true"]::after{background:var(--teal)}
 /* hero */
 .hero .w{display:grid;grid-template-columns:2.2fr 1fr 1fr;gap:10px;padding-top:12px;padding-bottom:12px}
-.hero .car{border-radius:6px;overflow:hidden;background:#eee}
+.hero .car{border-radius:6px;overflow:hidden;align-self:start}
 .hero .track{gap:0}
 .hero .slide{width:100%}
 .hero .slide img{aspect-ratio:1215/695;width:100%;object-fit:cover}
 .hero .prev{left:0}.hero .next{right:0}
-.hero .tile{border-radius:6px;overflow:hidden;display:block;background:#eee}
-.hero .tile img{aspect-ratio:500/650;width:100%;height:100%;object-fit:cover}
-@media(max-width:899px){.hero .w{grid-template-columns:1fr 1fr}.hero .car{grid-column:1/-1}}
+.hero .tile{border-radius:6px;overflow:hidden;display:block;background:#eee;position:relative}
+.hero .tile img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+@media(max-width:899px){.hero .w{grid-template-columns:1fr 1fr}.hero .car{grid-column:1/-1}.hero .tile{aspect-ratio:500/650}}
 /* sections */
 .s{padding:36px 0}
 .s h2{font-size:24px;font-weight:600;color:var(--h);margin-bottom:18px}
@@ -89,10 +89,20 @@ a{color:inherit;text-decoration:none}img{display:block;max-width:100%;height:aut
 .hlinks{display:flex;justify-content:center;gap:12px;flex-wrap:wrap;margin-top:16px}
 .btn{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:0 20px;border-radius:6px;font-weight:600;background:var(--teal);color:#fff}
 .btn.o{background:#fff;color:var(--teal);border:2px solid var(--teal)}
-.brands .bt{width:calc((100% - 80px)/6);border-radius:var(--r);overflow:hidden}
-.brands .bt img{aspect-ratio:306/400;width:100%;object-fit:cover}
-@media(max-width:999px){.brands .bt{width:calc((100% - 32px)/3)}}
-@media(max-width:599px){.brands .bt{width:calc((100% - 16px)/2)}}
+.brands .track{gap:20px}
+.brands .bt{width:calc((100% - 60px)/4);border:5px solid var(--brand);border-radius:5px;overflow:hidden;background:#fff;display:flex;flex-direction:column}
+.bti{display:block;height:400px;overflow:hidden}
+.bti img{width:100%;height:100%;object-fit:cover}
+.btf{background:var(--brand);color:#fff;padding:16px;display:flex;flex-direction:column;gap:6px;min-height:180px}
+.btf b{font-size:16.5px;line-height:1.25}
+.btf>span:not(.btb){font-size:14px;line-height:1.35;flex:1}
+.btb{display:block;text-align:center;font-weight:700;font-size:15px;padding:11px 16px;border:1px solid rgba(255,255,255,.65);background:rgba(255,255,255,.12);border-radius:5px;margin-top:6px}
+.bt:hover .btb{background:rgba(255,255,255,.25)}
+.brands .dots{position:static;margin-top:10px}.brands .dots button::after{background:#d1d5db}.brands .dots button[aria-current="true"]::after{background:var(--teal)}
+@media(min-width:992px){.brands .dots{display:none}}
+@media(max-width:1199px){.brands .bt{width:calc((100% - 40px)/3)}}
+@media(max-width:899px){.brands .bt{width:calc((100% - 20px)/2)}.bti{height:320px}}
+@media(max-width:519px){.brands .bt{width:100%}.bti{height:300px}}
 /* product cards */
 .prods .card{width:calc((100% - 64px)/5)}
 @media(max-width:1099px){.prods .card{width:calc((100% - 48px)/4)}}
@@ -157,7 +167,8 @@ a{color:inherit;text-decoration:none}img{display:block;max-width:100%;height:aut
 .trust{background:rgba(201,190,190,.3)}
 .logos{list-style:none;display:grid;grid-template-columns:repeat(6,1fr);gap:24px}
 .logos li{border-radius:var(--r);padding:20px 26px;background:#fff;box-shadow:0 1px 3px rgba(0,0,0,.06);display:grid;place-items:center;aspect-ratio:204/180}
-.logos img{width:100%;aspect-ratio:8/5;object-fit:contain;filter:grayscale(1)}
+.logos img{width:100%;aspect-ratio:8/5;object-fit:contain;transition:filter .25s,opacity .25s}
+@media(hover:hover){.logos img{filter:grayscale(1);opacity:.85}.logos li:hover img{filter:none;opacity:1}}
 @media(max-width:799px){.logos{grid-template-columns:repeat(3,1fr);gap:12px}.logos li{padding:12px}}
 .cats{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
 .ct{color:#fff;border-radius:var(--r);padding:22px;min-height:300px;display:flex;flex-direction:column;gap:10px}
@@ -210,21 +221,21 @@ a{color:inherit;text-decoration:none}img{display:block;max-width:100%;height:aut
 </div>
 <main id="main">
 <section class="hero" aria-label="Current offers"><div class="w">
-<div class="car" data-car data-auto="6000" data-dots><button class="arr prev" type="button" aria-label="Previous slide">&lsaquo;</button><div class="track" tabindex="0" aria-label="Main offers"><a class="slide" href="#"><img src="img/dec_26_desktop_1215x650_mainslider3-1-1240.webp" srcset="img/dec_26_desktop_1215x650_mainslider3-1-480.webp 480w, img/dec_26_desktop_1215x650_mainslider3-1-760.webp 760w, img/dec_26_desktop_1215x650_mainslider3-1-1240.webp 1240w" sizes="(max-width:899px) 100vw, 840px" alt="Claim your free gift: spend $300+ online and receive a Pro.cooker kitchenware pack. Promo code GIFTPACK" width="1215" height="695" fetchpriority="high"></a>
+<div class="car" data-car data-auto="6000" data-dots="slide"><button class="arr prev" type="button" aria-label="Previous slide">&lsaquo;</button><div class="track" tabindex="0" aria-label="Main offers"><a class="slide" href="#"><img src="img/dec_26_desktop_1215x650_mainslider3-1-1240.webp" srcset="img/dec_26_desktop_1215x650_mainslider3-1-480.webp 480w, img/dec_26_desktop_1215x650_mainslider3-1-760.webp 760w, img/dec_26_desktop_1215x650_mainslider3-1-1240.webp 1240w" sizes="(max-width:899px) 100vw, 840px" alt="Claim your free gift: spend $300+ online and receive a Pro.cooker kitchenware pack. Promo code GIFTPACK" width="1215" height="695" fetchpriority="high"></a>
 <a class="slide" href="#"><img src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" data-src="img/dec_26_desktop_1215x650_mainslider-1240.webp" alt="15% off Ecolab for the ultimate clean, from only $24.45 each plus GST" width="1215" height="695" decoding="async"></a>
 <a class="slide" href="#"><img src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" data-src="img/dec_26_desktop_1215x650_mainslider2-1240.webp" alt="Save up to $1925 off Rational iCombi Pro Autodose combi ovens, plus bonus offer" width="1215" height="695" decoding="async"></a></div><button class="arr next" type="button" aria-label="Next slide">&rsaquo;</button></div>
 <a class="tile" href="#"><img src="img/dec_2026_mainstatictiles_500x650_02-400.webp" srcset="img/dec_2026_mainstatictiles_500x650_02-240.webp 240w, img/dec_2026_mainstatictiles_500x650_02-400.webp 400w" sizes="(max-width:899px) 50vw, 300px" alt="Whip up a little magic - iSi cream whippers and soda syphons" width="500" height="650"></a>
 <a class="tile" href="#"><img src="img/dec_2026_mainstatictiles_500x6505-400.webp" srcset="img/dec_2026_mainstatictiles_500x6505-240.webp 240w, img/dec_2026_mainstatictiles_500x6505-400.webp 400w" sizes="(max-width:899px) 50vw, 300px" alt="Get $200 cashback with any Pro.equip undercounter fridge or freezer" width="500" height="650"></a>
 </div></section>
-<section class="s" aria-labelledby="hb"><div class="w"><h2 id="hb">Shop Our Brands</h2><div class="car brands" data-car><button class="arr prev" type="button" aria-label="Previous brands">&lsaquo;</button><div class="track" tabindex="0" aria-label="brands"><a class="bt" href="#"><img src="img/brand-tiles-for-website_2-612.webp" alt="Shop Pro.equip" width="306" height="400" loading="lazy" decoding="async"></a>
-<a class="bt" href="#"><img src="img/brand-tiles-for-website5_2-612.webp" alt="Shop Pro.cooker" width="306" height="400" loading="lazy" decoding="async"></a>
-<a class="bt" href="#"><img src="img/brand-tiles-for-website3_2-612.webp" alt="Shop Accolade" width="306" height="400" loading="lazy" decoding="async"></a>
-<a class="bt" href="#"><img src="img/brand-tiles-for-website4_2-612.webp" alt="Shop Earth Essentials" width="306" height="400" loading="lazy" decoding="async"></a>
-<a class="bt" href="#"><img src="img/brand-tiles-for-website5_3-612.webp" alt="Shop Soft Clean" width="306" height="400" loading="lazy" decoding="async"></a>
-<a class="bt" href="#"><img src="img/brand-tiles-for-website6_3-612.webp" alt="Shop Pro.mundi" width="306" height="400" loading="lazy" decoding="async"></a>
-<a class="bt" href="#"><img src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" data-src="img/brand-tiles-for-website7-612.webp" alt="Shop Kleaning Essentials" width="306" height="400" decoding="async"></a>
-<a class="bt" href="#"><img src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" data-src="img/brand-tiles-for-website8-612.webp" alt="Shop Essentials Collection" width="306" height="400" decoding="async"></a>
-<a class="bt" href="#"><img src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" data-src="img/brand-tiles-for-website9-612.webp" alt="Shop Choyer" width="306" height="400" decoding="async"></a></div><button class="arr next" type="button" aria-label="Next brands">&rsaquo;</button></div></div></section>
+<section class="s" aria-labelledby="hb"><div class="w"><h2 id="hb">Shop Our Brands</h2><div class="car brands" data-dots="page" data-car><button class="arr prev" type="button" aria-label="Previous brands">&lsaquo;</button><div class="track" tabindex="0" aria-label="brands"><a class="bt" href="#" style="--brand:#2f4057"><span class="bti"><img src="img/brand-tiles-for-website_2-612.webp" alt="" width="306" height="400" loading="lazy" decoding="async"></span><span class="btf"><b>Built for Busy Kitchens</b><span>Commercial shelving, benchtop &amp; heavy equipment engineered for reliability, efficiency &amp; performance under pressure.</span><span class="btb">Shop Pro.equip</span></span></a>
+<a class="bt" href="#" style="--brand:#f37021"><span class="bti"><img src="img/brand-tiles-for-website5_2-612.webp" alt="" width="306" height="400" loading="lazy" decoding="async"></span><span class="btf"><b>Crafted for Chefs</b><span>Durable, ergonomic cookware and tools designed to handle the pace and precision of professional kitchens.</span><span class="btb">Shop Pro.cooker</span></span></a>
+<a class="bt" href="#" style="--brand:#c2ac99"><span class="bti"><img src="img/brand-tiles-for-website3_2-612.webp" alt="" width="306" height="400" loading="lazy" decoding="async"></span><span class="btf"><b>Statement Tableware</b><span>Trend-led crockery that blends bold design with premium durability for venues that want to stand out.</span><span class="btb">Shop Accolade</span></span></a>
+<a class="bt" href="#" style="--brand:#4f633b"><span class="bti"><img src="img/brand-tiles-for-website4_2-612.webp" alt="" width="306" height="400" loading="lazy" decoding="async"></span><span class="btf"><b>Sustainable by Design</b><span>Practical, eco-friendly takeaway solutions that deliver performance without costing the earth.</span><span class="btb">Shop Earth Essentials</span></span></a>
+<a class="bt" href="#" style="--brand:#81bbad"><span class="bti"><img src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" data-src="img/brand-tiles-for-website5_3-612.webp" alt="" width="306" height="400" decoding="async"></span><span class="btf"><b>Thoughtfully Designed for Hygiene</b><span>Reliable washroom paper, dispensers and consumables designed to balance comfort, quality and value.</span><span class="btb">Shop Soft Clean</span></span></a>
+<a class="bt" href="#" style="--brand:#947c73"><span class="bti"><img src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" data-src="img/brand-tiles-for-website6_3-612.webp" alt="" width="306" height="400" decoding="async"></span><span class="btf"><b>Trend Driven Tableware</b><span>A curated selection of on trend, affordable, quality crockery, cutlery &amp; table top essentials.</span><span class="btb">Shop Pro.mundi</span></span></a>
+<a class="bt" href="#" style="--brand:#00a9ce"><span class="bti"><img src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" data-src="img/brand-tiles-for-website7-612.webp" alt="" width="306" height="400" decoding="async"></span><span class="btf"><b>Clean with Confidence</b><span>Professional-grade cleaning solutions designed to maintain spotless spaces and lasting first impressions.</span><span class="btb">Shop Kleaning Essentials</span></span></a>
+<a class="bt" href="#" style="--brand:#b81237"><span class="bti"><img src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" data-src="img/brand-tiles-for-website8-612.webp" alt="" width="306" height="400" decoding="async"></span><span class="btf"><b>Simplicity That Delivers</b><span>Dependable kitchen &amp; crockery essentials that keep service flowing smoothly &amp; efficiently.</span><span class="btb">Shop Essentials Collection</span></span></a>
+<a class="bt" href="#" style="--brand:#58595b"><span class="bti"><img src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" data-src="img/brand-tiles-for-website9-612.webp" alt="" width="306" height="400" decoding="async"></span><span class="btf"><b>Elevated Guest Comfort</b><span>Premium amenities and linens designed to create welcoming, memorable stays through thoughtful detail.</span><span class="btb">Shop Choyer</span></span></a></div><button class="arr next" type="button" aria-label="Next brands">&rsaquo;</button></div></div></section>
 <section class="intro"><div class="w"><h1>Hospitality &amp; Catering Supplies, Delivered Australia-Wide</h1>
 <div class="hlinks"><a class="btn" href="#">Shop Hospitality Supplies On Sale</a><a class="btn o" href="#">Shop Commercial Equipment On Sale</a></div></div></section>
 <section class="s" aria-labelledby="hbs"><div class="w"><h2 id="hbs">Equipment Best Sellers</h2><div class="car prods" data-car><button class="arr prev" type="button" aria-label="Previous best sellers">&lsaquo;</button><div class="track" tabindex="0" aria-label="best sellers"><article class="card"><span class="rib gold">GOLD STAR</span><a href="#" class="pi"><img src="img/4007087_1-250.webp" alt="4007087 Pro.equip Microwave Oven 1000W Stainless Steel 25L" width="250" height="250" loading="lazy" decoding="async"></a>
@@ -346,7 +357,7 @@ a{color:inherit;text-decoration:none}img{display:block;max-width:100%;height:aut
 <article class="card"><span class="rib gold">GOLD STAR</span><a href="#" class="pi"><img src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" data-src="img/yh-b-front-1-250.webp" alt="Pro.equip Digital Scale 30kg" width="250" height="250" decoding="async"></a>
 <div class="cb"><h3><a href="#">Pro.equip Digital Scale 30kg</a></h3><span class="stk">IN STOCK</span>
 <div class="pr"><b>$329.00</b> <small>each ex. GST</small></div>
-<div class="buy"><label class="sr" for="q140061094888992">Quantity</label><input id="q140061094888992" type="number" value="1" min="1" inputmode="numeric"><button type="button">Add to cart</button></div></div></article>
+<div class="buy"><label class="sr" for="q140393689316240">Quantity</label><input id="q140393689316240" type="number" value="1" min="1" inputmode="numeric"><button type="button">Add to cart</button></div></div></article>
 <article class="card"><span class="rib">$179 OFF</span><a href="#" class="pi"><img src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" data-src="img/4004070_2-250.webp" alt="4004070 Pro.equip 3 Door Undercounter Freezer 465L" width="250" height="250" decoding="async"><span class="cash">RECEIVE $200 CASHBACK</span></a>
 <div class="cb"><h3><a href="#">Pro.equip 3 Door Undercounter Freezer 465L</a></h3><span class="sku">CODE: 4004070</span><span class="stk">IN STOCK</span>
 <div class="pr"><s>$3,619.00</s><b class="red">$3,440.00</b> <small>each ex. GST</small></div>
@@ -362,7 +373,7 @@ a{color:inherit;text-decoration:none}img{display:block;max-width:100%;height:aut
 <section class="s redband" aria-label="Featured deals"><div class="w"><div class="meds"><a class="mt" href="#"><img src="img/dec_-2026_mediumtiles_435x395-1-870.webp" alt="" width="435" height="395" loading="lazy" decoding="async"><div><span class="pill">30% OFF</span><h3>Pro.equip Passthrough Dishwasher</h3><p>Featuring dual outlet wash pumps &amp; four cycle options, these passthrough dishwashers deliver fast, efficient &amp; hygienic cleaning.</p></div></a>
 <a class="mt" href="#"><img src="img/dec_-2026_mediumtiles_435x3952-870.webp" alt="" width="435" height="395" loading="lazy" decoding="async"><div><span class="pill">25% OFF</span><h3>Pop The Top &amp; Celebrate</h3><p>Keep busy bars moving with the Essentials Collection stainless steel bar blade bottle opener, perfect for everyday service.</p></div></a>
 <a class="mt" href="#"><img src="img/dec_-2026_mediumtiles_435x3953-870.webp" alt="" width="435" height="395" loading="lazy" decoding="async"><div><span class="pill">NEW + 20% OFF</span><h3>Serve Up Diner Classics</h3><p>Bring casual dining to life with classic diner baskets by Essentials Collection. Perfect for burgers, chips &amp; finger foods.</p></div></a></div></div></section>
-<section class="s" aria-label="Featured brands"><div class="w"><div class="car lbc" data-car data-auto="7000" data-dots><button class="arr prev" type="button" aria-label="Previous banner">&lsaquo;</button><div class="track" tabindex="0" aria-label="Featured brands"><div class="lb slide"><div class="lbt"><img src="img/rewardhospitality_logov_cmyk-240.webp" alt="Reward Hospitality" width="120" height="44" loading="lazy" decoding="async"><h3>Custom Printing</h3><p>Take your branding to the next level with our Custom Printing service. Add your logos to glassware, takeaway packaging, napkins, coasters and more! Enquire today for more information.</p><div class="lbb"><a class="btn" href="#">Learn More</a></div></div><a class="lbi" href="#" aria-label="Custom Printing"><img src="img/custom-prints_798x488_03-compressed_2-1000.webp" alt="" width="796" height="488" loading="lazy" decoding="async"></a></div>
+<section class="s" aria-label="Featured brands"><div class="w"><div class="car lbc" data-car data-auto="7000" data-dots="slide"><button class="arr prev" type="button" aria-label="Previous banner">&lsaquo;</button><div class="track" tabindex="0" aria-label="Featured brands"><div class="lb slide"><div class="lbt"><img src="img/rewardhospitality_logov_cmyk-240.webp" alt="Reward Hospitality" width="120" height="44" loading="lazy" decoding="async"><h3>Custom Printing</h3><p>Take your branding to the next level with our Custom Printing service. Add your logos to glassware, takeaway packaging, napkins, coasters and more! Enquire today for more information.</p><div class="lbb"><a class="btn" href="#">Learn More</a></div></div><a class="lbi" href="#" aria-label="Custom Printing"><img src="img/custom-prints_798x488_03-compressed_2-1000.webp" alt="" width="796" height="488" loading="lazy" decoding="async"></a></div>
 <div class="lb slide"><div class="lbt"><img src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" data-src="img/williams-logo-240.webp" alt="Williams Refrigeration" width="120" height="44" decoding="async"><h3>Upgrade Your Prep Station | Up To $610 OFF</h3><p>Williams fridges deliver exceptional performance, providing quick access to fresh ingredients &amp; large preparation areas for efficient pizza &amp; sandwich prep.</p><div class="lbb"><a class="btn" href="#">Shop Now</a><a class="btn o" href="#">Shop All Williams Refrigeration</a></div></div><a class="lbi" href="#" aria-label="Upgrade Your Prep Station | Up To $610 OFF"><img src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" data-src="img/dec-2026_desktop_796x488px_largebanner_01-1-_2-1000.webp" alt="" width="796" height="488" decoding="async"></a></div>
 <div class="lb slide"><div class="lbt"><img src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" data-src="img/turbochef_website-240.webp" alt="TurboChef" width="120" height="44" decoding="async"><h3>Save Up to $1145 OFF TurboChef Ovens</h3><p>Reduce cook times without compromising quality. Purchase a TurboChef Rapid Cook Oven &amp; receive a bonus FREE pan &amp; mesh basket kit valued at $70.</p><div class="lbb"><a class="btn" href="#">Shop Now</a><a class="btn o" href="#">Shop All TurboChef</a></div></div><a class="lbi" href="#" aria-label="Save Up to $1145 OFF TurboChef Ovens"><img src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" data-src="img/dec-2026_desktop_796x488px_largebanner_03_2-1000.webp" alt="" width="796" height="488" decoding="async"></a></div></div><button class="arr next" type="button" aria-label="Next banner">&rsaquo;</button></div></div></section>
 <section class="s" style="padding-top:0" aria-label="More deals"><div class="w"><div class="smalls"><a class="st" href="#"><img src="img/dec-2026_smalltiles_214x192_01-428.webp" alt="" width="214" height="192" loading="lazy" decoding="async"><h3>Rethink Pur&eacute;ed Food</h3><p>Save 15% OFF Puree Food Moulds &amp; enhance meal presentation.</p></a>
@@ -548,22 +559,26 @@ document.addEventListener("click",function(e){if(!e.target.closest(".nav"))docum
 /* Deferred images: load when the carousel slide comes near view */
 var io="IntersectionObserver" in window?new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){var i=e.target;i.src=i.getAttribute("data-src");i.removeAttribute("data-src");io.unobserve(i)}})},{rootMargin:"0px 400px"}):null;
 document.querySelectorAll("img[data-src]").forEach(function(i){if(io)io.observe(i);else i.src=i.getAttribute("data-src")});
-/* Carousels: native scroll-snap + arrows, optional dots and autoplay (pauses on hover/focus, off for reduced motion) */
+/* Carousels: native scroll-snap + arrows. data-dots="slide" = dot per slide and wrap-around; data-dots="page" = dot per page. data-auto = autoplay ms (pauses on hover/focus, off for reduced motion) */
 document.querySelectorAll("[data-car]").forEach(function(c){
- var t=c.querySelector(".track"),p=c.querySelector(".prev"),n=c.querySelector(".next"),kids=t.children,loop=c.hasAttribute("data-dots");
- function idx(){return Math.round(t.scrollLeft/t.clientWidth)}
- function pages(){return Math.max(1,Math.round(t.scrollWidth/t.clientWidth))}
- function go(i){var max=pages()-1;if(loop){i=(i+max+1)%(max+1)}else{i=Math.max(0,Math.min(max,i))}t.scrollTo({left:i*t.clientWidth})}
+ var t=c.querySelector(".track"),p=c.querySelector(".prev"),n=c.querySelector(".next"),mode=c.getAttribute("data-dots"),loop=mode==="slide",dots=null;
+ function step(){var a=t.children[0],b=t.children[1];return b?b.offsetLeft-a.offsetLeft:t.clientWidth}
+ function per(){return Math.max(1,Math.round((t.clientWidth+4)/step()))}
+ function pg(){return per()*step()}
+ function idx(){return Math.round(t.scrollLeft/pg())}
+ function pages(){return Math.max(1,Math.ceil(t.children.length/per()))}
+ function go(i){var max=pages()-1;if(loop){i=(i+max+1)%(max+1)}else{i=Math.max(0,Math.min(max,i))}t.scrollTo({left:i*pg()})}
  p.onclick=function(){go(idx()-1)};n.onclick=function(){go(idx()+1)};
- var dots=null;
- if(loop){dots=document.createElement("div");dots.className="dots";for(var i=0;i<kids.length;i++){var b=document.createElement("button");b.type="button";b.setAttribute("aria-label","Go to slide "+(i+1));b.onclick=(function(k){return function(){go(k)}})(i);dots.appendChild(b)}c.appendChild(dots)}
- function upd(){var i=idx(),max=pages()-1;if(!loop){p.disabled=i<=0;n.disabled=i>=max}if(dots){[].forEach.call(dots.children,function(d,k){d.setAttribute("aria-current",k===i?"true":"false")})}}
- var raf;t.addEventListener("scroll",function(){cancelAnimationFrame(raf);raf=requestAnimationFrame(upd)},{passive:true});upd();
+ function build(){if(!mode)return;if(!dots){dots=document.createElement("div");dots.className="dots";c.appendChild(dots)}dots.innerHTML="";for(var i=0;i<pages();i++){var b=document.createElement("button");b.type="button";b.setAttribute("aria-label","Go to "+(loop?"slide ":"page ")+(i+1));b.onclick=(function(k){return function(){go(k)}})(i);dots.appendChild(b)}}
+ function upd(){var i=idx(),max=pages()-1;if(!loop){p.disabled=i<=0;n.disabled=i>=max&&t.scrollLeft+t.clientWidth>=t.scrollWidth-4}if(dots){[].forEach.call(dots.children,function(d,k){d.setAttribute("aria-current",k===i?"true":"false")})}}
+ var raf;t.addEventListener("scroll",function(){cancelAnimationFrame(raf);raf=requestAnimationFrame(upd)},{passive:true});
+ var rt;window.addEventListener("resize",function(){clearTimeout(rt);rt=setTimeout(function(){build();upd()},150)});
+ build();upd();
  var ms=+c.getAttribute("data-auto");
- if(ms&&!matchMedia("(prefers-reduced-motion: reduce)").matches){var hold=false,tm;
+ if(ms&&!matchMedia("(prefers-reduced-motion: reduce)").matches){var hold=false;
   c.addEventListener("mouseenter",function(){hold=true});c.addEventListener("mouseleave",function(){hold=false});
   c.addEventListener("focusin",function(){hold=true});c.addEventListener("focusout",function(){hold=false});
-  window.addEventListener("load",function(){tm=setInterval(function(){if(!hold&&!document.hidden)go(idx()+1)},ms)})}
+  window.addEventListener("load",function(){setInterval(function(){if(!hold&&!document.hidden)go(idx()+1)},ms)})}
 });
 </script>
 </body>
