@@ -5,7 +5,7 @@ on:
     branches: [main]
   workflow_dispatch:
   schedule:
-    # every day at 5:17am Brisbane (19:17 UTC) - re-pulls live menus, products and prices
+    # every day at 5:17am Brisbane (19:17 UTC) - re-pulls live menus, products, prices and pages
     - cron: '17 19 * * *'
 
 permissions:
@@ -30,15 +30,11 @@ jobs:
           node-version: 22
       - name: Install sharp and linkedom
         run: npm install sharp@0.34 linkedom@0.18 --no-save
-      - name: Pull live menus and products
+      # builds every page into _site/ (no more workflow edits needed when pages are added)
+      - name: Pull live data and build pages
         run: node tools/live.mjs
       - name: Download and convert images
         run: node tools/build-images.mjs
-      - name: Collect site files
-        run: |
-          mkdir -p _site
-          cp *.html menus.json _site/
-          cp -r img pd _site/
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
         with:
