@@ -4,8 +4,14 @@ on:
   push:
     branches: [main]
   workflow_dispatch:
+    inputs:
+      refresh:
+        description: 'none = fast, reuse pulled pages and images | pages = re-pull all live pages | all = re-pull pages and images'
+        type: choice
+        options: [none, pages, all]
+        default: none
   schedule:
-    # every day at 5:17am Brisbane (19:17 UTC) - re-pulls live menus, products, prices and pages
+    # every day at 5:17am Brisbane (19:17 UTC) - re-pulls all live pages (menus, products, prices)
     - cron: '17 19 * * *'
 
 permissions:
@@ -17,6 +23,10 @@ concurrency:
   group: pages
   cancel-in-progress: true
 
+env:
+  # push = reuse cached pages (only new pages are pulled); daily = re-pull every page; manual = your choice
+  REFRESH: ${{ github.event_name == 'schedule' && 'pages' || inputs.refresh || 'none' }}
+
 jobs:
   deploy:
     runs-on: ubuntu-latest
@@ -25,16 +35,26 @@ jobs:
       url: ${{ steps.deployment.outputs.page_url }}
     steps:
       - uses: actions/checkout@v4
+      # live pages + converted images from earlier runs
+      - uses: actions/cache/restore@v4
+        with:
+          path: .cache
+          key: live-${{ github.run_id }}
+          restore-keys: live-
       - uses: actions/setup-node@v4
         with:
           node-version: 22
       - name: Install sharp and linkedom
         run: npm install sharp@0.34 linkedom@0.18 --no-save
-      # builds every page into _site/ (no more workflow edits needed when pages are added)
       - name: Pull live data and build pages
         run: node tools/live.mjs
       - name: Download and convert images
         run: node tools/build-images.mjs
+      - uses: actions/cache/save@v4
+        if: always()
+        with:
+          path: .cache
+          key: live-${{ github.run_id }}
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
         with:
