@@ -28,6 +28,14 @@ const LISTS = [
 ];
 // a handful of products get a full detail page (picked from the homepage carousels by code)
 const DETAIL = ['4007087', '4007085', '4007072', '4029051', '1442010', '3460256', '1324100'];
+// extra detail pages pulled straight from a live product URL (e.g. pack-size / Special Order examples)
+const DETAIL_URLS = [
+  '/hotel/room-accessories/battery-aaa-size-alkaline-24-144',
+  '/hotel/room-accessories/battery-aa-size-alkaline-24-144',
+  '/hotel/room-accessories/battery-c-size-alkaline-12-72',
+  '/hotel/room-accessories/battery-d-size-alkaline-12-72',
+  '/hotel/room-accessories/battery-9v-size-alkaline-12-72',
+];
 
 const esc = (s) => String(s ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 const pathOf = (h) => (h || '').replace(/^https?:\/\/www\.rewardhospitality\.com\.au/i, '').replace(/\?.*$/, '').replace(/\/$/, '').toLowerCase() || '/';
@@ -80,6 +88,10 @@ if (process.argv[2]) {
     if (!p) { console.log(`Detail page skipped: ${code} not found on the pulled pages`); continue; }
     const h = await get(p.href);
     D.products[code] = { ...extractProduct(parse(h), h), href: p.href };
+  }
+  for (const path of DETAIL_URLS) {
+    try { const h = await get(path); const P = extractProduct(parse(h), h); if (P.code && !D.products[P.code]) D.products[P.code] = { ...P, href: path }; }
+    catch (e) { console.log(`Detail page skipped: ${path} (${e.message})`); }
   }
 }
 
@@ -196,7 +208,7 @@ for (const [code, P] of Object.entries(D.products)) {
   const gal = P.images.map((src) => addImg(src, 'g-' + slug(src), [120, 600, 1000]));
   const main0 = gal[0];
   const oos = P.availCls === 'out-of-stock';
-  const unit = (D.best.concat(D.sale).find((x) => x.code === code) || {}).unit || 'each';
+  const unit = P.unit || (D.best.concat(D.sale).find((x) => x.code === code) || {}).unit || 'each';
   const s = addImg((D.best.concat(D.sale).find((x) => x.code === code) || { img: P.images[0] || '' }).img || P.images[0], 'p-' + slug((D.best.concat(D.sale).find((x) => x.code === code) || { img: P.images[0] || '' }).img || P.images[0]), [250]);
   const ps = (n) => `img/${n}-600.webp 600w, img/${n}-1000.webp 1000w`;
   const main = crumbs(P.crumbs.length ? [...P.crumbs, { t: P.name, h: P.href }] : [{ t: P.name, h: P.href }])
@@ -235,6 +247,8 @@ const addIdx = (p) => {
   idx.set(p.code, { code: p.code, name: p.name, brand: p.brand || '', cat: p.cat || '', type: p.type || '', price: p.price, was: p.was, unit: p.unit, minq: p.minq || 1, avail: p.avail, availCls: p.availCls, badges: p.badges, promo: p.promo, img: `img/${s2}-250.webp`, med: `img/${m2}-500.webp`, page: PRODPAGE[p.code] || '', live: abs(p.href) });
 };
 [...D.best, ...D.sale, ...Object.values(D.lists).flatMap((x) => x.products), ...Object.values(D.products).flatMap((x) => x.related)].forEach(addIdx);
+// detail pages built from a URL may not be on any pulled list: index them from their own page data
+for (const [code, P] of Object.entries(D.products)) addIdx({ code, name: P.name, brand: P.brand, cat: P.crumbs.map((c) => c.t).filter((t) => t && !/^home$/i.test(t)).join('/'), type: '', price: P.price, was: P.was, unit: P.unit || 'each', avail: P.avail, availCls: P.availCls, badges: P.badges, promo: P.promo, img: P.images[0] || '', href: P.href, minq: P.minq });
 await fs.writeFile(`${OUT}/search.json`, JSON.stringify({ products: [...idx.values()], categories: D.categories.map((c) => ({ t: c.t, h: url(c.h), subs: c.subs.map((x) => ({ t: x.t, h: url(x.h) })) })) }));
 const sMain = `<nav class="crumbs w" aria-label="Breadcrumb"><a href="index.html">Home</a> <span>/</span> <b id="scrumb">Search</b></nav>`
   + `<section class="lbanner sgrey"><div class="w"><h1 id="stitle">Search results</h1></div></section>`

@@ -140,6 +140,7 @@ export function extractProduct(doc, raw) {
     inc: ((T(C).match(/\$[\d,]+\.\d\d\s*inc\.? GST/) || [])[0] || '').replace(/\s*inc\.? GST/, ''),
     avail: av ? T(av).replace(/\s+\?$/, '') : 'In Stock',
     minq: minQty(C.querySelector('input.qty:not(.widget-productlist-qty-input)')),
+    unit: (T(C.querySelector('.widget-productlist-unit')) || '').toLowerCase(),
     availCls: av ? (av.className.match(/in-stock|out-of-stock|local-indent/) || ['in-stock'])[0] : 'in-stock',
     description: det ? clean(det) : (ld.description ? `<p>${ld.description}</p>` : ''),
     specs: spec ? [...spec.querySelectorAll('tr')].map((tr) => [...tr.querySelectorAll('td')].map(T)).filter((x) => x.length === 2 && x[1]) : [],
