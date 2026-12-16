@@ -71,7 +71,7 @@ function addCatLists() {
     const k = pathOf(c.h);
     if (!k || k === '/' || LOCAL[k] || /^\/(sale|industry)/.test(k) || k.split('/').length !== 2) continue;
     const key = k.slice(1).replace(/[^a-z0-9]+/g, '-');
-    const l = { file: `${key}.html`, path: k, key, cat: true };
+    const l = { file: `${key}.html`, path: k, key, cat: true, catName: c.t };
     add.push(l); LOCAL[k] = l.file;
   }
   // second level (e.g. /equipment/commercial-kitchen-equipment): same page layout, tiles link one level deeper
@@ -212,7 +212,9 @@ for (const l of LISTS) {
   const tileHref = (t) => { const u = url(t.h); return l.sub && /^https?:/.test(u) ? 'search.html?cat=' + encodeURIComponent(`${l.catName}/${t.t}`) : u; };
   const tiles = L.tiles.map((t) => `<a class="ctile" href="${esc(tileHref(t))}"><img src="img/${addImg(t.img, 'c-' + slug(t.img), [500])}-500.webp" alt="" width="250" height="250" loading="lazy" decoding="async"><span>${esc(t.t)}</span></a>`).join('');
   const shown = L.products.length;
-  const bc = crumbs(L.crumbs.length ? L.crumbs : [{ t: L.title.replace(/^Hospitality /, ''), h: l.path }]).replace('class="crumbs w"', 'class="crumbs bcr"');
+  const cl = (L.crumbs || []).filter((c) => c.t && !/^(home|\/)$/i.test(c.t.trim()) && pathOf(c.h) !== l.path);
+  cl.push({ t: (l.catName || '').split('/').pop() || L.title.replace(/^Hospitality /, ''), h: l.path });
+  const bc = crumbs(cl).replace('class="crumbs w"', 'class="crumbs bcr"');
   const main = `<section class="lbanner" style="background:${L.bg || l.bg || '#14304e'}"><div class="w">${bc}<div class="lbrow"><h1>${esc(L.title)}</h1>${(L.icon || l.icon) ? `<img src="${SITE}${L.icon || l.icon}" alt="" width="70" height="70">` : ''}</div></div></section>`
     + `<div class="w lp">`
     + (L.intro.length ? `<div class="intro" id="intro">${L.intro.map((t) => `<p>${esc(t)}</p>`).join('')}</div><button type="button" class="rmore" data-rmore aria-controls="intro" aria-expanded="false">Read more</button>` : '')
@@ -283,7 +285,7 @@ await fs.writeFile(`${OUT}/search.html`, page('Search', 'Search - Reward Hospita
 const pMain = `<nav class="crumbs w" aria-label="Breadcrumb"><a href="index.html">Home</a> <span>/</span> <b id="pcrumb">Product</b></nav><div class="w pdp" id="psample" data-psample><p class="snote">Loading product...</p></div>`;
 await fs.writeFile(`${OUT}/product.html`, page('Product', 'Product - Reward Hospitality speed test mockup', pMain));
 // test page: every page with PageSpeed links
-const allPages = [['Homepage', 'index.html'], ...LISTS.map((l) => [`${l.sub ? 'Sub-category' : 'List'}: ${D.lists[l.key].title}`, l.file]), ...Object.entries(D.products).map(([c, p]) => [`Product: ${p.name}`, PRODPAGE[c]]), ['Search results (sample: "slicer")', 'search.html?q=slicer'], ['Sample sub-category list', 'search.html?cat=' + encodeURIComponent((() => { const n = {}; for (const p of idx.values()) { const c = (p.cat || '').split('/').slice(0, 2).join('/'); if (c.includes('/')) n[c] = (n[c] || 0) + 1; } return Object.entries(n).sort((a, b) => b[1] - a[1])[0]?.[0] || 'Kitchenware'; })())], ['Sample product page', `product.html?code=${encodeURIComponent([...idx.keys()].find((k) => !PRODPAGE[k]) || '')}`]];
+const allPages = [['Homepage', 'index.html'], ...LISTS.map((l) => [`${l.sub ? 'Sub-category' : 'List'}: ${D.lists[l.key].title}`, l.file]), ...Object.entries(D.products).map(([c, p]) => [`Product: ${p.name}`, PRODPAGE[c]]), ['Search results (sample: "slicer")', 'search.html?q=slicer'], ['Sample 3rd-level list', 'search.html?cat=' + encodeURIComponent((() => { const n = {}; for (const p of idx.values()) { const c = (p.cat || '').split('/').slice(0, 3).join('/'); if (c.split('/').length === 3) n[c] = (n[c] || 0) + 1; } return Object.entries(n).sort((a, b) => b[1] - a[1])[0]?.[0] || 'Tabletop/Crockery/Plates'; })())], ['Sample product page', `product.html?code=${encodeURIComponent([...idx.keys()].find((k) => !PRODPAGE[k]) || '')}`]];
 const psi = (u, f) => `https://pagespeed.web.dev/report?url=${encodeURIComponent(PAGES_URL + u)}&form_factor=${f}`;
 const tMain = `<div class="w lp"><h1 class="lh2" style="margin-top:24px">Pages in this mockup</h1><p class="snote">${esc(stamp)}. Open a page, or run it through Google PageSpeed Insights.</p><table class="specs ttable"><thead><tr><th>Page</th><th>Open</th><th>PageSpeed</th></tr></thead><tbody>${allPages.map(([n, u]) => `<tr><td>${esc(n)}</td><td><a href="${esc(u)}">${esc(u)}</a></td><td><a href="${esc(psi(u, 'mobile'))}" target="_blank" rel="noopener">Mobile</a> &middot; <a href="${esc(psi(u, 'desktop'))}" target="_blank" rel="noopener">Desktop</a></td></tr>`).join('')}</tbody></table></div>`;
 await fs.writeFile(`${OUT}/test.html`, page('Page list and speed tests', 'Page list - Reward Hospitality speed test mockup', tMain));
